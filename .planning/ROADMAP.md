@@ -58,7 +58,7 @@ Plans:
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [x] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
-- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+- [x] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
 
 ### Phase 3: Roster and Student Onboarding
@@ -77,7 +77,7 @@ Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
-- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [x] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
 
@@ -93,7 +93,7 @@ Plans:
 Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
-- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
@@ -110,7 +110,7 @@ Plans:
 **Plans**: 5 plans
 Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
-- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
@@ -128,7 +128,7 @@ Plans:
   4. User can switch between explore and quiz mode within the same session without losing their place
 **Plans**: 5 plans
 Plans:
-- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
