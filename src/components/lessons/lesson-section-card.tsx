@@ -12,6 +12,8 @@ interface SectionCardProps {
   fileSize?: number | null;
   order: number;
   lessonTitle?: string;
+  /** Section ID used to build the proxied download URL (/api/files/[sectionId]) */
+  sectionId?: string | null;
 }
 
 const SECTION_TYPE_LABELS: Record<string, string> = {
@@ -35,6 +37,7 @@ export function LessonSectionCard({
   fileSize,
   order,
   lessonTitle,
+  sectionId,
 }: SectionCardProps) {
   return (
     <Card>
@@ -70,7 +73,10 @@ export function LessonSectionCard({
                   )}
                 </div>
                 <Button asChild variant="outline" size="sm">
-                  <a href={fileUrl} download={fileName ?? true}>
+                  <a
+                    href={sectionId ? `/api/files/${sectionId}` : (fileUrl ?? "#")}
+                    download={fileName ?? true}
+                  >
                     <Download size={14} className="mr-1" />
                     Download
                   </a>

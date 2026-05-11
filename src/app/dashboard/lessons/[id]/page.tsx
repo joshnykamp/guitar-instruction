@@ -215,6 +215,7 @@ export default async function LessonDetailPage({
                               fileSize={s.fileSize}
                               order={s.order}
                               lessonTitle={lessonData.title}
+                              sectionId={s.id}
                             />
                           ) : s.content ? (
                             <pre className="font-mono text-sm overflow-x-auto bg-muted p-4 rounded-md whitespace-pre">
@@ -331,6 +332,7 @@ export default async function LessonDetailPage({
             fileSize={s.fileSize}
             order={s.order}
             lessonTitle={lessonData.title}
+            sectionId={s.id}
           />
         ))}
       </div>
