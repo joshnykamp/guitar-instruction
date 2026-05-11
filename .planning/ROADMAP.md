@@ -13,7 +13,7 @@ Six phases deliver the core product loop from the inside out. Phase 1 establishe
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Auth and Dark Theme Foundation** - Authentication, role separation, TeacherStudent join table, dark theme baseline (completed 2026-05-11)
-- [ ] **Phase 2: Lesson Content and Delivery Slice** - Full assign→view→complete vertical: lesson CRUD, assignment, student view, mark-complete
+- [x] **Phase 2: Lesson Content and Delivery Slice** - Full assign→view→complete vertical: lesson CRUD, assignment, student view, mark-complete (completed 2026-05-11)
 - [ ] **Phase 3: Roster and Student Onboarding** - Teacher roster management, invite links, student self-registration with join codes
 - [ ] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries
 - [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
@@ -58,7 +58,7 @@ Plans:
 - [x] 02-02-PLAN.md — Lesson creation vertical (builder UI, Server Action, lesson list, lesson detail)
 - [x] 02-03-PLAN.md — Assignment vertical (assign form, add-student-by-email, assignment history)
 - [x] 02-04-PLAN.md — Student view vertical (lesson list, tabbed detail, mark-complete with optimistic UI)
-- [ ] 02-05-PLAN.md — Lesson edit/delete + sidebar navigation fix
+- [x] 02-05-PLAN.md — Lesson edit/delete + sidebar navigation fix
 **UI hint**: yes
 
 ### Phase 3: Roster and Student Onboarding
@@ -143,7 +143,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Auth and Dark Theme Foundation | 5/5 | Complete   | 2026-05-11 |
-| 2. Lesson Content and Delivery Slice | 4/5 | In Progress|  |
+| 2. Lesson Content and Delivery Slice | 5/5 | Complete   | 2026-05-11 |
 | 3. Roster and Student Onboarding | 0/TBD | Not started | - |
 | 4. Progress Tracking | 0/TBD | Not started | - |
 | 5. Chord Change Timer | 0/TBD | Not started | - |

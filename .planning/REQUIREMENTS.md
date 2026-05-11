@@ -29,7 +29,7 @@
 - [x] **LESS-03**: Teacher can embed a YouTube video as a lesson section
 - [x] **LESS-04**: Teacher can add tab notation (text, image upload, or file upload) as a lesson section
 - [x] **LESS-05**: Teacher can add practice goals as a lesson section
-- [ ] **LESS-06**: Teacher can edit and delete their own lessons
+- [x] **LESS-06**: Teacher can edit and delete their own lessons
 - [x] **LESS-07**: Teacher can assign a lesson to an individual student
 - [x] **LESS-08**: Teacher can view a history of all lesson assignments (who received what)
 
@@ -123,7 +123,7 @@
 | LESS-03 | Phase 2 | Complete |
 | LESS-04 | Phase 2 | Complete |
 | LESS-05 | Phase 2 | Complete |
-| LESS-06 | Phase 2 | Pending |
+| LESS-06 | Phase 2 | Complete |
 | LESS-07 | Phase 2 | Complete |
 | LESS-08 | Phase 2 | Complete |
 | STUD-01 | Phase 2 | Complete |
