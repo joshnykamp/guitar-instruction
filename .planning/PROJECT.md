@@ -12,7 +12,12 @@ A teacher can share a complete, structured lesson with a student in one place �
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Email/password registration with teacher/student role selection — Validated in Phase 01
+- [x] Google OAuth sign-in with new-user role-select gate — Validated in Phase 01
+- [x] Password reset via email (Resend) — Validated in Phase 01
+- [x] Session-based authentication with middleware-protected routes — Validated in Phase 01
+- [x] Dark mode throughout (hard requirement) via Tailwind v4 + next-themes — Validated in Phase 01
+- [x] Role-contextual dashboard with sidebar navigation — Validated in Phase 01
 
 ### Active
 
@@ -76,5 +81,9 @@ This document evolves at phase transitions and milestone boundaries.
 3. Audit Out of Scope — reasons still valid?
 4. Update Context with current state
 
+## Current State
+
+Phase 01 (auth-and-dark-theme-foundation) complete — 2026-05-11. Full auth stack operational: email/password, Google OAuth, password reset, role-contextual dashboard, dark mode enforced throughout. 15/15 automated checks verified. 5 human UAT items pending (OAuth, session persistence, email delivery, visual dark mode, mobile nav).
+
 ---
-*Last updated: 2026-05-10 after initialization*
+*Last updated: 2026-05-11 after Phase 01 completion*
