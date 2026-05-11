@@ -35,8 +35,8 @@
 
 ### Student View
 
-- [ ] **STUD-01**: Student can view a list of lessons assigned to them
-- [ ] **STUD-02**: Student can open and read a full lesson (notes, video, tabs, practice goals)
+- [x] **STUD-01**: Student can view a list of lessons assigned to them
+- [x] **STUD-02**: Student can open and read a full lesson (notes, video, tabs, practice goals)
 - [x] **STUD-03**: Student can mark a lesson as complete
 - [x] **STUD-04**: Student can view their own chord timer score history
 
@@ -126,8 +126,8 @@
 | LESS-06 | Phase 2 | Pending |
 | LESS-07 | Phase 2 | Complete |
 | LESS-08 | Phase 2 | Complete |
-| STUD-01 | Phase 2 | Pending |
-| STUD-02 | Phase 2 | Pending |
+| STUD-01 | Phase 2 | Complete |
+| STUD-02 | Phase 2 | Complete |
 | STUD-03 | Phase 2 | Complete |
 | STUD-04 | Phase 2 | Complete |
 | PROG-01 | Phase 4 | Pending |
