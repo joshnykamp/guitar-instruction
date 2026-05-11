@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoginForm } from "@/components/auth/login-form";
 
@@ -12,7 +13,10 @@ export default function LoginPage() {
         </CardHeader>
         <CardContent>
           <h2 className="text-xl font-semibold text-center mb-6">Sign in</h2>
-          <LoginForm />
+          {/* Suspense required because LoginForm uses useSearchParams */}
+          <Suspense>
+            <LoginForm />
+          </Suspense>
         </CardContent>
       </Card>
     </main>
