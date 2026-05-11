@@ -55,7 +55,7 @@ Plans:
 **Plans**: 5 plans
 Plans:
 - [x] 02-01-PLAN.md — Schema, validations, tests, UploadThing route, TanStack Query provider, schema push
-- [ ] 02-02-PLAN.md — Lesson creation vertical (builder UI, Server Action, lesson list, lesson detail)
+- [x] 02-02-PLAN.md — Lesson creation vertical (builder UI, Server Action, lesson list, lesson detail)
 - [ ] 02-03-PLAN.md — Assignment vertical (assign form, add-student-by-email, assignment history)
 - [ ] 02-04-PLAN.md — Student view vertical (lesson list, tabbed detail, mark-complete with optimistic UI)
 - [ ] 02-05-PLAN.md — Lesson edit/delete + sidebar navigation fix
