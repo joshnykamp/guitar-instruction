@@ -779,14 +779,14 @@ await db.delete(lesson).where(
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should `lessonCompletion` reference `assignmentId` or `(lessonId, studentId)` directly?**
+1. **RESOLVED: Should `lessonCompletion` reference `assignmentId` or `(lessonId, studentId)` directly?**
    - What we know: linking to `assignmentId` is more normalized and enables Phase 4 completion queries. A `(lessonId, studentId)` approach is simpler but loses the assignment context.
    - What's unclear: Phase 4 queries lessons completed per student — both schemas support this.
    - Recommendation: Use `assignmentId` FK with a unique constraint on `(assignmentId, studentId)`. More normalized, better for Phase 4.
 
-2. **STUD-04: Does the `chordTimerScore` table need a Phase 2 data model that exactly matches Phase 5's requirements?**
+2. **RESOLVED — STUD-04: Does the `chordTimerScore` table need a Phase 2 data model that exactly matches Phase 5's requirements?**
    - What we know: Phase 5 adds chord pairs and sequences (2 chords, 3–4 chords). The schema above uses a `chordPair text` column, which works for both. Phase 5 may want a separate `chords text[]` array column.
    - What's unclear: Phase 5 design details are unknown.
    - Recommendation: Keep the stub simple (`chordPair text`, `count integer`, `recordedAt`). Phase 5 can alter the table. Planner may mark this table as a minimal stub with a comment to expect schema changes in Phase 5.
