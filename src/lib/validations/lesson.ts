@@ -8,8 +8,8 @@ export function extractYouTubeVideoId(url: string): string | null {
   const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
   if (shortMatch) return shortMatch[1] ?? null;
 
-  // youtube.com/watch?v=VIDEO_ID
-  const longMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+  // youtube.com/watch?v=VIDEO_ID — lookahead ensures we don't truncate IDs longer than 11 chars
+  const longMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})(?:[^a-zA-Z0-9_-]|$)/);
   if (longMatch) return longMatch[1] ?? null;
 
   return null;
