@@ -54,11 +54,11 @@ Plans:
   5. Student can view their own chord timer score history from within the student area
 **Plans**: 5 plans
 Plans:
-- [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
-- [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
-- [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
-- [x] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
-- [x] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+- [ ] 02-01-PLAN.md — Schema, validations, tests, UploadThing route, TanStack Query provider, schema push
+- [ ] 02-02-PLAN.md — Lesson creation vertical (builder UI, Server Action, lesson list, lesson detail)
+- [ ] 02-03-PLAN.md — Assignment vertical (assign form, add-student-by-email, assignment history)
+- [ ] 02-04-PLAN.md — Student view vertical (lesson list, tabbed detail, mark-complete with optimistic UI)
+- [ ] 02-05-PLAN.md — Lesson edit/delete + sidebar navigation fix
 **UI hint**: yes
 
 ### Phase 3: Roster and Student Onboarding
@@ -143,7 +143,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Auth and Dark Theme Foundation | 5/5 | Complete   | 2026-05-11 |
-| 2. Lesson Content and Delivery Slice | 0/TBD | Not started | - |
+| 2. Lesson Content and Delivery Slice | 0/5 | Not started | - |
 | 3. Roster and Student Onboarding | 0/TBD | Not started | - |
 | 4. Progress Tracking | 0/TBD | Not started | - |
 | 5. Chord Change Timer | 0/TBD | Not started | - |
