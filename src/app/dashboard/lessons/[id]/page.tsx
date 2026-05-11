@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LessonSectionCard } from "@/components/lessons/lesson-section-card";
 import { YouTubeEmbed } from "@/components/lessons/youtube-embed";
 import { MarkCompleteButton } from "@/components/lessons/mark-complete-button";
+import { DeleteLessonButton } from "@/components/lessons/delete-lesson-button";
 
 const SECTION_TYPE_LABELS: Record<string, string> = {
   notes: "Notes",
@@ -309,13 +310,7 @@ export default async function LessonDetailPage({
         <Button asChild variant="outline">
           <Link href={`/dashboard/lessons/${id}/edit`}>Edit lesson</Link>
         </Button>
-        <Button
-          variant="ghost"
-          className="text-destructive hover:bg-destructive/10"
-          disabled
-        >
-          Delete lesson
-        </Button>
+        <DeleteLessonButton lessonId={id} />
       </div>
 
       {/* Sections */}

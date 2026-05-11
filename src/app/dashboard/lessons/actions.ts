@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { eq, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { lesson, lessonSection } from "@/lib/db/schema";
@@ -47,4 +48,80 @@ export async function createLessonAction(
 
   revalidatePath("/dashboard/lessons");
   return { success: true, id: lessonId };
+}
+
+export async function updateLessonAction(
+  lessonId: string,
+  data: unknown
+): Promise<{ error: string } | { success: true }> {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user || session.user.role !== "teacher") {
+    return { error: "Unauthorized" };
+  }
+
+  const parsed = createLessonSchema.safeParse(data);
+  if (!parsed.success) {
+    const firstError = parsed.error.issues[0];
+    return { error: firstError?.message ?? "Invalid form data" };
+  }
+
+  // Verify ownership (T-02-16: teacher can only update their own lesson)
+  const lessonRows = await db
+    .select()
+    .from(lesson)
+    .where(and(eq(lesson.id, lessonId), eq(lesson.teacherId, session.user.id)))
+    .limit(1);
+
+  if (!lessonRows[0]) {
+    return { error: "Lesson not found" };
+  }
+
+  // Delete all existing sections then re-insert in new order (Pitfall 3: section order fix)
+  await db.delete(lessonSection).where(eq(lessonSection.lessonId, lessonId));
+
+  // Update lesson title
+  await db
+    .update(lesson)
+    .set({ title: parsed.data.title })
+    .where(eq(lesson.id, lessonId));
+
+  // Re-insert sections with sequential order values
+  const { sections } = parsed.data;
+  for (let i = 0; i < sections.length; i++) {
+    const s = sections[i];
+    await db.insert(lessonSection).values({
+      id: crypto.randomUUID(),
+      lessonId,
+      type: s.type,
+      order: i,
+      content: s.type !== "tab" ? s.content : (s.content ?? null),
+      fileUrl: s.type === "tab" ? (s.fileUrl ?? null) : null,
+      fileName: s.type === "tab" ? (s.fileName ?? null) : null,
+      fileSize: s.type === "tab" ? (s.fileSize ?? null) : null,
+    });
+  }
+
+  revalidatePath("/dashboard/lessons");
+  revalidatePath(`/dashboard/lessons/${lessonId}`);
+  return { success: true };
+}
+
+export async function deleteLessonAction(
+  lessonId: string
+): Promise<{ error: string } | { success: true }> {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user || session.user.role !== "teacher") {
+    return { error: "Unauthorized" };
+  }
+
+  // Ownership enforced in WHERE clause (T-02-17: no row deleted if not owned)
+  // FK cascade deletes lessonSection and assignment rows automatically
+  await db
+    .delete(lesson)
+    .where(and(eq(lesson.id, lessonId), eq(lesson.teacherId, session.user.id)));
+
+  revalidatePath("/dashboard/lessons");
+  return { success: true };
 }

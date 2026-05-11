@@ -30,7 +30,10 @@ import {
   type CreateLessonInput,
   extractYouTubeVideoId,
 } from "@/lib/validations/lesson";
-import { createLessonAction } from "@/app/dashboard/lessons/actions";
+import {
+  createLessonAction,
+  updateLessonAction,
+} from "@/app/dashboard/lessons/actions";
 
 type SectionType = "notes" | "youtube" | "tab" | "goals";
 
@@ -60,9 +63,23 @@ const titleSchema = z.object({
 });
 type TitleInput = z.infer<typeof titleSchema>;
 
-export function LessonBuilder() {
+interface LessonBuilderProps {
+  mode?: "create" | "edit";
+  initialTitle?: string;
+  initialSections?: SectionDraft[];
+  lessonId?: string;
+}
+
+export function LessonBuilder({
+  mode = "create",
+  initialTitle,
+  initialSections,
+  lessonId,
+}: LessonBuilderProps) {
   const router = useRouter();
-  const [sections, setSections] = useState<SectionDraft[]>([]);
+  const [sections, setSections] = useState<SectionDraft[]>(
+    initialSections ?? []
+  );
   const [showTypePicker, setShowTypePicker] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,6 +91,7 @@ export function LessonBuilder() {
   } = useForm<TitleInput>({
     resolver: zodResolver(titleSchema),
     mode: "onBlur",
+    defaultValues: { title: initialTitle ?? "" },
   });
 
   const title = watch("title") ?? "";
@@ -141,7 +159,12 @@ export function LessonBuilder() {
       }),
     };
 
-    const result = await createLessonAction(data);
+    let result: { error: string } | { success: true; id?: string };
+    if (mode === "edit" && lessonId) {
+      result = await updateLessonAction(lessonId, data);
+    } else {
+      result = await createLessonAction(data);
+    }
     setIsSubmitting(false);
 
     if ("error" in result) {
@@ -149,7 +172,11 @@ export function LessonBuilder() {
       return;
     }
 
-    router.push(`/dashboard/lessons/${result.id}`);
+    if (mode === "edit" && lessonId) {
+      router.push(`/dashboard/lessons/${lessonId}`);
+    } else if ("id" in result && result.id) {
+      router.push(`/dashboard/lessons/${result.id}`);
+    }
   }
 
   return (
@@ -446,15 +473,21 @@ export function LessonBuilder() {
               <Loader2 size={16} className="animate-spin mr-2" />
               Saving...
             </>
+          ) : mode === "edit" ? (
+            "Save changes"
           ) : (
             "Save lesson"
           )}
         </Button>
         <Link
-          href="/dashboard/lessons"
+          href={
+            mode === "edit" && lessonId
+              ? `/dashboard/lessons/${lessonId}`
+              : "/dashboard/lessons"
+          }
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
-          Discard
+          {mode === "edit" ? "Discard changes" : "Discard"}
         </Link>
       </div>
     </div>
