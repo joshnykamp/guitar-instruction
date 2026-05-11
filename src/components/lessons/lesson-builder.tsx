@@ -46,6 +46,7 @@ interface SectionDraft {
   fileSize?: number;
   tabFormat: "text" | "file";
   youtubeError?: string;
+  uploadError?: string;
 }
 
 const SECTION_TYPE_LABELS: Record<SectionType, string> = {
@@ -371,9 +372,16 @@ export function LessonBuilder({
                             }
                           }}
                           onUploadError={(error) => {
-                            console.error("Upload error:", error);
+                            updateSection(section.id, {
+                              uploadError: error.message,
+                            });
                           }}
                         />
+                      )}
+                      {section.uploadError && (
+                        <p className="text-xs text-destructive mt-1">
+                          Upload failed: {section.uploadError}
+                        </p>
                       )}
                     </div>
                   )}
