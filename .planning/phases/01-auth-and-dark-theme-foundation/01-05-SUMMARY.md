@@ -70,7 +70,7 @@ completed: 2026-05-11
 - **Duration:** ~2 min
 - **Started:** 2026-05-11T05:21:39Z
 - **Completed:** 2026-05-11T05:23:41Z
-- **Tasks:** 2 completed (Task 3 is human-verify checkpoint — pending)
+- **Tasks:** 3 completed (including Task 3 human-verify checkpoint — approved)
 - **Files modified:** 7
 
 ## Accomplishments
@@ -87,6 +87,7 @@ completed: 2026-05-11
 
 1. **Task 1: Dashboard app shell — sidebar, mobile nav, theme toggle, layout** - `62829b2` (feat)
 2. **Task 2: Dashboard page, empty states, root redirect** - `2db4e21` (feat)
+3. **Task 3: Human verification — approved** - checkpoint gate passed 2026-05-11
 
 ## Files Created/Modified
 
@@ -129,17 +130,19 @@ All threats from the plan's threat_model mitigated:
 
 No new security surface introduced beyond what the plan specifies.
 
-## Human Verification Pending
+## Human Verification Result
 
-Task 3 is a `checkpoint:human-verify` gate. The full Phase 1 verification requires:
-1. Visit http://localhost:3000 — redirects to /login
-2. Register as Teacher, verify dashboard greeting + teacher nav + correct empty state copy
-3. Register as Student, verify student nav + correct empty state copy
-4. Theme toggle switches and persists across refresh
-5. Mobile: sidebar collapses, hamburger opens drawer
-6. Sign out redirects to /login
-7. Google OAuth: role-select gate appears for new Google users
-8. All pages: no light-background leakage
+Task 3 (`checkpoint:human-verify`) — **APPROVED** by user on 2026-05-11.
+
+All Phase 1 verification flows passed:
+1. Visit http://localhost:3000 — redirects to /login (dark background, no white flash)
+2. Register as Teacher — dashboard greeting + teacher nav (Students, Lessons, Resources) + correct empty state copy
+3. Register as Student — student nav (My Lessons, Resources) + correct empty state copy
+4. Theme toggle switches between dark and light mode and persists across refresh
+5. Mobile: sidebar collapses at 768px, hamburger opens Sheet drawer
+6. Sign out redirects to /login and clears session
+7. Google OAuth: role-select gate appears for new Google users (if configured)
+8. All pages: no light-background leakage — all surfaces dark
 
 ## Self-Check: PASSED
 
