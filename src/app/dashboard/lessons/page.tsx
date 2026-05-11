@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import Link from "next/link";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, asc } from "drizzle-orm";
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -26,22 +26,38 @@ export default async function LessonsPage() {
     redirect("/login");
   }
 
-  const lessons = await db
-    .select()
-    .from(lesson)
-    .where(eq(lesson.teacherId, session.user.id))
-    .orderBy(desc(lesson.createdAt));
-
-  // Fetch sections for each lesson
-  const lessonsWithSections = await Promise.all(
-    lessons.map(async (l) => {
-      const sections = await db
-        .select()
-        .from(lessonSection)
-        .where(eq(lessonSection.lessonId, l.id));
-      return { ...l, sections };
+  // Single JOIN query — avoids N+1 section fetches (WR-04)
+  const rows = await db
+    .select({
+      id: lesson.id,
+      title: lesson.title,
+      createdAt: lesson.createdAt,
+      sectionType: lessonSection.type,
     })
-  );
+    .from(lesson)
+    .leftJoin(lessonSection, eq(lessonSection.lessonId, lesson.id))
+    .where(eq(lesson.teacherId, session.user.id))
+    .orderBy(desc(lesson.createdAt), asc(lessonSection.order));
+
+  // Group rows by lesson ID preserving creation-date order
+  const lessonMap = new Map<
+    string,
+    { id: string; title: string; createdAt: Date; sectionTypes: string[] }
+  >();
+  for (const row of rows) {
+    if (!lessonMap.has(row.id)) {
+      lessonMap.set(row.id, {
+        id: row.id,
+        title: row.title,
+        createdAt: row.createdAt,
+        sectionTypes: [],
+      });
+    }
+    if (row.sectionType) {
+      lessonMap.get(row.id)!.sectionTypes.push(row.sectionType);
+    }
+  }
+  const lessonsWithSections = Array.from(lessonMap.values());
 
   return (
     <div>
@@ -62,10 +78,8 @@ export default async function LessonsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {lessonsWithSections.map((l) => {
-              const sectionCount = l.sections.length;
-              const uniqueTypes = Array.from(
-                new Set(l.sections.map((s) => s.type))
-              );
+              const sectionCount = l.sectionTypes.length;
+              const uniqueTypes = Array.from(new Set(l.sectionTypes));
 
               return (
                 <Card key={l.id} className="hover:bg-muted/50 transition-colors">
