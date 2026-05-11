@@ -34,7 +34,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. All pages render with the dark theme — no light-background leakage in browser defaults, third-party embeds, or file inputs
 **Plans**: 5 plans
 Plans:
-- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)

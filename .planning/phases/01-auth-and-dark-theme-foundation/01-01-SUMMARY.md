@@ -109,10 +109,9 @@ completed: 2026-05-11
 
 ## Task Commits
 
-1. **Task 1: Initialize Next.js project, Tailwind v4, shadcn/ui, Biome** - `ffaeebf` (feat)
-2. **Task 2: Drizzle schema, Better Auth config, route handler, middleware** - `2836f6e` (feat)
-3. **Task 3: Vitest config and Wave 0 test stubs** - `3b03cad` (feat)
-4. **Bug fix: Exclude vitest.config.ts from TypeScript compilation** - `b5c2e3f` (fix)
+1. **Task 1: Initialize Next.js project, Tailwind v4, shadcn/ui, Biome** - `5c54535` (feat)
+2. **Task 2: Drizzle schema, Better Auth config, route handler, middleware** - `22c523e` (feat)
+3. **Task 3: Vitest config and Wave 0 test stubs** - `716496a` (feat)
 
 ## Files Created/Modified
 
@@ -205,4 +204,6 @@ Once DATABASE_URL is set and schema is pushed, run `npm run build` — the build
 - Schema push to Neon must complete before Plan 02 auth flows can be tested end-to-end
 - Middleware deprecation warning: Next.js 16.x is moving from `src/middleware.ts` to `src/proxy.ts` — current pattern still works but may need migration in a future plan
 
-## Self-Check: PENDING
+## Self-Check: PASSED
+
+All 19 files verified to exist. Commits 1d73bf9, 5c54535, 22c523e, 716496a confirmed in git log.
