@@ -1,3 +1,5 @@
+const VALID_VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;
+
 interface YouTubeEmbedProps {
   videoId: string;
   title?: string;
@@ -5,6 +7,10 @@ interface YouTubeEmbedProps {
 }
 
 export function YouTubeEmbed({ videoId, title, sectionNumber }: YouTubeEmbedProps) {
+  if (!VALID_VIDEO_ID.test(videoId)) {
+    return <p className="text-sm text-destructive">Invalid video ID.</p>;
+  }
+
   const iframeTitle =
     title && sectionNumber != null
       ? `${title} - video section ${sectionNumber}`
