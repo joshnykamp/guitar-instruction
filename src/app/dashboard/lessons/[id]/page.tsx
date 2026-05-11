@@ -14,7 +14,11 @@ import {
 } from "@/lib/db/schema";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LessonSectionCard } from "@/components/lessons/lesson-section-card";
+import { YouTubeEmbed } from "@/components/lessons/youtube-embed";
+import { MarkCompleteButton } from "@/components/lessons/mark-complete-button";
 
 const SECTION_TYPE_LABELS: Record<string, string> = {
   notes: "Notes",
@@ -22,6 +26,9 @@ const SECTION_TYPE_LABELS: Record<string, string> = {
   tab: "Tab",
   goals: "Goals",
 };
+
+// Tab order for student view (D-11)
+const TAB_ORDER = ["notes", "youtube", "tab", "goals"] as const;
 
 function formatDate(date: Date): string {
   return date.toLocaleDateString("en-US", {
@@ -57,11 +64,12 @@ export default async function LessonDetailPage({
   }
 
   const role = session.user.role as string;
-  const isTeacher = lessonData.teacherId === session.user.id || role === "teacher";
   const isStudent = role === "student";
 
-  // Students: check they have an assignment for this lesson
-  if (isStudent && !isTeacher) {
+  // ── Student view ──────────────────────────────────────────────────────────
+
+  if (isStudent) {
+    // Verify student has an assignment for this lesson (T-02-13: information disclosure mitigation)
     const assignmentRows = await db
       .select()
       .from(assignment)
@@ -73,42 +81,175 @@ export default async function LessonDetailPage({
       )
       .limit(1);
 
-    if (!assignmentRows[0]) {
+    const studentAssignment = assignmentRows[0];
+    if (!studentAssignment) {
       redirect("/dashboard");
     }
 
-    // Student view — basic placeholder (full tabbed view in Plan 04)
+    // Fetch sections ordered by position
     const sections = await db
       .select()
       .from(lessonSection)
       .where(eq(lessonSection.lessonId, id))
       .orderBy(asc(lessonSection.order));
 
+    // Fetch teacher name
+    const teacherRows = await db
+      .select({ name: user.name })
+      .from(user)
+      .where(eq(user.id, lessonData.teacherId))
+      .limit(1);
+    const teacherName = teacherRows[0]?.name ?? "Your teacher";
+
+    // Check if lesson is already completed
+    const completionRows = await db
+      .select()
+      .from(lessonCompletion)
+      .where(eq(lessonCompletion.assignmentId, studentAssignment.id))
+      .limit(1);
+    const completion = completionRows[0];
+
+    // Determine which section types are present in order (D-11)
+    const presentTypes = TAB_ORDER.filter((type) =>
+      sections.some((s) => s.type === type)
+    );
+
     return (
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-semibold text-foreground">
-          {lessonData.title}
-        </h1>
-        <div className="mt-8 flex flex-col gap-4">
-          {sections.map((s) => (
-            <LessonSectionCard
-              key={s.id}
-              type={s.type as "notes" | "youtube" | "tab" | "goals"}
-              content={s.content}
-              fileUrl={s.fileUrl}
-              fileName={s.fileName}
-              fileSize={s.fileSize}
-              order={s.order}
-              lessonTitle={lessonData.title}
+        {/* Header */}
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold text-foreground">
+              {lessonData.title}
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              From {teacherName}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <MarkCompleteButton
+              assignmentId={studentAssignment.id}
+              isCompleted={!!completion}
+              completedAt={completion?.completedAt?.toISOString() ?? null}
             />
-          ))}
+          </div>
         </div>
+
+        {/* Tabbed section content (D-11) */}
+        {presentTypes.length === 0 ? (
+          <p className="mt-8 text-sm text-muted-foreground">
+            This lesson has no content yet.
+          </p>
+        ) : (
+          <div className="mt-8">
+            <Tabs defaultValue={presentTypes[0]}>
+              <TabsList>
+                {presentTypes.map((type) => (
+                  <TabsTrigger key={type} value={type}>
+                    {SECTION_TYPE_LABELS[type]}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+
+              {/* Notes tab */}
+              {presentTypes.includes("notes") && (
+                <TabsContent value="notes" className="mt-4">
+                  <div className="flex flex-col gap-4">
+                    {sections
+                      .filter((s) => s.type === "notes")
+                      .map((s, index, arr) => (
+                        <div key={s.id}>
+                          <div className="whitespace-pre-wrap text-foreground">
+                            {s.content}
+                          </div>
+                          {index < arr.length - 1 && (
+                            <Separator className="mt-4" />
+                          )}
+                        </div>
+                      ))}
+                  </div>
+                </TabsContent>
+              )}
+
+              {/* Video tab */}
+              {presentTypes.includes("youtube") && (
+                <TabsContent value="youtube" className="mt-4">
+                  <div className="flex flex-col gap-6">
+                    {sections
+                      .filter((s) => s.type === "youtube")
+                      .map((s) =>
+                        s.content ? (
+                          <YouTubeEmbed
+                            key={s.id}
+                            videoId={s.content}
+                            title={lessonData.title}
+                            sectionNumber={s.order + 1}
+                          />
+                        ) : null
+                      )}
+                  </div>
+                </TabsContent>
+              )}
+
+              {/* Tab tab */}
+              {presentTypes.includes("tab") && (
+                <TabsContent value="tab" className="mt-4">
+                  <div className="flex flex-col gap-4">
+                    {sections
+                      .filter((s) => s.type === "tab")
+                      .map((s) => (
+                        <div key={s.id}>
+                          {s.fileUrl ? (
+                            <LessonSectionCard
+                              type="tab"
+                              content={s.content}
+                              fileUrl={s.fileUrl}
+                              fileName={s.fileName}
+                              fileSize={s.fileSize}
+                              order={s.order}
+                              lessonTitle={lessonData.title}
+                            />
+                          ) : s.content ? (
+                            <pre className="font-mono text-sm overflow-x-auto bg-muted p-4 rounded-md whitespace-pre">
+                              {s.content}
+                            </pre>
+                          ) : null}
+                        </div>
+                      ))}
+                  </div>
+                </TabsContent>
+              )}
+
+              {/* Goals tab */}
+              {presentTypes.includes("goals") && (
+                <TabsContent value="goals" className="mt-4">
+                  <div className="flex flex-col gap-4">
+                    {sections
+                      .filter((s) => s.type === "goals")
+                      .map((s, index, arr) => (
+                        <div key={s.id}>
+                          <div className="whitespace-pre-wrap text-foreground">
+                            {s.content}
+                          </div>
+                          {index < arr.length - 1 && (
+                            <Separator className="mt-4" />
+                          )}
+                        </div>
+                      ))}
+                  </div>
+                </TabsContent>
+              )}
+            </Tabs>
+          </div>
+        )}
       </div>
     );
   }
 
+  // ── Teacher view ──────────────────────────────────────────────────────────
+
   // Teacher must own this lesson
-  if (!isTeacher || lessonData.teacherId !== session.user.id) {
+  if (lessonData.teacherId !== session.user.id) {
     redirect("/dashboard");
   }
 
