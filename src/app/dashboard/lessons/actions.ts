@@ -77,30 +77,33 @@ export async function updateLessonAction(
     return { error: "Lesson not found" };
   }
 
-  // Delete all existing sections then re-insert in new order (Pitfall 3: section order fix)
-  await db.delete(lessonSection).where(eq(lessonSection.lessonId, lessonId));
-
-  // Update lesson title
-  await db
-    .update(lesson)
-    .set({ title: parsed.data.title })
-    .where(eq(lesson.id, lessonId));
-
-  // Re-insert sections with sequential order values
+  // Wrap delete + update + insert in a transaction to prevent orphaned sections (CR-02)
   const { sections } = parsed.data;
-  for (let i = 0; i < sections.length; i++) {
-    const s = sections[i];
-    await db.insert(lessonSection).values({
-      id: crypto.randomUUID(),
-      lessonId,
-      type: s.type,
-      order: i,
-      content: s.type !== "tab" ? s.content : (s.content ?? null),
-      fileUrl: s.type === "tab" ? (s.fileUrl ?? null) : null,
-      fileName: s.type === "tab" ? (s.fileName ?? null) : null,
-      fileSize: s.type === "tab" ? (s.fileSize ?? null) : null,
-    });
-  }
+  await db.transaction(async (tx) => {
+    // Delete all existing sections then re-insert in new order (Pitfall 3: section order fix)
+    await tx.delete(lessonSection).where(eq(lessonSection.lessonId, lessonId));
+
+    // Update lesson title
+    await tx
+      .update(lesson)
+      .set({ title: parsed.data.title })
+      .where(eq(lesson.id, lessonId));
+
+    // Re-insert sections with sequential order values
+    for (let i = 0; i < sections.length; i++) {
+      const s = sections[i];
+      await tx.insert(lessonSection).values({
+        id: crypto.randomUUID(),
+        lessonId,
+        type: s.type,
+        order: i,
+        content: s.type !== "tab" ? s.content : (s.content ?? null),
+        fileUrl: s.type === "tab" ? (s.fileUrl ?? null) : null,
+        fileName: s.type === "tab" ? (s.fileName ?? null) : null,
+        fileSize: s.type === "tab" ? (s.fileSize ?? null) : null,
+      });
+    }
+  });
 
   revalidatePath("/dashboard/lessons");
   revalidatePath(`/dashboard/lessons/${lessonId}`);
