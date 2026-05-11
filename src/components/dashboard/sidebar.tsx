@@ -1,7 +1,7 @@
 "use client";
 
-import { BookOpen, Library, LogOut, Users } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { BookOpen, ClipboardList, LogOut, Users } from "lucide-react";
+import { useRouter, usePathname } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,18 +17,18 @@ interface SidebarProps {
 const teacherNavItems = [
   { label: "Students", icon: Users, href: "/dashboard" },
   { label: "Lessons", icon: BookOpen, href: "/dashboard/lessons" },
-  { label: "Resources", icon: Library, href: "/dashboard/resources" },
+  { label: "Assignments", icon: ClipboardList, href: "/dashboard/assignments" },
 ];
 
 const studentNavItems = [
   { label: "My Lessons", icon: BookOpen, href: "/dashboard" },
-  { label: "Resources", icon: Library, href: "/dashboard/resources" },
+  { label: "Practice Tools", icon: ClipboardList, href: "/dashboard/practice" },
 ];
 
 export function Sidebar({ role, userName, userImage }: SidebarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const navItems = role === "teacher" ? teacherNavItems : studentNavItems;
-  const defaultActiveHref = "/dashboard";
   const initial = userName.charAt(0).toUpperCase();
 
   const handleSignOut = async () => {
@@ -47,7 +47,10 @@ export function Sidebar({ role, userName, userImage }: SidebarProps) {
       {/* Nav items */}
       <nav className="flex-1 px-2 py-2 space-y-1">
         {navItems.map((item) => {
-          const isActive = item.href === defaultActiveHref;
+          const isActive =
+            item.href === "/dashboard"
+              ? pathname === "/dashboard"
+              : pathname === item.href || pathname.startsWith(item.href + "/");
           const Icon = item.icon;
           return (
             <a
