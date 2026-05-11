@@ -12,7 +12,7 @@ Six phases deliver the core product loop from the inside out. Phase 1 establishe
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Auth and Dark Theme Foundation** - Authentication, role separation, TeacherStudent join table, dark theme baseline
+- [x] **Phase 1: Auth and Dark Theme Foundation** - Authentication, role separation, TeacherStudent join table, dark theme baseline (completed 2026-05-11)
 - [ ] **Phase 2: Lesson Content and Delivery Slice** - Full assign→view→complete vertical: lesson CRUD, assignment, student view, mark-complete
 - [ ] **Phase 3: Roster and Student Onboarding** - Teacher roster management, invite links, student self-registration with join codes
 - [ ] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries
@@ -38,7 +38,7 @@ Plans:
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [x] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
-- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+- [x] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
 
 ### Phase 2: Lesson Content and Delivery Slice
@@ -57,7 +57,7 @@ Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
-- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [x] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
 
@@ -76,7 +76,7 @@ Plans:
 Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
-- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [x] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
 **UI hint**: yes
@@ -92,7 +92,7 @@ Plans:
 **Plans**: 5 plans
 Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
-- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
@@ -109,7 +109,7 @@ Plans:
   3. User can view their score history grouped by chord combination and see improvement over time
 **Plans**: 5 plans
 Plans:
-- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
@@ -142,7 +142,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Auth and Dark Theme Foundation | 4/5 | In Progress|  |
+| 1. Auth and Dark Theme Foundation | 5/5 | Complete   | 2026-05-11 |
 | 2. Lesson Content and Delivery Slice | 0/TBD | Not started | - |
 | 3. Roster and Student Onboarding | 0/TBD | Not started | - |
 | 4. Progress Tracking | 0/TBD | Not started | - |

@@ -66,7 +66,7 @@
 ### UI
 
 - [x] **UI-01**: All pages use a modern dark theme (dark backgrounds, appropriate contrast)
-- [ ] **UI-02**: Layout is responsive and usable on desktop and mobile browsers
+- [x] **UI-02**: Layout is responsive and usable on desktop and mobile browsers
 
 ## v2 Requirements
 
@@ -145,7 +145,7 @@
 | FRET-04 | Phase 6 | Pending |
 | FRET-05 | Phase 6 | Pending |
 | UI-01 | Phase 1 | Complete |
-| UI-02 | Phase 1 | Pending |
+| UI-02 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 39 total
