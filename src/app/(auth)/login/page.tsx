@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoginForm } from "@/components/auth/login-form";
 
 export default function LoginPage() {
   return (
@@ -10,10 +11,8 @@ export default function LoginPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <h2 className="text-xl font-semibold text-center mb-4">Sign in</h2>
-          <p className="text-sm text-muted-foreground text-center">
-            Full login form coming soon.
-          </p>
+          <h2 className="text-xl font-semibold text-center mb-6">Sign in</h2>
+          <LoginForm />
         </CardContent>
       </Card>
     </main>
