@@ -27,16 +27,17 @@ export function DeleteLessonButton({ lessonId }: DeleteLessonButtonProps) {
   async function handleDelete() {
     setError(null);
     setIsDeleting(true);
-    const result = await deleteLessonAction(lessonId);
-    setIsDeleting(false);
-
-    if ("error" in result) {
-      setError("Failed to delete lesson. Please try again.");
-      return;
+    try {
+      const result = await deleteLessonAction(lessonId);
+      if ("error" in result) {
+        setError("Failed to delete lesson. Please try again.");
+        return;
+      }
+      setOpen(false);
+      router.push("/dashboard/lessons");
+    } finally {
+      setIsDeleting(false);
     }
-
-    setOpen(false);
-    router.push("/dashboard/lessons");
   }
 
   return (
