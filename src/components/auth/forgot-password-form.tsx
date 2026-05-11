@@ -35,7 +35,7 @@ export function ForgotPasswordForm() {
 
     // Fire and forget — do NOT await the result.
     // Always transition to success state regardless of response (T-03-01: prevents email enumeration)
-    void authClient.forgetPassword({
+    void authClient.requestPasswordReset({
       email: data.email,
       redirectTo: "/reset-password",
     });
