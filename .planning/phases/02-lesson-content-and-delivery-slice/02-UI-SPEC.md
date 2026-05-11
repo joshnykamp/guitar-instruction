@@ -237,7 +237,7 @@ Source: Phase 1 UI-SPEC color (inherited); completion state green — Claude's D
 - Clicking "Delete lesson" opens a `Dialog` (shadcn)
 - Dialog title: "Delete this lesson?"
 - Dialog body: "This will permanently delete the lesson and all its sections. Assigned students will lose access."
-- Actions: "Cancel" (`outline` variant) + "Delete lesson" (`destructive` variant)
+- Actions: "Keep lesson" (`outline` variant) + "Delete lesson" (`destructive` variant)
 - On confirm: Server Action, redirect to `/dashboard/lessons` on success
 
 ---
@@ -269,7 +269,7 @@ Source: Phase 1 UI-SPEC color (inherited); completion state green — Claude's D
 - Field 2: "Student" — Select component, lists students in teacher's roster, placeholder: "Choose a student"
 - Below student Select (when no students exist): muted helper text: "No students in your roster yet." + "Add student directly (testing)" button (`outline` variant, `border-dashed`, `text-muted-foreground`, size `sm`) — D-09 visual distinction
 - Submit button: "Assign lesson", `default` variant, disabled until both fields are selected
-- Cancel: text link "Cancel" (Label size, muted-foreground) that collapses the form
+- Cancel: text link "Collapse form" (Label size, muted-foreground) that collapses the form
 
 **Assignment history table:**
 - Columns: Lesson title | Student name | Assigned date | Completion
@@ -387,6 +387,7 @@ Clicking "Assign to student" on the lesson detail page (`/dashboard/lessons/{id}
 | Delete lesson dialog title | "Delete this lesson?" |
 | Delete lesson dialog body | "This will permanently delete the lesson and all its sections. Assigned students will lose access." |
 | Delete lesson confirm button | "Delete lesson" |
+| Delete lesson dialog cancel button | "Keep lesson" |
 | Error — YouTube URL invalid | "Paste a valid YouTube URL (youtu.be/... or youtube.com/watch?v=...)" |
 | Error — no student found by email | "No account found with that email address." |
 | Error — student already in roster | "This student is already in your roster." |
@@ -400,7 +401,7 @@ Clicking "Assign to student" on the lesson detail page (`/dashboard/lessons/{id}
 | Loading state — marking complete | "Marking complete..." |
 | Discard new lesson link | "Discard" |
 | Discard edit changes link | "Discard changes" |
-| Cancel assignment form link | "Cancel" |
+| Collapse assignment form link | "Collapse form" |
 | Section type picker — Notes | "Notes" |
 | Section type picker — YouTube | "YouTube Video" |
 | Section type picker — Tab | "Tab" |
@@ -445,6 +446,7 @@ All Phase 1 rules inherited. Phase 2 additions:
 - Mark-complete button: after marking complete, focus should move to the completion badge/timestamp region
 - Completion badge has `role="status"` or is announced via a live region after the mutation succeeds
 - Select components for lesson/student pickers: label elements are associated via `htmlFor`
+- Section card "Remove" button (icon-only, lucide `X`, `size="icon-sm"`): must have `aria-label="Remove section"` — no visible text label is present, so the aria-label is required for screen reader identification
 
 ---
 
