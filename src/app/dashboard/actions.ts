@@ -53,7 +53,15 @@ export async function markCompleteAction(
     })
     .onConflictDoNothing();
 
+  // Read back the actual completedAt from the DB row so we return the real timestamp,
+  // not a server-side wall-clock value (which would be wrong on a conflict-do-nothing) (WR-05)
+  const [completionRow] = await db
+    .select()
+    .from(lessonCompletion)
+    .where(eq(lessonCompletion.assignmentId, parsed.data.assignmentId))
+    .limit(1);
+
   revalidatePath("/dashboard");
 
-  return { success: true, completedAt: new Date().toISOString() };
+  return { success: true, completedAt: completionRow!.completedAt.toISOString() };
 }
