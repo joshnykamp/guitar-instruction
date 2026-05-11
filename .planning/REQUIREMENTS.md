@@ -24,21 +24,21 @@
 
 ### Lessons
 
-- [ ] **LESS-01**: Teacher can create a lesson with a title and ordered sections
+- [x] **LESS-01**: Teacher can create a lesson with a title and ordered sections
 - [ ] **LESS-02**: Teacher can add written notes/instructions as a lesson section
-- [ ] **LESS-03**: Teacher can embed a YouTube video as a lesson section
-- [ ] **LESS-04**: Teacher can add tab notation (text, image upload, or file upload) as a lesson section
+- [x] **LESS-03**: Teacher can embed a YouTube video as a lesson section
+- [x] **LESS-04**: Teacher can add tab notation (text, image upload, or file upload) as a lesson section
 - [ ] **LESS-05**: Teacher can add practice goals as a lesson section
 - [ ] **LESS-06**: Teacher can edit and delete their own lessons
-- [ ] **LESS-07**: Teacher can assign a lesson to an individual student
+- [x] **LESS-07**: Teacher can assign a lesson to an individual student
 - [ ] **LESS-08**: Teacher can view a history of all lesson assignments (who received what)
 
 ### Student View
 
 - [ ] **STUD-01**: Student can view a list of lessons assigned to them
 - [ ] **STUD-02**: Student can open and read a full lesson (notes, video, tabs, practice goals)
-- [ ] **STUD-03**: Student can mark a lesson as complete
-- [ ] **STUD-04**: Student can view their own chord timer score history
+- [x] **STUD-03**: Student can mark a lesson as complete
+- [x] **STUD-04**: Student can view their own chord timer score history
 
 ### Progress Tracking
 
@@ -118,18 +118,18 @@
 | ROST-03 | Phase 3 | Pending |
 | ROST-04 | Phase 3 | Pending |
 | ROST-05 | Phase 3 | Pending |
-| LESS-01 | Phase 2 | Pending |
+| LESS-01 | Phase 2 | Complete |
 | LESS-02 | Phase 2 | Pending |
-| LESS-03 | Phase 2 | Pending |
-| LESS-04 | Phase 2 | Pending |
+| LESS-03 | Phase 2 | Complete |
+| LESS-04 | Phase 2 | Complete |
 | LESS-05 | Phase 2 | Pending |
 | LESS-06 | Phase 2 | Pending |
-| LESS-07 | Phase 2 | Pending |
+| LESS-07 | Phase 2 | Complete |
 | LESS-08 | Phase 2 | Pending |
 | STUD-01 | Phase 2 | Pending |
 | STUD-02 | Phase 2 | Pending |
-| STUD-03 | Phase 2 | Pending |
-| STUD-04 | Phase 2 | Pending |
+| STUD-03 | Phase 2 | Complete |
+| STUD-04 | Phase 2 | Complete |
 | PROG-01 | Phase 4 | Pending |
 | PROG-02 | Phase 4 | Pending |
 | CHOR-01 | Phase 5 | Pending |
