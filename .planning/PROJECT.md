@@ -1,0 +1,80 @@
+# Guitar Instruction Platform
+
+## What This Is
+
+A web-based platform for guitar teachers to manage students and share structured lesson content — notes, YouTube videos, tabs, and practice goals. Students get accounts through teacher invite or self-registration, and the platform includes interactive learning tools (chord change timer, fretboard explorer/quiz) available to all logged-in users.
+
+## Core Value
+
+A teacher can share a complete, structured lesson with a student in one place — video, tab, notes, and practice goals — and track whether the student engaged with it.
+
+## Requirements
+
+### Validated
+
+(None yet — ship to validate)
+
+### Active
+
+- [ ] Teachers can create accounts and manage a roster of students
+- [ ] Teachers can invite students or students can self-register and connect to a teacher
+- [ ] Teachers can create structured lessons with: written notes, YouTube video embeds, tab notation (text/image/file), and practice goals
+- [ ] Teachers can assign lessons to individual students or groups
+- [ ] Students can view their assigned lessons and mark them complete
+- [ ] Teachers can see which lessons each student has viewed/completed
+- [ ] Logged-in users can access a Chord Change Timer: pick two chords or a sequence, count changes in 60 seconds, save scores, and track improvement over time
+- [ ] Logged-in users can access a Fretboard Tool: explore mode (click to reveal notes) and quiz mode (fill in notes from memory, get feedback)
+- [ ] Modern dark theme UI throughout
+
+### Out of Scope
+
+- Public access (no login) to any feature — resources require an account
+- Monetization / billing — free for all users in v1
+- Mobile apps — browser-only in v1; app support planned for future
+- Video hosting / uploads — teachers link to YouTube only
+- Built-in tab playback (Guitar Pro player) — tabs are text, images, or file downloads
+
+## Context
+
+- Primary users: guitar teachers (account owners) and their students (sub-accounts)
+- Teachers have a many-to-many relationship with students over time
+- Resources page (chord timer + fretboard tool) serves all logged-in users as practice utilities
+- Chord timer tracks improvement data per user over time — needs persistence
+- Fretboard tool is stateless (no progress to save) but has two modes
+- Target: browser-first, with future mobile app consideration — keep architecture clean
+
+## Constraints
+
+- **Platform**: Browser-only in v1
+- **Video**: No video hosting — YouTube embeds only (keeps storage costs and complexity low)
+- **Monetization**: None in v1 — no billing infrastructure needed
+- **Theme**: Dark mode throughout (this is a hard requirement, not a preference)
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Logged-in only for resources | Saves chord timer scores per user; enables future personalization | — Pending |
+| Teacher invites OR self-signup | Reduces friction for both teacher and student onboarding | — Pending |
+| YouTube embeds only (no upload) | Avoids video hosting cost and complexity in v1 | — Pending |
+| Mixed tab formats (text/image/file) | Teachers work differently; don't force one format | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd-complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-05-10 after initialization*

@@ -1,0 +1,150 @@
+# Roadmap: Guitar Instruction Platform
+
+## Overview
+
+Six phases deliver the core product loop from the inside out. Phase 1 establishes the irreversible foundation — authentication, role separation, and the dark theme that must be correct from the start. Phase 2 ships the full lesson delivery vertical (create → assign → view → complete) in one phase to avoid content-before-flow rework. Phase 3 adds the student onboarding paths (invite and self-register) and roster management. Phase 4 gives teachers visibility into engagement and completion. Phases 5 and 6 add the interactive practice tools — chord timer with score persistence, then the canvas-based fretboard explorer and quiz.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Auth and Dark Theme Foundation** - Authentication, role separation, TeacherStudent join table, dark theme baseline
+- [ ] **Phase 2: Lesson Content and Delivery Slice** - Full assign→view→complete vertical: lesson CRUD, assignment, student view, mark-complete
+- [ ] **Phase 3: Roster and Student Onboarding** - Teacher roster management, invite links, student self-registration with join codes
+- [ ] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries
+- [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
+- [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
+
+## Phase Details
+
+### Phase 1: Auth and Dark Theme Foundation
+**Goal**: Users can create accounts with distinct roles, authenticate, and experience the dark theme consistently throughout the app
+**Mode:** mvp
+**Depends on**: Nothing (first phase)
+**Requirements**: AUTH-01, AUTH-02, AUTH-03, AUTH-04, AUTH-05, AUTH-06, UI-01, UI-02
+**Success Criteria** (what must be TRUE):
+  1. User can sign up with email/password and receive a role (teacher or student) at account creation
+  2. User can sign in with Google OAuth and land in the correct role-scoped area
+  3. User can reset a forgotten password via an email link and regain access
+  4. User session persists across browser refresh without re-authentication
+  5. All pages render with the dark theme — no light-background leakage in browser defaults, third-party embeds, or file inputs
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+### Phase 2: Lesson Content and Delivery Slice
+**Goal**: A teacher can create a structured lesson, assign it to a student, and the student can open and complete it — the full core product loop is operational
+**Mode:** mvp
+**Depends on**: Phase 1
+**Requirements**: LESS-01, LESS-02, LESS-03, LESS-04, LESS-05, LESS-06, LESS-07, LESS-08, STUD-01, STUD-02, STUD-03, STUD-04
+**Success Criteria** (what must be TRUE):
+  1. Teacher can create a lesson with a title and ordered sections (notes, YouTube embed, tab content, practice goals), then edit or delete it
+  2. Teacher can assign a created lesson to an individual student and view the full assignment history
+  3. Student can see a list of their assigned lessons and open any lesson to read its full content
+  4. Student can mark a lesson as complete, and the completion is recorded with a timestamp
+  5. Student can view their own chord timer score history from within the student area
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+### Phase 3: Roster and Student Onboarding
+**Goal**: Teachers have a complete roster workflow — invite students, view and manage the roster — and students can self-register and connect to a teacher
+**Mode:** mvp
+**Depends on**: Phase 1
+**Requirements**: ROST-01, ROST-02, ROST-03, ROST-04, ROST-05
+**Success Criteria** (what must be TRUE):
+  1. Teacher can generate a shareable invite link and a student joining via that link is added to the teacher's roster
+  2. Student can self-register and connect to a specific teacher using a join code
+  3. Teacher can view their full student roster with all currently connected students listed
+  4. Teacher can remove a student from their roster, ending the teacher-student relationship
+  5. Teacher can view a specific student's chord timer score history from the roster view
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+### Phase 4: Progress Tracking
+**Goal**: Teachers can see which students have engaged with and completed each lesson, and review per-student completion summaries
+**Mode:** mvp
+**Depends on**: Phase 2
+**Requirements**: PROG-01, PROG-02
+**Success Criteria** (what must be TRUE):
+  1. Teacher can view a lesson and see which students completed it and when (with timestamps)
+  2. Teacher can pull up a per-student summary showing all assigned lessons and their current completion status
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+### Phase 5: Chord Change Timer
+**Goal**: Any logged-in user can run a timed chord-change session, save their score, and track improvement over time
+**Mode:** mvp
+**Depends on**: Phase 1
+**Requirements**: CHOR-01, CHOR-02, CHOR-03, CHOR-04, CHOR-05, CHOR-06, CHOR-07
+**Success Criteria** (what must be TRUE):
+  1. Logged-in user can choose a chord pair or a chord sequence (3–4 chords) from a full standard library (majors, minors, 7ths) to start a session
+  2. Timer runs for 60 seconds; after it ends the user enters their change count and saves the session with chord context and timestamp
+  3. User can view their score history grouped by chord combination and see improvement over time
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+### Phase 6: Fretboard Tool
+**Goal**: Any logged-in user can explore the guitar fretboard by clicking to reveal notes, and test their knowledge in quiz mode with immediate feedback
+**Mode:** mvp
+**Depends on**: Phase 1
+**Requirements**: FRET-01, FRET-02, FRET-03, FRET-04, FRET-05
+**Success Criteria** (what must be TRUE):
+  1. Logged-in user can view a standard 6-string, 12-fret guitar neck rendered correctly on both desktop and mobile without horizontal overflow
+  2. In explore mode, clicking any fret position reveals the note name for that position
+  3. In quiz mode, the fretboard is blank and the user types or selects a note for each position and receives immediate right/wrong feedback
+  4. User can switch between explore and quiz mode within the same session without losing their place
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
+- [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
+- [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
+**UI hint**: yes
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Auth and Dark Theme Foundation | 0/5 | Not started | - |
+| 2. Lesson Content and Delivery Slice | 0/TBD | Not started | - |
+| 3. Roster and Student Onboarding | 0/TBD | Not started | - |
+| 4. Progress Tracking | 0/TBD | Not started | - |
+| 5. Chord Change Timer | 0/TBD | Not started | - |
+| 6. Fretboard Tool | 0/TBD | Not started | - |
