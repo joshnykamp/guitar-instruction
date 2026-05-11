@@ -149,6 +149,7 @@ export const assignment = pgTable("assignment", {
   index("assignment_student_idx").on(table.studentId),
   index("assignment_teacher_idx").on(table.teacherId),
   index("assignment_lesson_idx").on(table.lessonId),
+  uniqueIndex("assignment_lesson_student_unique_idx").on(table.lessonId, table.studentId),
 ]);
 
 // Lesson completion records — unique per (assignmentId, studentId) to prevent duplicates (Pitfall 5)

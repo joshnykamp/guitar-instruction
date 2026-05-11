@@ -57,7 +57,7 @@ export async function assignLessonAction(
     lessonId,
     studentId,
     teacherId: session.user.id,
-  });
+  }).onConflictDoNothing();
 
   revalidatePath("/dashboard/assignments");
   return { success: true };
