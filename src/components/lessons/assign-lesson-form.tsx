@@ -60,15 +60,6 @@ export function AssignLessonForm({
     });
   }
 
-  function handleStudentAdded() {
-    // The server revalidates the path, but since this is a client component
-    // we hide the add student form and let the user know to refresh if needed.
-    // In practice, the parent page will revalidate via revalidatePath.
-    setShowAddStudent(false);
-    // Optimistically add a placeholder — real data will come after page refresh
-    // The page will revalidate via revalidatePath in the Server Action
-  }
-
   return (
     <Card className="mb-6">
       <CardContent className="pt-6">
@@ -131,8 +122,7 @@ export function AssignLessonForm({
                 {showAddStudent && (
                   <AddStudentForm
                     onSuccess={() => {
-                      handleStudentAdded();
-                      // Force a page reload to pick up newly added student
+                      // Reload to pick up newly added student from the server
                       window.location.reload();
                     }}
                     onCancel={() => setShowAddStudent(false)}
