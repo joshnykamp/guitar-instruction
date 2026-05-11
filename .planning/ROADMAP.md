@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 5 plans
 Plans:
 - [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
-- [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
+- [x] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
 - [ ] 01-05-PLAN.md — Dashboard + dark theme (role-contextual nav, responsive layout, theme toggle)
@@ -54,7 +54,7 @@ Plans:
   5. Student can view their own chord timer score history from within the student area
 **Plans**: 5 plans
 Plans:
-- [ ] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
+- [x] 01-01-PLAN.md — Walking Skeleton (Next.js, Tailwind, shadcn, Drizzle+Neon, Better Auth, dark theme, vitest stubs)
 - [ ] 01-02-PLAN.md — Email/password auth vertical (registration with role, login, session, sign-out)
 - [ ] 01-03-PLAN.md — Password reset vertical (forgot-password, reset-password, Resend)
 - [ ] 01-04-PLAN.md — Google OAuth vertical (OAuth button, role-select gate)
@@ -142,7 +142,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Auth and Dark Theme Foundation | 0/5 | Not started | - |
+| 1. Auth and Dark Theme Foundation | 2/5 | In Progress|  |
 | 2. Lesson Content and Delivery Slice | 0/TBD | Not started | - |
 | 3. Roster and Student Onboarding | 0/TBD | Not started | - |
 | 4. Progress Tracking | 0/TBD | Not started | - |

@@ -7,11 +7,11 @@
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can sign up with email and password
+- [x] **AUTH-01**: User can sign up with email and password
 - [ ] **AUTH-02**: User can sign in with Google OAuth
 - [ ] **AUTH-03**: User can reset password via email link
 - [x] **AUTH-04**: User session persists across browser refresh
-- [ ] **AUTH-05**: User can log out from any page
+- [x] **AUTH-05**: User can log out from any page
 - [x] **AUTH-06**: Teacher role and student role are distinct at the account level
 
 ### Roster
@@ -107,11 +107,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | Phase 1 | Pending |
+| AUTH-01 | Phase 1 | Complete |
 | AUTH-02 | Phase 1 | Pending |
 | AUTH-03 | Phase 1 | Pending |
 | AUTH-04 | Phase 1 | Complete |
-| AUTH-05 | Phase 1 | Pending |
+| AUTH-05 | Phase 1 | Complete |
 | AUTH-06 | Phase 1 | Complete |
 | ROST-01 | Phase 3 | Pending |
 | ROST-02 | Phase 3 | Pending |
