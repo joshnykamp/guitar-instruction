@@ -50,6 +50,13 @@ export default async function LessonDetailPage({
     redirect("/login");
   }
 
+  const role = session.user.role as string;
+
+  // Guard: only teachers and students may access lesson detail (CR-01)
+  if (role !== "teacher" && role !== "student") {
+    redirect("/dashboard");
+  }
+
   const { id } = await params;
 
   // Fetch the lesson
@@ -64,7 +71,6 @@ export default async function LessonDetailPage({
     notFound();
   }
 
-  const role = session.user.role as string;
   const isStudent = role === "student";
 
   // ── Student view ──────────────────────────────────────────────────────────
