@@ -500,7 +500,7 @@ await db
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **`teacherStudent` unique constraint migration strategy**
    - What we know: The table exists in production (Phase 1 ran `drizzle-kit push`). Adding a `uniqueIndex` to an existing table with data requires Postgres to scan all rows and may fail if there are existing duplicates.
