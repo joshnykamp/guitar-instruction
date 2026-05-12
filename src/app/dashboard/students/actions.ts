@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { teacherInvite, teacherStudent } from "@/lib/db/schema";
 import { eq, and, gt, desc } from "drizzle-orm";
+import { joinCodeSchema } from "@/lib/validations/roster";
 import { generateJoinCode } from "@/lib/utils";
 
 export async function generateInviteAction(): Promise<
@@ -63,6 +64,76 @@ export async function removeStudentAction(
     );
 
   revalidatePath("/dashboard/students");
+  return { success: true };
+}
+
+export async function redeemJoinCodeAction(
+  code: string
+): Promise<{ error: string } | { success: true }> {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user || session.user.role !== "student") {
+    return { error: "Unauthorized" };
+  }
+
+  // Validate code format (T-03-07)
+  const parsed = joinCodeSchema.safeParse({ code });
+  if (!parsed.success) {
+    return {
+      error:
+        "This code is invalid or has expired. Ask your teacher for a new link.",
+    };
+  }
+
+  // Query active invite
+  const [invite] = await db
+    .select()
+    .from(teacherInvite)
+    .where(
+      and(
+        eq(teacherInvite.code, parsed.data.code),
+        gt(teacherInvite.expiresAt, new Date())
+      )
+    )
+    .limit(1);
+
+  if (!invite) {
+    return {
+      error:
+        "This code is invalid or has expired. Ask your teacher for a new link.",
+    };
+  }
+
+  // Check if already connected to this teacher (D-08)
+  const [existing] = await db
+    .select()
+    .from(teacherStudent)
+    .where(
+      and(
+        eq(teacherStudent.teacherId, invite.teacherId),
+        eq(teacherStudent.studentId, session.user.id)
+      )
+    )
+    .limit(1);
+
+  if (existing) {
+    return {
+      error:
+        "You're already connected to this teacher. Go to your dashboard to see your lessons.",
+    };
+  }
+
+  // Insert teacher-student relationship (T-03-08: .onConflictDoNothing() + uniqueIndex)
+  await db
+    .insert(teacherStudent)
+    .values({
+      id: crypto.randomUUID(),
+      teacherId: invite.teacherId,
+      studentId: session.user.id,
+    })
+    .onConflictDoNothing();
+
+  revalidatePath("/dashboard");
   return { success: true };
 }
 
