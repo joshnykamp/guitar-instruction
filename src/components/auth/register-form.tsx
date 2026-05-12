@@ -14,12 +14,18 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 
 import { registerSchema, registerAction, type RegisterInput } from "@/app/(auth)/register/actions";
+import { redeemJoinCodeAction } from "@/app/dashboard/students/actions";
 import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 
-export function RegisterForm() {
+interface RegisterFormProps {
+  initialJoinCode?: string;
+}
+
+export function RegisterForm({ initialJoinCode = "" }: RegisterFormProps) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [joinCode, setJoinCode] = useState(initialJoinCode);
 
   const {
     register,
@@ -47,6 +53,12 @@ export function RegisterForm() {
     if ("error" in result) {
       setServerError(result.error);
       return;
+    }
+
+    // After successful registration, attempt to redeem join code if present
+    if (joinCode && joinCode.length === 6) {
+      await redeemJoinCodeAction(joinCode.toUpperCase());
+      // Ignore errors — user is already registered
     }
 
     router.push("/dashboard");
@@ -157,6 +169,25 @@ export function RegisterForm() {
           </p>
         )}
       </div>
+
+      {/* Optional join code field — only visible when role === "student" */}
+      {selectedRole === "student" && (
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="joinCode">Have a join code? (optional)</Label>
+          <Input
+            id="joinCode"
+            type="text"
+            placeholder="ABC123"
+            maxLength={6}
+            className="font-mono uppercase"
+            value={joinCode}
+            onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+          />
+          <p className="text-xs text-muted-foreground">
+            Enter the code from your teacher&apos;s invite link.
+          </p>
+        </div>
+      )}
 
       {/* Server error */}
       {serverError && (
