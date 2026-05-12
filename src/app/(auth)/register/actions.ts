@@ -1,18 +1,9 @@
 "use server";
 
 import { auth } from "@/lib/auth";
-import { z } from "zod";
+import { registerSchema } from "@/lib/validations/auth";
 
-export const registerSchema = z.object({
-  name: z.string().min(1, "Full name is required"),
-  email: z.string().email("Enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-  role: z.enum(["teacher", "student"], {
-    error: "Select a role to continue.",
-  }),
-});
-
-export type RegisterInput = z.infer<typeof registerSchema>;
+export type { RegisterInput } from "@/lib/validations/auth";
 
 export async function registerAction(formData: FormData): Promise<{ error: string } | { success: true }> {
   const parsed = registerSchema.safeParse({

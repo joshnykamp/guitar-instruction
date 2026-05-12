@@ -13,7 +13,8 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 
-import { registerSchema, registerAction, type RegisterInput } from "@/app/(auth)/register/actions";
+import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
+import { registerAction } from "@/app/(auth)/register/actions";
 import { redeemJoinCodeAction } from "@/app/dashboard/students/actions";
 import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 
