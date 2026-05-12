@@ -46,7 +46,7 @@ Declared values (must be multiples of 4). Source: project default + existing com
 
 Exceptions:
 - Sidebar nav item min-height: 40px (touch target, matches existing sidebar pattern `min-h-[40px]`)
-- Copy-to-clipboard button inline icon: 16px icon at 6px padding = 28px tap region — acceptable for desktop-first tool
+- Copy-to-clipboard button inline icon: 16px icon at 8px padding = 32px tap region — desktop-first tool
 - Code display monospace block: 8px vertical / 12px horizontal padding for legibility
 
 ---
@@ -58,14 +58,17 @@ All sizes use CSS custom properties via Tailwind v4 `@theme inline` mapping. Sou
 | Role | Size | Weight | Line Height | Tailwind Class |
 |------|------|--------|-------------|----------------|
 | Body | 14px | 400 (regular) | 1.5 | `text-sm` |
-| Label | 14px | 500 (medium) | 1.4 | `text-sm font-medium` |
+| Label | 14px | 600 (semibold) | 1.4 | `text-sm font-semibold` |
 | Heading | 16px | 600 (semibold) | 1.3 | `text-base font-semibold` |
 | Display | 20px | 600 (semibold) | 1.2 | `text-xl font-semibold` |
 
 Notes:
-- Join code display (6-char alphanumeric): `font-mono text-2xl font-bold tracking-widest` — special treatment for scanability
-- Expiry countdown: `text-xs text-muted-foreground` — subdued, never alarming until <24h
+- Join code display (6-char alphanumeric): `font-mono text-2xl font-semibold tracking-widest` — the mono font and wide tracking already provide scanability without needing bold weight
+- Expiry countdown: `text-sm text-muted-foreground` — subdued via color contrast alone, never alarming until <24h
+- Score history column headers: `text-sm font-semibold text-muted-foreground uppercase tracking-wide` — subordinated via color, not size
 - Page-level section headers (e.g., "Chord Timer Score History"): `text-base font-semibold` (heading role)
+
+Total declared sizes: 4 (14px, 16px, 20px, 24px). Total declared weights: 2 (400, 600).
 
 ---
 
@@ -124,6 +127,8 @@ Accent is NOT used for: student card hover, expiry badge, score history table he
 
 ## Page Layouts
 
+Primary focal point: InviteLinkBlock — the full-width card is the visual anchor for the teacher on first arrival; the student grid is secondary.
+
 ### `/dashboard/students` — Roster Page (teacher only)
 
 Structure (top to bottom):
@@ -135,7 +140,7 @@ Structure (top to bottom):
 `InviteLinkBlock` internal layout:
 - Label row: "Invite students" heading + `Badge` showing expiry
 - URL display: monospace input-style box (read-only), copy icon button to the right
-- Code row: "Or share code:" label + `font-mono text-2xl font-bold tracking-widest` code display
+- Code row: "Or share code:" label + `font-mono text-2xl font-semibold tracking-widest` code display
 - Action row: "Regenerate" button (variant="outline"), right-aligned
 
 `StudentCard` internal layout:
@@ -153,7 +158,7 @@ Structure (top to bottom):
 
 `ScoreHistoryTable` stub layout:
 - Table wrapper with columns: Chord Combination | Count | Date
-- Column headers: `text-xs font-medium text-muted-foreground uppercase tracking-wide`
+- Column headers: `text-sm font-semibold text-muted-foreground uppercase tracking-wide`
 - Body: `EmptyState` component centered below headers with icon `Timer` from lucide
 
 ### `/dashboard/join` — Join a Teacher (logged-in student)
@@ -174,7 +179,7 @@ No UI of its own — pure redirect logic:
 Existing form gains one optional field below the Role toggle:
 - Label: "Have a join code? (optional)"
 - Input: placeholder "ABC123", `font-mono uppercase`, maxLength=6, auto-uppercased on change
-- Helper text: "Enter the code from your teacher's invite link." (`text-xs text-muted-foreground`)
+- Helper text: "Enter the code from your teacher's invite link." (`text-sm text-muted-foreground`)
 - Field only shown when role="student" is selected (conditional render)
 
 ---
@@ -238,7 +243,7 @@ Existing form gains one optional field below the Role toggle:
 | Remove dialog body | "Remove [Name] from your roster? This won't delete their account." | D-13 verbatim |
 | Redeem success (redirect, no copy needed) | — redirects immediately | D-04 |
 | Error — invalid/expired code | "This code is invalid or has expired. Ask your teacher for a new link." | D-09 verbatim |
-| Error — already connected | "You're already connected to this teacher." | D-08 (adapted to second person) |
+| Error — already connected | "You're already connected to this teacher. Go to your dashboard to see your lessons." | D-08 (adapted to second person + solution path) |
 | Error — remove failed | "Failed to remove student. Please try again." | Default |
 | Error — regenerate failed | "Failed to regenerate. Try again." | Default |
 | Registration join code label | "Have a join code? (optional)" | Default |
