@@ -82,7 +82,7 @@ Plans:
 - [x] 03-03-PLAN.md — Student join flow (public /join/[code] redirect, /dashboard/join page, register form extension)
 
 **Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 03-04-PLAN.md — Student detail page (IDOR-protected detail view, score history table stub)
+- [x] 03-04-PLAN.md — Student detail page (IDOR-protected detail view, score history table stub)
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 03-05-PLAN.md — Schema push + full verification + manual walkthrough
