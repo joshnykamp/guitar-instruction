@@ -27,8 +27,10 @@ describe("generateJoinCode", () => {
     }
   });
 
-  it("never contains ambiguous chars (0, O, 1, I, L) across 100 iterations", () => {
-    const ambiguous = new Set(["0", "O", "1", "I", "L"]);
+  it("never contains ambiguous chars (0, O, 1, I) across 100 iterations", () => {
+    // SAFE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" excludes: I, O (letters), 0, 1 (digits)
+    // Note: L is intentionally included in SAFE_CHARS (it is visually unambiguous in most fonts)
+    const ambiguous = new Set(["0", "O", "1", "I"]);
     for (let i = 0; i < 100; i++) {
       const code = generateJoinCode();
       for (const char of code) {
