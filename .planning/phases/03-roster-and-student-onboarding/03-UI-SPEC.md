@@ -87,7 +87,7 @@ All values use CSS variables from globals.css `.dark` block. This is a dark-mode
 | Border | `--border` | oklch(1 0 0 / 10%) | All card/section borders |
 
 Accent (`--primary`) reserved for:
-1. Primary CTA buttons ("Generate Invite Link", "Regenerate", "Redeem Code", "Join Teacher")
+1. Primary CTA buttons ("Generate Invite Link", "Regenerate Link", "Redeem Code", "Join Teacher")
 2. Active sidebar nav item: `border-primary bg-primary/10`
 3. Selected role card border: `border-primary bg-primary/10` (matches existing register form pattern)
 4. Focus ring: `ring-ring` (auto via shadcn)
@@ -103,7 +103,7 @@ Accent is NOT used for: student card hover, expiry badge, score history table he
 
 | Component | Path | Description |
 |-----------|------|-------------|
-| `InviteLinkBlock` | `src/components/roster/invite-link-block.tsx` | Shows full URL, copy button, 6-char code, expiry, Regenerate button. Top of roster page. |
+| `InviteLinkBlock` | `src/components/roster/invite-link-block.tsx` | Shows full URL, copy button, 6-char code, expiry, Regenerate Link button. Top of roster page. |
 | `StudentCard` | `src/components/roster/student-card.tsx` | Avatar + name + email + Remove button. Links to `/dashboard/students/[studentId]`. Uses existing `Avatar`, `Card`, `Button`. |
 | `RemoveStudentDialog` | `src/components/roster/remove-student-dialog.tsx` | Wraps shadcn `Dialog`. Triggered by Remove button on StudentCard. |
 | `JoinCodeForm` | `src/components/roster/join-code-form.tsx` | Single Input + submit button. Used on `/dashboard/join` page and inline on register form (optional field). |
@@ -141,7 +141,7 @@ Structure (top to bottom):
 - Label row: "Invite students" heading + `Badge` showing expiry
 - URL display: monospace input-style box (read-only), copy icon button to the right
 - Code row: "Or share code:" label + `font-mono text-2xl font-semibold tracking-widest` code display
-- Action row: "Regenerate" button (variant="outline"), right-aligned
+- Action row: "Regenerate Link" button (variant="outline"), right-aligned
 
 `StudentCard` internal layout:
 - `CardHeader`: `Avatar` (40px, initials fallback) + name (`text-base font-semibold`) + email (`text-sm text-muted-foreground`)
@@ -194,7 +194,7 @@ Existing form gains one optional field below the Role toggle:
 
 ### Regenerate invite code
 
-- Button: "Regenerate" (`variant="outline"`)
+- Button: "Regenerate Link" (`variant="outline"`)
 - No confirmation dialog — the invite is a low-stakes asset
 - On click: Server Action call → optimistic UI clears old code and shows spinner → new code + new expiry rendered on success
 - On error: inline error text below the block ("Failed to regenerate. Try again.")
@@ -204,7 +204,7 @@ Existing form gains one optional field below the Role toggle:
 - Trigger: "Remove" button on `StudentCard`
 - Opens `RemoveStudentDialog` (shadcn `Dialog`)
 - Dialog content: "Remove [Student Name] from your roster? This won't delete their account."
-- Two buttons in `DialogFooter`: "Cancel" (`variant="outline"`) + "Remove" (`variant="destructive"`)
+- Two buttons in `DialogFooter`: "Keep Student" (`variant="outline"`) + "Remove Student" (`variant="destructive"`)
 - On confirm: Server Action call → dialog closes → card removed from grid (optimistic or refetch)
 - No undo after confirmation (per D-13)
 
@@ -230,9 +230,10 @@ Existing form gains one optional field below the Role toggle:
 | Element | Copy | Source |
 |---------|------|--------|
 | Primary CTA — generate first invite | "Generate Invite Link" | Default |
-| Primary CTA — regenerate invite | "Regenerate" | D-12 |
+| Primary CTA — regenerate invite | "Regenerate Link" | D-12 |
 | Primary CTA — join teacher | "Join Teacher" | Default |
-| Primary CTA — remove student (dialog confirm) | "Remove" | D-13 |
+| Primary CTA — remove student (dialog confirm) | "Remove Student" | D-13 |
+| Dialog cancel — remove student | "Keep Student" | Default |
 | Roster empty state heading | "No students yet" | Claude's Discretion (CONTEXT.md) |
 | Roster empty state body | "Share the invite link above to add your first student." | Claude's Discretion — references the block above it |
 | Score history empty state heading | "No scores yet" | D-15 |
