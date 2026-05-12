@@ -79,7 +79,7 @@ Plans:
 - [x] 03-02-PLAN.md — Teacher roster page (invite link block, student card grid, remove dialog, sidebar fix)
 
 **Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 03-03-PLAN.md — Student join flow (public /join/[code] redirect, /dashboard/join page, register form extension)
+- [x] 03-03-PLAN.md — Student join flow (public /join/[code] redirect, /dashboard/join page, register form extension)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 03-04-PLAN.md — Student detail page (IDOR-protected detail view, score history table stub)
