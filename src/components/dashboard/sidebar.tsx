@@ -15,7 +15,7 @@ interface SidebarProps {
 }
 
 const teacherNavItems = [
-  { label: "Students", icon: Users, href: "/dashboard" },
+  { label: "Students", icon: Users, href: "/dashboard/students" },
   { label: "Lessons", icon: BookOpen, href: "/dashboard/lessons" },
   { label: "Assignments", icon: ClipboardList, href: "/dashboard/assignments" },
 ];
