@@ -75,7 +75,7 @@ Plans:
 **Plans**: 5 plans
 Plans:
 **Wave 1**
-- [ ] 03-01-PLAN.md — Schema + validations + tests (teacherInvite table, uniqueIndex, joinCodeSchema, generateJoinCode)
+- [x] 03-01-PLAN.md — Schema + validations + tests (teacherInvite table, uniqueIndex, joinCodeSchema, generateJoinCode)
 - [ ] 03-02-PLAN.md — Teacher roster page (invite link block, student card grid, remove dialog, sidebar fix)
 
 **Wave 2** *(blocked on Wave 1 completion)*
