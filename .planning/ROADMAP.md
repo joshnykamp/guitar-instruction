@@ -76,7 +76,7 @@ Plans:
 Plans:
 **Wave 1**
 - [x] 03-01-PLAN.md — Schema + validations + tests (teacherInvite table, uniqueIndex, joinCodeSchema, generateJoinCode)
-- [ ] 03-02-PLAN.md — Teacher roster page (invite link block, student card grid, remove dialog, sidebar fix)
+- [x] 03-02-PLAN.md — Teacher roster page (invite link block, student card grid, remove dialog, sidebar fix)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 03-03-PLAN.md — Student join flow (public /join/[code] redirect, /dashboard/join page, register form extension)
