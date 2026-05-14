@@ -133,7 +133,8 @@ export async function redeemJoinCodeAction(
     })
     .onConflictDoNothing();
 
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/students");
+  revalidatePath("/dashboard", "layout");
   return { success: true };
 }
 

@@ -15,7 +15,6 @@ import { Separator } from "@/components/ui/separator";
 
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
 import { registerAction } from "@/app/(auth)/register/actions";
-import { redeemJoinCodeAction } from "@/app/dashboard/students/actions";
 import { GoogleOAuthButton } from "@/components/auth/google-oauth-button";
 
 interface RegisterFormProps {
@@ -49,17 +48,13 @@ export function RegisterForm({ initialJoinCode = "" }: RegisterFormProps) {
     formData.set("password", data.password);
     formData.set("role", data.role);
 
+    if (joinCode) formData.set("joinCode", joinCode);
+
     const result = await registerAction(formData);
 
     if ("error" in result) {
       setServerError(result.error);
       return;
-    }
-
-    // After successful registration, attempt to redeem join code if present
-    if (joinCode && joinCode.length === 6) {
-      await redeemJoinCodeAction(joinCode.toUpperCase());
-      // Ignore errors — user is already registered
     }
 
     router.push("/dashboard");

@@ -1,7 +1,11 @@
 "use server";
 
 import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { teacherInvite, teacherStudent } from "@/lib/db/schema";
+import { and, eq, gt } from "drizzle-orm";
 import { registerSchema } from "@/lib/validations/auth";
+import { joinCodeSchema } from "@/lib/validations/roster";
 
 export type { RegisterInput } from "@/lib/validations/auth";
 
@@ -20,6 +24,13 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
 
   const { name, email, password, role } = parsed.data;
 
+  // Optional join code — only relevant for students
+  const rawJoinCode = formData.get("joinCode");
+  const joinCode =
+    role === "student" && typeof rawJoinCode === "string" && rawJoinCode.length === 6
+      ? rawJoinCode.toUpperCase()
+      : null;
+
   try {
     const result = await auth.api.signUpEmail({
       body: { name, email, password, role },
@@ -27,6 +38,26 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
 
     if (!result || !result.user) {
       return { error: "Something went wrong. Please try again." };
+    }
+
+    // If a valid join code was provided, redeem it now using the new user's id directly.
+    // We can't use redeemJoinCodeAction here because the session cookie isn't set yet.
+    if (joinCode) {
+      const codeParsed = joinCodeSchema.safeParse({ code: joinCode });
+      if (codeParsed.success) {
+        const [invite] = await db
+          .select()
+          .from(teacherInvite)
+          .where(and(eq(teacherInvite.code, codeParsed.data.code), gt(teacherInvite.expiresAt, new Date())))
+          .limit(1);
+
+        if (invite) {
+          await db
+            .insert(teacherStudent)
+            .values({ id: crypto.randomUUID(), teacherId: invite.teacherId, studentId: result.user.id })
+            .onConflictDoNothing();
+        }
+      }
     }
 
     return { success: true };
