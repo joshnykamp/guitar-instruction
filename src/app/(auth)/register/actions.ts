@@ -31,6 +31,24 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
       ? rawJoinCode.toUpperCase()
       : null;
 
+  // Validate join code BEFORE creating the account — don't create accounts with bad codes
+  let invite = null;
+  if (joinCode) {
+    const codeParsed = joinCodeSchema.safeParse({ code: joinCode });
+    if (!codeParsed.success) {
+      return { error: "That join code is invalid. Check the code and try again." };
+    }
+    const [found] = await db
+      .select()
+      .from(teacherInvite)
+      .where(and(eq(teacherInvite.code, codeParsed.data.code), gt(teacherInvite.expiresAt, new Date())))
+      .limit(1);
+    if (!found) {
+      return { error: "That join code is invalid or has expired. Ask your teacher for a new link." };
+    }
+    invite = found;
+  }
+
   try {
     const result = await auth.api.signUpEmail({
       body: { name, email, password, role },
@@ -40,24 +58,12 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
       return { error: "Something went wrong. Please try again." };
     }
 
-    // If a valid join code was provided, redeem it now using the new user's id directly.
-    // We can't use redeemJoinCodeAction here because the session cookie isn't set yet.
-    if (joinCode) {
-      const codeParsed = joinCodeSchema.safeParse({ code: joinCode });
-      if (codeParsed.success) {
-        const [invite] = await db
-          .select()
-          .from(teacherInvite)
-          .where(and(eq(teacherInvite.code, codeParsed.data.code), gt(teacherInvite.expiresAt, new Date())))
-          .limit(1);
-
-        if (invite) {
-          await db
-            .insert(teacherStudent)
-            .values({ id: crypto.randomUUID(), teacherId: invite.teacherId, studentId: result.user.id })
-            .onConflictDoNothing();
-        }
-      }
+    // Redeem join code using the new user's id directly (session cookie not set yet)
+    if (invite) {
+      await db
+        .insert(teacherStudent)
+        .values({ id: crypto.randomUUID(), teacherId: invite.teacherId, studentId: result.user.id })
+        .onConflictDoNothing();
     }
 
     return { success: true };
