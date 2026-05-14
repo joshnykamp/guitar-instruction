@@ -28,19 +28,18 @@ created: 2026-05-14
 
 ## Spacing Scale
 
-Declared values (multiples of 4). All values already used in the codebase — no new tokens introduced.
+Declared values (multiples of 4, plus one named exception). All values already used in the codebase — no new tokens introduced.
 
 | Token | Value | Usage |
 |-------|-------|-------|
 | xs | 4px | Icon gaps (ArrowLeft gap-1) |
 | sm | 8px | Inline padding within badge text |
+| sm-plus | 12px | Table cell vertical padding (py-3) |
 | md | 16px | Cell horizontal padding (px-4 = 16px), default element gap |
 | lg | 24px | Separator margin (my-6 = 24px), section vertical rhythm |
 | xl | 32px | mt-8 (32px) between assignment history block and form above |
 | 2xl | 48px | — |
 | 3xl | 64px | — |
-
-Exceptions: none for this phase. Cell vertical padding is py-3 (12px) — intentional table density, matches assignments page.
 
 ---
 
@@ -48,10 +47,12 @@ Exceptions: none for this phase. Cell vertical padding is py-3 (12px) — intent
 
 All values sourced from existing student detail page and assignments page. No new type styles introduced.
 
+Two weights only: 400 (regular) and 600 (semibold).
+
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 14px (text-sm) | 400 (regular) | 1.5 | Table cell content, badge labels, back link, muted-foreground dates |
-| Label | 14px (text-sm) | 500 (medium) | 1.5 | Table column headers (font-medium text-muted-foreground) |
+| Label | 14px (text-sm) | 600 (semibold) | 1.5 | Table column headers (font-semibold text-muted-foreground) |
 | Heading | 16px (text-base) | 600 (semibold) | 1.2 | Section heading "Assigned Lessons" (matches existing "Chord Timer Score History" h2) |
 | Display | 20px (text-xl) | 600 (semibold) | 1.2 | Student name h1 — already on page, not added by Phase 4 |
 
@@ -143,7 +144,7 @@ Row order: `ORDER BY assignment.createdAt DESC` (most recent first, per D-08).
 ### Header row classes
 ```
 border-b border-border bg-muted/50
-th: px-4 py-3 text-left font-medium text-muted-foreground
+th: px-4 py-3 text-left font-semibold text-muted-foreground
 ```
 
 ### Body row classes
