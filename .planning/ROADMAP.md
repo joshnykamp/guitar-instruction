@@ -112,7 +112,7 @@ Plans:
   3. User can view their score history grouped by chord combination and see improvement over time
 **Plans**: 1 plan
 Plans:
-- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
+- [x] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ### Phase 6: Fretboard Tool
