@@ -1,0 +1,33 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { eq, desc } from "drizzle-orm";
+
+import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { chordTimerScore } from "@/lib/db/schema";
+
+// T-05-04: Query scoped to session.user.id — users can only see their own scores
+export default async function PracticePage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user) {
+    redirect("/login");
+  }
+
+  // Fetch this user's chord timer score history, newest first
+  const scores = await db
+    .select()
+    .from(chordTimerScore)
+    .where(eq(chordTimerScore.userId, session.user.id))
+    .orderBy(desc(chordTimerScore.recordedAt));
+
+  return (
+    <div>
+      <h1 className="text-xl font-semibold text-foreground mb-6">
+        Practice Tools
+      </h1>
+      {/* ChordTimerClient will be added in Plan 02 */}
+      {/* scores prop: {scores} */}
+    </div>
+  );
+}

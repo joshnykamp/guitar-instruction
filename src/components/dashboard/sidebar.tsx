@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ClipboardList, LogOut, Users } from "lucide-react";
+import { BookOpen, ClipboardList, LogOut, Timer, Users } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 import { signOut } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,6 +18,7 @@ const teacherNavItems = [
   { label: "Students", icon: Users, href: "/dashboard/students" },
   { label: "Lessons", icon: BookOpen, href: "/dashboard/lessons" },
   { label: "Assignments", icon: ClipboardList, href: "/dashboard/assignments" },
+  { label: "Practice Tools", icon: Timer, href: "/dashboard/practice" },
 ];
 
 const studentNavItems = [
