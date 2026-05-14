@@ -113,7 +113,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 **Wave 1**
-- [ ] 05-01-PLAN.md — Chord library, Zod schema, unit tests, Server Action, practice page scaffold, navigation wiring
+- [x] 05-01-PLAN.md — Chord library, Zod schema, unit tests, Server Action, practice page scaffold, navigation wiring
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 05-02-PLAN.md — ChordTimerClient state machine (picker, running, entry, saved) + practice page wiring
