@@ -553,17 +553,17 @@ Manual-only (UI interaction — not automatable with node environment):
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Chord value string format for enharmonic equivalents**
+1. **Chord value string format for enharmonic equivalents** — RESOLVED
    - What we know: D-03 mentions "A#/Bb" and "C#/Db" — the chord picker shows both names in the label
    - What's unclear: Should the stored `value` be `"Bb"` or `"A#"`? (Affects history grouping — a user who saves "Bb-G" and another who saves "A#-G" would get separate accordion groups)
-   - Recommendation: Pick one canonical form per pitch class (e.g., always sharps: `"A#"`) and label it `"A#/Bb"`. This is Claude's discretion per the CONTEXT.md.
+   - Recommendation: Pick one canonical form per pitch class (e.g., always sharps: `"A#"`) and label it `"A#/Bb"`. This is Claude's discretion per the CONTEXT.md. **RESOLVED: Use canonical flat notation (Bb/Eb/Ab/Db/Gb) for enharmonics — per Plan 01 Task 1 acceptance criteria.**
 
-2. **"+ Add chord" button in Sequence mode — is the 4th slot optional after being revealed?**
+2. **"+ Add chord" button in Sequence mode — is the 4th slot optional after being revealed?** — RESOLVED
    - What we know: UI-SPEC says "Fourth slot appears as a '+ Add chord' button that reveals a fourth Select when clicked. All present slots must be filled before Start is enabled."
    - What's unclear: If the user reveals the 4th slot then clears it, can they still start with 3 chords?
-   - Recommendation: Once revealed, the 4th slot becomes required (shown and must be filled). A "Remove" affordance is not in scope per D-02 — keep it simple.
+   - Recommendation: Once revealed, the 4th slot becomes required (shown and must be filled). A "Remove" affordance is not in scope per D-02 — keep it simple. **RESOLVED: Once revealed, the 4th slot is required (must be filled before Start is enabled) — per Plan 02 Task 1 action spec.**
 
 ---
 
