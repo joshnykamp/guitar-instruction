@@ -6,7 +6,7 @@ import { ArrowLeft, BookOpen } from "lucide-react";
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { teacherStudent, user, assignment, lesson, lessonCompletion } from "@/lib/db/schema";
+import { teacherStudent, user, assignment, lesson, lessonCompletion, chordTimerScore } from "@/lib/db/schema";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
@@ -82,6 +82,13 @@ export default async function StudentDetailPage({
       )
     )
     .orderBy(desc(assignment.createdAt));
+
+  // Fetch student's chord timer scores (T-05-08: IDOR safe — rosterRows check above ensures teacher owns this student)
+  const studentScores = await db
+    .select()
+    .from(chordTimerScore)
+    .where(eq(chordTimerScore.userId, studentId))
+    .orderBy(desc(chordTimerScore.recordedAt));
 
   return (
     <div>
@@ -168,7 +175,7 @@ export default async function StudentDetailPage({
 
       {/* Score history section */}
       <h2 className="text-base font-semibold mb-4">Chord Timer Score History</h2>
-      <ScoreHistoryTable />
+      <ScoreHistoryTable scores={studentScores} />
     </div>
   );
 }
