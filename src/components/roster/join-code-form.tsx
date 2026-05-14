@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
@@ -10,39 +8,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { joinCodeSchema, type JoinCodeInput } from "@/lib/validations/roster";
 import { redeemJoinCodeAction } from "@/app/dashboard/students/actions";
 
-interface JoinCodeFormProps {
-  initialCode?: string;
-}
-
-export function JoinCodeForm({ initialCode = "" }: JoinCodeFormProps) {
+export function JoinCodeForm({ initialCode = "" }: { initialCode?: string }) {
   const router = useRouter();
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [code, setCode] = useState(initialCode.toUpperCase());
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<JoinCodeInput>({
-    resolver: zodResolver(joinCodeSchema),
-    defaultValues: { code: initialCode },
-  });
-
-  async function onSubmit(data: JoinCodeInput) {
-    setServerError(null);
-    const result = await redeemJoinCodeAction(data.code);
-    if ("error" in result) {
-      setServerError(result.error);
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = code.trim();
+    if (trimmed.length !== 6) {
+      setError("Join code must be 6 characters.");
       return;
     }
-    router.push("/dashboard");
+    setError(null);
+    startTransition(async () => {
+      const result = await redeemJoinCodeAction(trimmed);
+      if ("error" in result) {
+        setError(result.error);
+      } else {
+        router.push("/dashboard");
+      }
+    });
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="code">Join code</Label>
         <Input
@@ -52,32 +45,22 @@ export function JoinCodeForm({ initialCode = "" }: JoinCodeFormProps) {
           maxLength={6}
           className="font-mono uppercase"
           aria-describedby="code-helper"
-          aria-invalid={!!errors.code}
-          {...register("code", {
-            onChange: (e) => {
-              const upper = e.target.value.toUpperCase();
-              setValue("code", upper, { shouldValidate: false });
-            },
-          })}
+          value={code}
+          onChange={(e) => setCode(e.target.value.toUpperCase())}
         />
         <p id="code-helper" className="text-sm text-muted-foreground">
           Enter the code from your teacher&apos;s invite link.
         </p>
-        {errors.code && (
-          <p className="text-xs text-destructive" role="alert">
-            {errors.code.message}
-          </p>
-        )}
       </div>
 
-      {serverError && (
+      {error && (
         <p className="text-sm text-destructive" role="alert">
-          {serverError}
+          {error}
         </p>
       )}
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? (
+      <Button type="submit" disabled={isPending} className="w-full">
+        {isPending ? (
           <>
             <Loader2 size={16} className="animate-spin mr-2" />
             Joining...
