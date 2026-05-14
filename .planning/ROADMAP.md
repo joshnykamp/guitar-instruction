@@ -96,7 +96,9 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Teacher can view a lesson and see which students completed it and when (with timestamps)
   2. Teacher can pull up a per-student summary showing all assigned lessons and their current completion status
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ### Phase 5: Chord Change Timer
@@ -108,7 +110,9 @@ Plans:
   1. Logged-in user can choose a chord pair or a chord sequence (3–4 chords) from a full standard library (majors, minors, 7ths) to start a session
   2. Timer runs for 60 seconds; after it ends the user enters their change count and saves the session with chord context and timestamp
   3. User can view their score history grouped by chord combination and see improvement over time
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ### Phase 6: Fretboard Tool
@@ -121,7 +125,9 @@ Plans:
   2. In explore mode, clicking any fret position reveals the note name for that position
   3. In quiz mode, the fretboard is blank and the user types or selects a note for each position and receives immediate right/wrong feedback
   4. User can switch between explore and quiz mode within the same session without losing their place
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ## Progress
