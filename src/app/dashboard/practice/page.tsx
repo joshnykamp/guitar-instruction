@@ -5,6 +5,7 @@ import { eq, desc } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { chordTimerScore } from "@/lib/db/schema";
+import { ChordTimerClient } from "@/components/chord-timer/chord-timer-client";
 
 // T-05-04: Query scoped to session.user.id — users can only see their own scores
 export default async function PracticePage() {
@@ -26,8 +27,7 @@ export default async function PracticePage() {
       <h1 className="text-xl font-semibold text-foreground mb-6">
         Practice Tools
       </h1>
-      {/* ChordTimerClient will be added in Plan 02 */}
-      {/* scores prop: {scores} */}
+      <ChordTimerClient initialScores={scores} />
     </div>
   );
 }
