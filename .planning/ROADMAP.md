@@ -127,7 +127,7 @@ Plans:
   4. User can switch between explore and quiz mode within the same session without losing their place
 **Plans**: 1 plan
 Plans:
-- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
+- [x] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ## Progress
