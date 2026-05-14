@@ -42,8 +42,8 @@
 
 ### Progress Tracking
 
-- [ ] **PROG-01**: Teacher can see which students completed each lesson and when
-- [ ] **PROG-02**: Teacher can view a per-student summary of all assigned lessons and their completion status
+- [x] **PROG-01**: Teacher can see which students completed each lesson and when
+- [x] **PROG-02**: Teacher can view a per-student summary of all assigned lessons and their completion status
 
 ### Chord Timer
 
@@ -130,8 +130,8 @@
 | STUD-02 | Phase 2 | Complete |
 | STUD-03 | Phase 2 | Complete |
 | STUD-04 | Phase 2 | Complete |
-| PROG-01 | Phase 4 | Pending |
-| PROG-02 | Phase 4 | Pending |
+| PROG-01 | Phase 4 | Complete |
+| PROG-02 | Phase 4 | Complete |
 | CHOR-01 | Phase 5 | Pending |
 | CHOR-02 | Phase 5 | Pending |
 | CHOR-03 | Phase 5 | Pending |

@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Auth and Dark Theme Foundation** - Authentication, role separation, TeacherStudent join table, dark theme baseline (completed 2026-05-11)
 - [x] **Phase 2: Lesson Content and Delivery Slice** - Full assign→view→complete vertical: lesson CRUD, assignment, student view, mark-complete (completed 2026-05-11)
 - [ ] **Phase 3: Roster and Student Onboarding** - Teacher roster management, invite links, student self-registration with join codes
-- [ ] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries
+- [x] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries (completed 2026-05-14)
 - [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
 
@@ -98,7 +98,7 @@ Plans:
   2. Teacher can pull up a per-student summary showing all assigned lessons and their current completion status
 **Plans**: 1 plan
 Plans:
-- [ ] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
+- [x] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
 **UI hint**: yes
 
 ### Phase 5: Chord Change Timer
@@ -140,6 +140,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Auth and Dark Theme Foundation | 5/5 | Complete   | 2026-05-11 |
 | 2. Lesson Content and Delivery Slice | 5/5 | Complete   | 2026-05-11 |
 | 3. Roster and Student Onboarding | 0/5 | In progress | - |
-| 4. Progress Tracking | 0/TBD | Not started | - |
+| 4. Progress Tracking | 1/1 | Complete   | 2026-05-14 |
 | 5. Chord Change Timer | 0/TBD | Not started | - |
 | 6. Fretboard Tool | 0/TBD | Not started | - |

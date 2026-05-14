@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Phase 4 UI-SPEC approved
-last_updated: "2026-05-14T18:06:53.560Z"
-last_activity: 2026-05-14 -- Phase 04 planning complete
+status: verifying
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-05-14T21:40:00.554Z"
+last_activity: 2026-05-14
 progress:
   total_phases: 6
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 16
-  completed_plans: 15
-  percent: 50
+  completed_plans: 16
+  percent: 100
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-10)
 
 **Core value:** A teacher can share a complete, structured lesson with a student in one place — video, tab, notes, and practice goals — and track whether the student engaged with it.
-**Current focus:** Phase 03 — roster-and-student-onboarding
+**Current focus:** Phase 04 — progress-tracking
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-05-14 -- Phase 04 planning complete
+Phase: 04 (progress-tracking) — EXECUTING
+Plan: 1 of 1
+Status: Phase complete — ready for verification
+Last activity: 2026-05-14
 
 Progress: [██████████] 100%
 
@@ -61,6 +61,7 @@ Progress: [██████████] 100%
 | Phase 02 P03 | 2min | 2 tasks | 5 files |
 | Phase 02 P04 | 215s | 3 tasks | 5 files |
 | Phase 02 P05 | 174 | 2 tasks | 7 files |
+| Phase 04 P01 | 128s | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase ?]: Assignment history uses innerJoin for required data and leftJoin for optional lessonCompletion (completion status)
 - [Phase ?]: MarkCompleteButton uses useState for optimistic completed state to avoid full page re-fetch after mutation
 - [Phase ?]: Student lesson detail: TAB_ORDER filter renders only section types present — no empty tabs
+- [Phase ?]: No new components or schema — reused existing Badge, EmptyState, Separator, plain table HTML
+- [Phase ?]: leftJoin on lessonCompletion with query scoped by session.user.id + studentId satisfies T-04-02 IDOR prevention
 
 ### Pending Todos
 
@@ -99,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-14T17:51:30.584Z
-Stopped at: Phase 4 UI-SPEC approved
-Resume file: .planning/phases/04-progress-tracking/04-UI-SPEC.md
+Last session: 2026-05-14T21:40:00.547Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

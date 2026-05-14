@@ -36,8 +36,8 @@ metrics:
   duration: "128s"
   completed_date: "2026-05-14"
   tasks_total: 2
-  tasks_completed: 1
-  tasks_at_checkpoint: 1
+  tasks_completed: 2
+  tasks_at_checkpoint: 0
 ---
 
 # Phase 04 Plan 01: Assigned Lessons Section on Student Detail Page — Summary
@@ -49,10 +49,7 @@ metrics:
 | Task | Name | Commit | Files |
 |------|------|--------|-------|
 | 1 | Add Assigned Lessons query and table section to student detail page | 521628a | src/app/dashboard/students/[studentId]/page.tsx |
-
-## Checkpoint Reached
-
-**Task 2 (checkpoint:human-verify):** Visual verification of Assigned Lessons section. Requires teacher to navigate to student detail page, confirm table renders with correct badge styling, empty state, and lesson links.
+| 2 | Visual verification of Assigned Lessons section | (checkpoint:human-verify — approved) | — |
 
 ## What Was Built
 
