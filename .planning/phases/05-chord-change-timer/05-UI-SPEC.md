@@ -57,12 +57,13 @@ Source: Inferred from existing pages (`mt-8` for sections in `page.tsx`, `px-4 p
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 14px (`text-sm`) | 400 (regular) | 1.5 | Score table dates, chord combo labels in history, button labels |
-| Label | 16px (`text-base`) | 500 (medium) | 1.5 | Section subheadings (e.g. "Chord Timer Scores"), accordion combo name, count input label |
+| Label | 16px (`text-base`) | 400 (regular) | 1.5 | Section subheadings (e.g. "Chord Timer Scores"), accordion combo name, count input label |
 | Heading | 20px (`text-xl`) | 600 (semibold) | 1.2 | Page heading "Practice Tools" — matches existing `text-xl font-semibold` pattern |
-| Display | 72px (`text-7xl` or equivalent) | 700 (bold) | 1.0 | Live countdown number only — must be immediately readable at a glance |
+| Display | 72px (`text-7xl` or equivalent) | 600 (semibold) | 1.0 | Live countdown number only — must be immediately readable at a glance |
 
 Notes:
-- The display size (72px) is the only non-standard size in this phase. It is reserved exclusively for the live countdown number (`"60"`, `"59"`, ...) in the running state.
+- The display size (72px) is the only non-standard size in this phase. It is reserved exclusively for the live countdown number (`"60"`, `"59"`, ...) in the running state. 600 semibold at 72px is visually dominant without needing 700 bold.
+- Label role uses 400 regular — the 16px size provides sufficient visual differentiation from 14px body text; a distinct weight is not needed.
 - All other text follows `text-sm` / `text-base` / `text-xl` already established across the dashboard.
 - The post-timer chord combo summary line (e.g., "60 seconds · Am → G") uses `text-sm text-muted-foreground`.
 
@@ -78,12 +79,12 @@ All values are dark-mode semantic tokens from `.dark` block in `globals.css`.
 |------|-------|----------------|-------|
 | Dominant (60%) | `--background` | oklch(0.145 0 0) ~#1a1a1a | Page background |
 | Secondary (30%) | `--card` | oklch(0.205 0 0) ~#262626 | Chord picker card, score history accordion items, count entry container |
-| Accent (10%) | `--primary` | oklch(0.985 0 0) ~#fafafa | Reserved for: Start button (default variant), Save button (default variant), "Run another session" button (default variant) |
+| Accent (10%) | `--primary` | oklch(0.985 0 0) ~#fafafa | Reserved for: Start button (default variant), Save score button (default variant), "Run another session" button (default variant) |
 | Destructive | `--destructive` | oklch(0.396 0.141 25.723) ~#8b1a1a | Cancel button (destructive variant) only |
 | Muted text | `--muted-foreground` | oklch(0.708 0 0) ~#999 | Date values, secondary score info, accordion closed-state chord names, empty state copy |
 | Success signal | `emerald-400/10` bg + `emerald-400` text | — | "Saved!" confirmation line only — matches `MarkCompleteButton` completed badge pattern |
 
-Accent reserved for: Start session button, Save count button, "Run another session" reset button. No other elements use the primary/accent color.
+Accent reserved for: Start session button, Save score button, "Run another session" reset button. No other elements use the primary/accent color.
 
 Destructive reserved for: Cancel button only (aborts session without saving — irreversible action in context of an active session).
 
@@ -97,7 +98,7 @@ All components are existing shadcn primitives or custom components already in th
 
 | Component | Source | Usage in This Phase |
 |-----------|--------|---------------------|
-| `Button` (default) | `src/components/ui/button.tsx` | Start, Save, "Run another session" |
+| `Button` (default) | `src/components/ui/button.tsx` | Start, Save score, "Run another session" |
 | `Button` (destructive) | `src/components/ui/button.tsx` | Cancel |
 | `Button` (outline) | `src/components/ui/button.tsx` | Restart |
 | `Select` | `src/components/ui/select.tsx` | Chord slot dropdowns (2 in Pair mode, 3–4 in Sequence mode) |
@@ -152,7 +153,7 @@ Route: `/dashboard/practice`
 │                                           │
 │  Am → G                ← text-sm muted    │
 │                                           │
-│       60               ← text-7xl bold    │
+│       60               ← text-7xl semibold│
 │                                           │
 │  [Cancel]  [Restart]   ← destructive + outline │
 │                                           │
@@ -166,7 +167,7 @@ Route: `/dashboard/practice`
 │  60 seconds · Am → G  ← text-sm muted     │
 │                                           │
 │  How many changes did you make?           │
-│  [  42  ]   [Save]                        │
+│  [  42  ]   [Save score]                  │
 │                                           │
 │  (error: "Enter a number between 0–999") │
 │                                           │
@@ -195,7 +196,7 @@ The `ChordTimerClient` component cycles through four named states. Transitions a
 |-------|-----------|-------------|----------|
 | `picker` | Initial load, "Run another session" click | "Start session" click (chords selected) | Tabs + Select dropdowns + Start button |
 | `running` | Start click | Timer reaches 0, Cancel click, Restart click | Chord label + countdown number + Cancel + Restart |
-| `entry` | Timer reaches 0 | Save click (success), Cancel click | Summary line + count Input + Save button + error (if any) |
+| `entry` | Timer reaches 0 | Save score click (success), Cancel click | Summary line + count Input + Save score button + error (if any) |
 | `saved` | Save success | "Run another session" click | Confirmation line + Run another session button |
 
 Cancel from `running` → returns to `picker` (no save).
@@ -258,7 +259,7 @@ Mini-table with two columns: Date | Count. Rows ordered newest first.
 | Restart button | "Restart" |
 | Count input label | "How many changes did you make?" |
 | Count input placeholder | "0" |
-| Save button | "Save" |
+| Save button | "Save score" |
 | Save in-progress | "Saving..." (with `Loader2` spin icon, matching `MarkCompleteButton` pattern) |
 | Post-save confirmation | "Saved! [N] changes for [chord combo]" (e.g. "Saved! 42 changes for Am → G") |
 | Run again button | "Run another session" |
