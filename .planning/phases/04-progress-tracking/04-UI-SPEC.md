@@ -28,18 +28,19 @@ created: 2026-05-14
 
 ## Spacing Scale
 
-Declared values (multiples of 4, plus one named exception). All values already used in the codebase — no new tokens introduced.
+Declared values (multiples of 4). All values already used in the codebase — no new tokens introduced.
 
 | Token | Value | Usage |
 |-------|-------|-------|
 | xs | 4px | Icon gaps (ArrowLeft gap-1) |
 | sm | 8px | Inline padding within badge text |
-| sm-plus | 12px | Table cell vertical padding (py-3) |
 | md | 16px | Cell horizontal padding (px-4 = 16px), default element gap |
 | lg | 24px | Separator margin (my-6 = 24px), section vertical rhythm |
 | xl | 32px | mt-8 (32px) between assignment history block and form above |
 | 2xl | 48px | — |
 | 3xl | 64px | — |
+
+Note: `py-3` (12px) is used in table cells to match the existing assignments page — this is an existing Tailwind class, not a new spacing token governed by this phase.
 
 ---
 
