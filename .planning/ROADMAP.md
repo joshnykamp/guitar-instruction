@@ -85,7 +85,7 @@ Plans:
 - [x] 03-04-PLAN.md — Student detail page (IDOR-protected detail view, score history table stub)
 
 **Wave 4** *(blocked on Wave 3 completion)*
-- [ ] 03-05-PLAN.md — Schema push + full verification + manual walkthrough
+- [x] 03-05-PLAN.md — Schema push + full verification + manual walkthrough
 **UI hint**: yes
 
 ### Phase 4: Progress Tracking
