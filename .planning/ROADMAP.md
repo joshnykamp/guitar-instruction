@@ -110,9 +110,16 @@ Plans:
   1. Logged-in user can choose a chord pair or a chord sequence (3–4 chords) from a full standard library (majors, minors, 7ths) to start a session
   2. Timer runs for 60 seconds; after it ends the user enters their change count and saves the session with chord context and timestamp
   3. User can view their score history grouped by chord combination and see improvement over time
-**Plans**: 1 plan
+**Plans**: 3 plans
 Plans:
-- [x] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
+**Wave 1**
+- [ ] 05-01-PLAN.md — Chord library, Zod schema, unit tests, Server Action, practice page scaffold, navigation wiring
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 05-02-PLAN.md — ChordTimerClient state machine (picker, running, entry, saved) + practice page wiring
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 05-03-PLAN.md — ScoreHistoryTable real data rendering + ROST-05 student detail page query
 **UI hint**: yes
 
 ### Phase 6: Fretboard Tool
@@ -125,9 +132,9 @@ Plans:
   2. In explore mode, clicking any fret position reveals the note name for that position
   3. In quiz mode, the fretboard is blank and the user types or selects a note for each position and receives immediate right/wrong feedback
   4. User can switch between explore and quiz mode within the same session without losing their place
-**Plans**: 1 plan
+**Plans**: TBD
 Plans:
-- [x] 04-01-PLAN.md — Assigned Lessons section on student detail page (query + table + empty state)
+- [ ] TBD
 **UI hint**: yes
 
 ## Progress
@@ -141,5 +148,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Lesson Content and Delivery Slice | 5/5 | Complete   | 2026-05-11 |
 | 3. Roster and Student Onboarding | 0/5 | In progress | - |
 | 4. Progress Tracking | 1/1 | Complete   | 2026-05-14 |
-| 5. Chord Change Timer | 0/TBD | Not started | - |
+| 5. Chord Change Timer | 0/3 | Not started | - |
 | 6. Fretboard Tool | 0/TBD | Not started | - |
