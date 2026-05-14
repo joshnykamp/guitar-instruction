@@ -83,6 +83,8 @@ This document evolves at phase transitions and milestone boundaries.
 
 ## Current State
 
+Phase 05 (chord-change-timer) complete — 2026-05-14. Chord change timer fully operational at /dashboard/practice: 108-chord library (4 groups), Pair/Sequence picker, 60-second countdown, score persistence via Server Action, and score history accordion. Teacher student detail page now shows real chord timer scores (ROST-05 satisfied). 11/11 must-haves verified, 3 human UAT items approved by user.
+
 Phase 04 (progress-tracking) complete — 2026-05-14. "Assigned Lessons" section added to student detail page: server-side Drizzle query (innerJoin lesson + leftJoin lessonCompletion), scoped by teacher+student, ordered newest-first. Table shows linked lesson title, assigned date, and status badge (emerald=completed, secondary=in-progress). Empty state with BookOpen icon. 6/6 must-haves verified, IDOR-safe. Requirements PROG-01 and PROG-02 satisfied.
 
 Phase 02 (lesson-content-and-delivery-slice) complete — 2026-05-11. Full teacher/student lesson loop operational: teachers create lessons with ordered sections (notes, YouTube embed, ASCII tab, Guitar Pro upload, practice goals), assign them to students, students view tabbed lesson detail and mark complete with optimistic update. Edit/delete, assignment history, and sidebar navigation with pathname-based active state also delivered. 12/12 must-haves verified, 33 automated tests passing, 6 human UAT items pending (browser-interactive flows).
@@ -90,4 +92,4 @@ Phase 02 (lesson-content-and-delivery-slice) complete — 2026-05-11. Full teach
 Phase 01 (auth-and-dark-theme-foundation) complete — 2026-05-11. Full auth stack operational: email/password, Google OAuth, password reset, role-contextual dashboard, dark mode enforced throughout.
 
 ---
-*Last updated: 2026-05-14 after Phase 04 completion*
+*Last updated: 2026-05-14 after Phase 05 completion*
