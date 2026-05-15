@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getNoteAt, type NoteName } from "@/lib/fretboard";
-import { CELL_W, CELL_H, PAD_LEFT, CANVAS_WIDTH, CANVAS_HEIGHT } from "./fretboard-canvas";
+import { CELL_H, CANVAS_WIDTH, CANVAS_HEIGHT } from "./fretboard-canvas";
 import { NotePicker } from "./note-picker";
 
 const FretboardCanvas = dynamic(
@@ -69,7 +69,7 @@ export function FretboardClient() {
   // Compute picker position with edge-overflow correction
   function getPickerStyle(): React.CSSProperties | undefined {
     if (!pickerState) return undefined;
-    const { stringIndex, fretIndex, x, y } = pickerState;
+    const { x, y } = pickerState;
 
     // Horizontal overflow: shift left if picker would overflow right edge
     let left = x;
