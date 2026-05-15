@@ -132,9 +132,13 @@ Plans:
   2. In explore mode, clicking any fret position reveals the note name for that position
   3. In quiz mode, the fretboard is blank and the user types or selects a note for each position and receives immediate right/wrong feedback
   4. User can switch between explore and quiz mode within the same session without losing their place
-**Plans**: TBD
+**Plans**: 2 plans
 Plans:
-- [ ] TBD
+**Wave 1**
+- [ ] 06-01-PLAN.md — Fretboard data module, unit tests, react-konva install, canvas rendering, page Tabs integration
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 06-02-PLAN.md — NotePicker overlay, quiz interaction flow, mode switching, visual verification
 **UI hint**: yes
 
 ## Progress
@@ -149,4 +153,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Roster and Student Onboarding | 0/5 | In progress | - |
 | 4. Progress Tracking | 1/1 | Complete   | 2026-05-14 |
 | 5. Chord Change Timer | 0/3 | Not started | - |
-| 6. Fretboard Tool | 0/TBD | Not started | - |
+| 6. Fretboard Tool | 0/2 | Not started | - |
