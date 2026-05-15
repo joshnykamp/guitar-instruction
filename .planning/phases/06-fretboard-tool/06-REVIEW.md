@@ -17,7 +17,9 @@ findings:
   warning: 4
   info: 3
   total: 9
-status: issues_found
+  fixed: 6
+  remaining: 3
+status: fixed
 ---
 
 # Phase 06: Code Review Report
