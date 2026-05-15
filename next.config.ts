@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
   },
   // Webpack config retained for `next build --webpack` / CI environments that opt into Webpack.
   webpack: (config) => {
-    config.externals = [...(config.externals as string[] || []), { canvas: "canvas" }];
+    const existing = Array.isArray(config.externals) ? config.externals : config.externals ? [config.externals] : [];
+    config.externals = [...existing, { canvas: "canvas" }];
     return config;
   },
 };
