@@ -28,7 +28,7 @@ A teacher can share a complete, structured lesson with a student in one place â€
 - [ ] Students can view their assigned lessons and mark them complete
 - [ ] Teachers can see which lessons each student has viewed/completed
 - [ ] Logged-in users can access a Chord Change Timer: pick two chords or a sequence, count changes in 60 seconds, save scores, and track improvement over time
-- [ ] Logged-in users can access a Fretboard Tool: explore mode (click to reveal notes) and quiz mode (fill in notes from memory, get feedback)
+- [x] Logged-in users can access a Fretboard Tool: explore mode (click to reveal notes) and quiz mode (fill in notes from memory, get feedback) â€” Validated in Phase 06
 - [ ] Modern dark theme UI throughout
 
 ### Out of Scope
