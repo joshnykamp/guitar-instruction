@@ -93,7 +93,7 @@ export function FretboardCanvas({ mode, answerMap, onCellClick }: FretboardCanva
         {SINGLE_FRET_MARKERS.map((fret) => (
           <Circle
             key={`marker-${fret}`}
-            x={PAD_LEFT + fret * CELL_W - CELL_W / 2}
+            x={PAD_LEFT + fret * CELL_W + CELL_W / 2}
             y={CANVAS_HEIGHT / 2}
             radius={4}
             fill="#555555"
@@ -103,7 +103,7 @@ export function FretboardCanvas({ mode, answerMap, onCellClick }: FretboardCanva
         {[1.5, 3.5].map((position, i) => (
           <Circle
             key={`double-${i}`}
-            x={PAD_LEFT + DOUBLE_FRET_MARKER * CELL_W - CELL_W / 2}
+            x={PAD_LEFT + DOUBLE_FRET_MARKER * CELL_W + CELL_W / 2}
             y={position * CELL_H}
             radius={4}
             fill="#555555"
