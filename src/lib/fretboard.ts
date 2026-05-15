@@ -31,5 +31,10 @@ export const FRETBOARD_NOTES: NoteName[][] = OPEN_STRINGS.map(buildStringNotes);
  * fretIndex 0 = open string, fretIndex 12 = 12th fret.
  */
 export function getNoteAt(stringIndex: number, fretIndex: number): NoteName {
-  return FRETBOARD_NOTES[stringIndex]![fretIndex]!;
+  const string = FRETBOARD_NOTES[stringIndex];
+  const note = string?.[fretIndex];
+  if (!note) {
+    throw new RangeError(`Invalid position: string ${stringIndex}, fret ${fretIndex}`);
+  }
+  return note;
 }
