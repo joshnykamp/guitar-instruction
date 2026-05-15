@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getNoteAt, type NoteName } from "@/lib/fretboard";
-import { CELL_W, CELL_H, PAD_LEFT, CANVAS_WIDTH } from "./fretboard-canvas";
+import { CELL_W, CELL_H, PAD_LEFT, CANVAS_WIDTH, CANVAS_HEIGHT } from "./fretboard-canvas";
 import { NotePicker } from "./note-picker";
 
 const FretboardCanvas = dynamic(
@@ -77,9 +77,9 @@ export function FretboardClient() {
       left = CANVAS_WIDTH - PICKER_WIDTH;
     }
 
-    // Vertical overflow: render above cell for last string row (string 5 = low E)
+    // Vertical overflow: render above cell if picker would extend beyond canvas bottom
     const top =
-      stringIndex === 5
+      y + CELL_H + PICKER_HEIGHT > CANVAS_HEIGHT
         ? y - PICKER_HEIGHT
         : y + CELL_H;
 
