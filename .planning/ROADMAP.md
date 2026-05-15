@@ -135,7 +135,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 **Wave 1**
-- [ ] 06-01-PLAN.md — Fretboard data module, unit tests, react-konva install, canvas rendering, page Tabs integration
+- [x] 06-01-PLAN.md — Fretboard data module, unit tests, react-konva install, canvas rendering, page Tabs integration
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [ ] 06-02-PLAN.md — NotePicker overlay, quiz interaction flow, mode switching, visual verification
