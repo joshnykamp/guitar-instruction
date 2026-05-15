@@ -14,10 +14,11 @@ files_reviewed_list:
   - next.config.ts
 findings:
   critical: 2
-  warning: 4
+  warning: 3
   info: 3
-  total: 9
-  fixed: 6
+  total: 8
+  fixed: 5
+  reverted: 1
   remaining: 3
 status: fixed
 ---
