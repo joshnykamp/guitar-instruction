@@ -48,8 +48,6 @@ export function FretboardClient() {
           })
       );
     } else {
-      const existing = answerMap.get(`${stringIndex}-${fretIndex}`);
-      if (existing?.status === "correct") return;
       setPickerState({ stringIndex, fretIndex, x, y });
     }
   }
