@@ -5,12 +5,17 @@ import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getNoteAt, type NoteName } from "@/lib/fretboard";
-import { CELL_H } from "./fretboard-canvas";
+import { CELL_W, CELL_H, PAD_LEFT, CANVAS_WIDTH } from "./fretboard-canvas";
+import { NotePicker } from "./note-picker";
 
 const FretboardCanvas = dynamic(
   () => import("./fretboard-canvas").then((m) => ({ default: m.FretboardCanvas })),
   { ssr: false }
 );
+
+// Approximate note picker dimensions for overflow correction
+const PICKER_WIDTH = 140;
+const PICKER_HEIGHT = 120;
 
 type FretboardMode = "explore" | "quiz";
 type PositionStatus = "unanswered" | "correct" | "wrong";
@@ -47,6 +52,42 @@ export function FretboardClient() {
     }
   }
 
+  function handleNoteSelect(note: NoteName) {
+    if (!pickerState) return;
+    const { stringIndex, fretIndex } = pickerState;
+    const correct = getNoteAt(stringIndex, fretIndex);
+    const key = `${stringIndex}-${fretIndex}`;
+    setAnswerMap((prev) =>
+      new Map(prev).set(key, {
+        status: note === correct ? "correct" : "wrong",
+        note: correct,
+      })
+    );
+    setPickerState(null);
+  }
+
+  // Compute picker position with edge-overflow correction
+  function getPickerStyle(): React.CSSProperties | undefined {
+    if (!pickerState) return undefined;
+    const { stringIndex, fretIndex, x, y } = pickerState;
+
+    // Horizontal overflow: shift left if picker would overflow right edge
+    let left = x;
+    if (x + PICKER_WIDTH > CANVAS_WIDTH) {
+      left = CANVAS_WIDTH - PICKER_WIDTH;
+    }
+
+    // Vertical overflow: render above cell for last string row (string 5 = low E)
+    const top =
+      stringIndex === 5
+        ? y - PICKER_HEIGHT
+        : y + CELL_H;
+
+    return { position: "absolute", left, top };
+  }
+
+  const showHint = mode === "explore" || answerMap.size === 0;
+
   return (
     <div className="space-y-4">
       {/* Mode toggle and reset row */}
@@ -55,6 +96,7 @@ export function FretboardClient() {
           value={mode}
           onValueChange={(val) => {
             setMode(val as FretboardMode);
+            setAnswerMap(new Map());
             setPickerState(null);
           }}
         >
@@ -85,29 +127,23 @@ export function FretboardClient() {
           answerMap={answerMap}
           onCellClick={handleCellClick}
         />
-        {/* NotePicker will be wired in Plan 02 */}
         {pickerState && (
-          <div
-            style={{
-              position: "absolute",
-              left: pickerState.x,
-              top: pickerState.y + CELL_H,
-            }}
-            className="z-20 rounded-lg border border-border bg-card p-2 shadow-lg"
-          >
-            <p className="text-xs text-muted-foreground px-1 pb-1">
-              Note picker (Plan 02)
-            </p>
-          </div>
+          <NotePicker
+            style={getPickerStyle()}
+            onSelect={handleNoteSelect}
+            onDismiss={() => setPickerState(null)}
+          />
         )}
       </div>
 
-      {/* Hint text */}
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        {mode === "explore"
-          ? "Click any position to reveal the note name."
-          : "Click any position to test yourself."}
-      </p>
+      {/* Hint text — disappears after first answer in quiz mode */}
+      {showHint && (
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {mode === "explore"
+            ? "Click any position to reveal the note name."
+            : "Click any position to test yourself."}
+        </p>
+      )}
     </div>
   );
 }
