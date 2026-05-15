@@ -6,11 +6,11 @@ import type { NoteName } from "@/lib/fretboard";
 import { FRETBOARD_NOTES } from "@/lib/fretboard";
 
 // Canvas dimensions
-export const CANVAS_WIDTH = 832;  // 13 frets × 64px
 export const CANVAS_HEIGHT = 192; // 6 strings × 32px
 export const CELL_W = 64;
 export const CELL_H = 32;
 export const PAD_LEFT = 24; // nut area
+export const CANVAS_WIDTH = PAD_LEFT + 13 * CELL_W; // 24 + 13×64 = 856
 
 // Dark theme colors (from src/app/globals.css .dark variables)
 const COLOR_BG = "#1a1a1a";                   // --background
