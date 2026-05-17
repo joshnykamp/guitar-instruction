@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -15,7 +15,7 @@ const FretboardCanvas = dynamic(
 
 // Approximate note picker dimensions for overflow correction
 const PICKER_WIDTH = 140;
-const PICKER_HEIGHT = 120;
+const PICKER_HEIGHT = 160;
 
 type FretboardMode = "explore" | "quiz";
 type PositionStatus = "unanswered" | "correct" | "wrong";
@@ -31,6 +31,7 @@ export function FretboardClient() {
   const [mode, setMode] = useState<FretboardMode>("explore");
   const [answerMap, setAnswerMap] = useState<Map<string, PositionState>>(new Map());
   const [pickerState, setPickerState] = useState<PickerState>(null);
+  const pickerStateRef = useRef<PickerState>(null);
 
   function handleCellClick(
     stringIndex: number,
@@ -48,13 +49,16 @@ export function FretboardClient() {
           })
       );
     } else {
-      setPickerState({ stringIndex, fretIndex, x, y });
+      const next = { stringIndex, fretIndex, x, y };
+      pickerStateRef.current = next;
+      setPickerState(next);
     }
   }
 
   function handleNoteSelect(note: NoteName) {
-    if (!pickerState) return;
-    const { stringIndex, fretIndex } = pickerState;
+    const current = pickerStateRef.current;
+    if (!current) return;
+    const { stringIndex, fretIndex } = current;
     const correct = getNoteAt(stringIndex, fretIndex);
     const key = `${stringIndex}-${fretIndex}`;
     setAnswerMap((prev) =>
@@ -63,6 +67,7 @@ export function FretboardClient() {
         note: correct,
       })
     );
+    pickerStateRef.current = null;
     setPickerState(null);
   }
 
@@ -77,11 +82,9 @@ export function FretboardClient() {
       left = CANVAS_WIDTH - PICKER_WIDTH;
     }
 
-    // Vertical overflow: render above cell if picker would extend beyond canvas bottom
-    const top =
-      y + CELL_H + PICKER_HEIGHT > CANVAS_HEIGHT
-        ? y - PICKER_HEIGHT
-        : y + CELL_H;
+    // Always render below the cell — the outer wrapper doesn't clip Y so the
+    // picker can extend past the canvas bottom without being hidden.
+    const top = y + CELL_H;
 
     return { position: "absolute", left, top };
   }
@@ -97,6 +100,7 @@ export function FretboardClient() {
           onValueChange={(val) => {
             setMode(val as FretboardMode);
             setAnswerMap(new Map());
+            pickerStateRef.current = null;
             setPickerState(null);
           }}
         >
@@ -112,6 +116,7 @@ export function FretboardClient() {
             size="sm"
             onClick={() => {
               setAnswerMap(new Map());
+              pickerStateRef.current = null;
               setPickerState(null);
             }}
           >
@@ -120,18 +125,21 @@ export function FretboardClient() {
         )}
       </div>
 
-      {/* Canvas wrapper: relative for overlay positioning, overflow-x auto for mobile */}
-      <div style={{ position: "relative", overflowX: "auto" }}>
-        <FretboardCanvas
-          mode={mode}
-          answerMap={answerMap}
-          onCellClick={handleCellClick}
-        />
+      {/* Outer wrapper: relative for picker positioning, does NOT clip overflow */}
+      <div style={{ position: "relative" }}>
+        {/* Scroll wrapper: clips only X, never Y */}
+        <div style={{ overflowX: "auto" }}>
+          <FretboardCanvas
+            mode={mode}
+            answerMap={answerMap}
+            onCellClick={handleCellClick}
+          />
+        </div>
         {pickerState && (
           <NotePicker
             style={getPickerStyle()}
             onSelect={handleNoteSelect}
-            onDismiss={() => setPickerState(null)}
+            onDismiss={() => { pickerStateRef.current = null; setPickerState(null); }}
           />
         )}
       </div>

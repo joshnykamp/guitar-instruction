@@ -136,12 +136,12 @@ export function FretboardCanvas({ mode, answerMap, onCellClick }: FretboardCanva
             fill="#555555"
           />
         ))}
-        {/* Double dot at fret 12 */}
-        {[1.5, 3.5].map((position, i) => (
+        {/* Double dot at fret 12 — positioned between strings (at row boundaries) */}
+        {[2, 4].map((gap, i) => (
           <Circle
             key={`double-${i}`}
             x={fretCenterX(DOUBLE_FRET_MARKER)}
-            y={position * CELL_H}
+            y={gap * CELL_H}
             radius={4}
             fill="#555555"
           />
