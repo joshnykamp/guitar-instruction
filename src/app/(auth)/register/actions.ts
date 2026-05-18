@@ -68,6 +68,7 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
 
     return { success: true };
   } catch (err: unknown) {
+    console.error("[registerAction] signUpEmail failed:", err);
     // Better Auth throws on duplicate email
     if (err && typeof err === "object" && "body" in err) {
       const body = (err as { body?: { message?: string } }).body;
