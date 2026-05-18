@@ -118,13 +118,17 @@ export function MetronomeClient() {
     const ctx = audioCtxRef.current;
     if (!ctx) return;
 
-    // Drain notes whose scheduled time has passed — fire visual update now
+    // Drain notes whose scheduled time has passed — track last beat only
+    let lastBeat: number | null = null;
     while (
       notesInQueueRef.current.length > 0 &&
       notesInQueueRef.current[0]!.time < ctx.currentTime
     ) {
-      setCurrentBeat(notesInQueueRef.current[0]!.beat);
+      lastBeat = notesInQueueRef.current[0]!.beat;
       notesInQueueRef.current.shift();
+    }
+    if (lastBeat !== null) {
+      setCurrentBeat(lastBeat);
     }
 
     if (isRunningRef.current) {
