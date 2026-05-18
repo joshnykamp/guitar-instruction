@@ -4,17 +4,23 @@ import type { ChordDefinition } from "@/lib/chord-library"
 
 interface ChordDiagramProps {
   chord: ChordDefinition
-  size?: "sm" | "md"  // sm=64×76 (chord picker), md=80×96 (display row). Default: "md"
+  size?: "sm" | "md" | "lg"  // sm=64×76 (picker), md=100×120 (row), lg=160×192 (modal)
 }
 
 // SVG coordinate constants (viewBox="0 0 80 96")
-// String 1 = high E (leftmost in diagram), string 6 = low E (rightmost)
-const STRING_X = [12, 23.2, 34.4, 45.6, 56.8, 68] // string 1 (high E) to string 6 (low E)
+// String 6 = low E (leftmost), string 1 = high E (rightmost) — standard guitar diagram orientation
+const STRING_X = [12, 23.2, 34.4, 45.6, 56.8, 68] // index 0 = string 6 (low E), index 5 = string 1 (high E)
 const FRET_Y = [16, 32, 48, 64, 80]                 // nut (y=16) + 4 fret lines
 
+// Maps 1-based string number to x coordinate with low E on left, high E on right
+function stringX(stringNum: number): number {
+  // string 6 = index 0 (leftmost), string 1 = index 5 (rightmost)
+  return STRING_X[6 - stringNum]
+}
+
 export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
-  const width = size === "sm" ? 64 : 80
-  const height = size === "sm" ? 76 : 96
+  const width = size === "sm" ? 64 : size === "lg" ? 160 : 100
+  const height = size === "sm" ? 76 : size === "lg" ? 192 : 120
 
   return (
     <figure aria-label={`${chord.name} chord diagram`} className="flex flex-col items-center">
@@ -36,6 +42,7 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
             strokeWidth={1}
           />
         ))}
+
 
         {/* 5 horizontal fret lines */}
         {FRET_Y.map((y, i) => (
@@ -64,7 +71,7 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
         {chord.openStrings.map((stringNum) => (
           <text
             key={`open-${stringNum}`}
-            x={STRING_X[stringNum - 1]}
+            x={stringX(stringNum)}
             y={5}
             textAnchor="middle"
             dominantBaseline="central"
@@ -80,7 +87,7 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
         {chord.mutedStrings.map((stringNum) => (
           <text
             key={`muted-${stringNum}`}
-            x={STRING_X[stringNum - 1]}
+            x={stringX(stringNum)}
             y={5}
             textAnchor="middle"
             dominantBaseline="central"
@@ -94,7 +101,7 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
 
         {/* Finger position circles */}
         {chord.fingers.map((finger, i) => {
-          const cx = STRING_X[finger.string - 1]
+          const cx = stringX(finger.string)
           // Center of fret space: midpoint between fret lines
           // Fret spacing is 16px; cy = fretY[fret-1] + 8 to center in the fret space
           const cy = FRET_Y[finger.fret - 1] + 8

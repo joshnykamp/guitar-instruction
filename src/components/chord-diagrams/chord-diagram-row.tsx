@@ -1,6 +1,6 @@
-// No "use client" — Server Component
+"use client"
 
-import { ChordDiagram } from "@/components/chord-diagrams/chord-diagram"
+import { ChordDiagramModal } from "@/components/chord-diagrams/chord-diagram-modal"
 import { getChord } from "@/lib/chord-library"
 
 interface ChordDiagramRowProps {
@@ -8,7 +8,6 @@ interface ChordDiagramRowProps {
 }
 
 export function ChordDiagramRow({ chordNames }: ChordDiagramRowProps) {
-  // Map chord names to definitions, gracefully drop unknown names (T-08-02 mitigation)
   const chords = chordNames.map(getChord).filter(Boolean)
 
   if (chords.length === 0) return null
@@ -24,7 +23,7 @@ export function ChordDiagramRow({ chordNames }: ChordDiagramRowProps) {
       >
         {chords.map((chord) => (
           <div key={chord!.name} style={{ scrollSnapAlign: "start" }}>
-            <ChordDiagram chord={chord!} size="md" />
+            <ChordDiagramModal chord={chord!} />
           </div>
         ))}
       </div>
