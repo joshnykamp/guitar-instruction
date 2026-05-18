@@ -12,6 +12,7 @@ import {
   Video,
   FileMusic,
   Target,
+  Music,
   Loader2,
 } from "lucide-react";
 import Link from "next/link";
@@ -34,8 +35,9 @@ import {
   createLessonAction,
   updateLessonAction,
 } from "@/app/dashboard/lessons/actions";
+import { ChordPicker } from "@/components/chord-diagrams/chord-picker";
 
-type SectionType = "notes" | "youtube" | "tab" | "goals";
+type SectionType = "notes" | "youtube" | "tab" | "goals" | "chords";
 
 interface SectionDraft {
   id: string;
@@ -54,6 +56,7 @@ const SECTION_TYPE_LABELS: Record<SectionType, string> = {
   youtube: "YouTube Video",
   tab: "Tab",
   goals: "Practice Goals",
+  chords: "Chord Diagrams",
 };
 
 const titleSchema = z.object({
@@ -149,6 +152,7 @@ export function LessonBuilder({
         if (s.type === "youtube")
           return { type: "youtube", content: s.content };
         if (s.type === "goals") return { type: "goals", content: s.content };
+        if (s.type === "chords") return { type: "chords" as const, content: s.content };
         // tab
         return {
           type: "tab",
@@ -403,6 +407,15 @@ export function LessonBuilder({
                   />
                 </div>
               )}
+
+              {section.type === "chords" && (
+                <ChordPicker
+                  selected={section.content ? (JSON.parse(section.content) as string[]) : []}
+                  onChange={(names) =>
+                    updateSection(section.id, { content: JSON.stringify(names) })
+                  }
+                />
+              )}
             </CardContent>
           </Card>
         ))}
@@ -425,19 +438,28 @@ export function LessonBuilder({
                     icon: Target,
                     label: "Practice Goals",
                   },
+                  {
+                    type: "chords" as SectionType,
+                    icon: Music,
+                    label: "Chord Diagrams",
+                  },
                 ] as const
-              ).map(({ type, icon: Icon, label }) => (
-                <button
-                  key={type}
-                  type="button"
-                  aria-label={`Add ${label} section`}
-                  onClick={() => addSection(type)}
-                  className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border p-4 hover:bg-muted transition-colors cursor-pointer"
-                >
-                  <Icon size={20} className="text-muted-foreground" />
-                  <span className="text-sm font-medium">{label}</span>
-                </button>
-              ))}
+              ).map(({ type, icon: Icon, label }) => {
+                const disabled = type === "chords" && sections.some((s) => s.type === "chords");
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    aria-label={`Add ${label} section`}
+                    onClick={() => !disabled && addSection(type)}
+                    disabled={disabled}
+                    className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border p-4 hover:bg-muted transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Icon size={20} className="text-muted-foreground" />
+                    <span className="text-sm font-medium">{label}</span>
+                  </button>
+                );
+              })}
             </div>
             <Button
               type="button"
