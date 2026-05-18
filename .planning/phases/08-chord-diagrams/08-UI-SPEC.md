@@ -1,7 +1,8 @@
 ---
 phase: 8
 slug: chord-diagrams
-status: draft
+status: approved
+reviewed_at: 2026-05-17
 shadcn_initialized: true
 preset: new-york / zinc / css-variables
 created: 2026-05-17
