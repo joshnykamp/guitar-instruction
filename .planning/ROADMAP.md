@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries (completed 2026-05-14)
 - [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
-- [ ] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop
+- [x] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop (completed 2026-05-18)
 
 ## Phase Details
 
@@ -196,7 +196,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 07-02-PLAN.md — Web Audio lookahead scheduler, visual beat sync, AudioContext lifecycle
+- [x] 07-02-PLAN.md — Web Audio lookahead scheduler, visual beat sync, AudioContext lifecycle
 
 **UI hint**: yes
 
