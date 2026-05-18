@@ -148,7 +148,10 @@ Plans:
 **Requirements**: METRO-01
 **Success Criteria** (what must be TRUE):
   1. Logged-in user can set a BPM and start/stop a metronome that clicks on each beat
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 07-01-PLAN.md — Slider install, unit tests, MetronomeClient UI, practice page tab wiring
+- [ ] 07-02-PLAN.md — Web Audio lookahead scheduler, visual beat sync, AudioContext lifecycle
 **UI hint**: yes
 
 ## Progress
