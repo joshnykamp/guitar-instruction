@@ -16,14 +16,19 @@ export function ChordDiagramRow({ chordNames }: ChordDiagramRowProps) {
     <section aria-label="Chord diagrams">
       <h2 className="text-base font-semibold mb-3">Chords</h2>
       <div
-        className="flex gap-6 overflow-x-auto pb-2"
+        className="flex gap-4 overflow-x-auto pb-2"
         style={{ scrollSnapType: "x mandatory" }}
         role="region"
         aria-label="Chord diagrams, scroll horizontally"
       >
-        {chords.map((chord) => (
-          <div key={chord!.name} style={{ scrollSnapAlign: "start" }}>
-            <ChordDiagramModal chord={chord!} />
+        {chords.map((chord, index) => (
+          // Responsive width: ~140px on mobile, ~180px on md+, ~200px on lg+
+          <div
+            key={chord!.name}
+            className="w-[140px] md:w-[180px] lg:w-[200px] shrink-0"
+            style={{ scrollSnapAlign: "start" }}
+          >
+            <ChordDiagramModal chord={chord!} allChords={chords.map(c => c!)} initialIndex={index} />
           </div>
         ))}
       </div>

@@ -4,7 +4,10 @@ import type { ChordDefinition } from "@/lib/chord-library"
 
 interface ChordDiagramProps {
   chord: ChordDefinition
-  size?: "sm" | "md" | "lg"  // sm=64×76 (picker), md=100×120 (row), lg=160×192 (modal)
+  // sm: fixed small size for the chord picker grid
+  // md: fills container width (responsive) for the display row
+  // lg: fixed large size for the modal
+  size?: "sm" | "md" | "lg"
 }
 
 // SVG coordinate constants (viewBox="0 0 80 96")
@@ -19,15 +22,18 @@ function stringX(stringNum: number): number {
 }
 
 export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
-  const width = size === "sm" ? 64 : size === "lg" ? 160 : 100
-  const height = size === "sm" ? 76 : size === "lg" ? 192 : 120
+  // sm: fixed 64×76. lg: fixed 220×264. md: responsive (fills container via width="100%").
+  const fixedWidth = size === "sm" ? 64 : size === "lg" ? 220 : undefined
+  const fixedHeight = size === "sm" ? 76 : size === "lg" ? 264 : undefined
+  const captionSize = size === "sm" ? "text-[11px]" : size === "lg" ? "text-2xl" : "text-sm"
 
   return (
     <figure aria-label={`${chord.name} chord diagram`} className="flex flex-col items-center">
       <svg
         viewBox="0 0 80 96"
-        width={width}
-        height={height}
+        width={fixedWidth ?? "100%"}
+        height={fixedHeight}
+        // height omitted for md so aspect ratio is preserved by viewBox
         aria-hidden="true"
       >
         {/* 6 vertical string lines */}
@@ -42,7 +48,6 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
             strokeWidth={1}
           />
         ))}
-
 
         {/* 5 horizontal fret lines */}
         {FRET_Y.map((y, i) => (
@@ -129,7 +134,7 @@ export function ChordDiagram({ chord, size = "md" }: ChordDiagramProps) {
         })}
       </svg>
 
-      <figcaption className="text-[12px] font-semibold text-center mt-1">
+      <figcaption className={`${captionSize} font-semibold text-center mt-1`}>
         {chord.name}
       </figcaption>
     </figure>
