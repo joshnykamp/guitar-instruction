@@ -15,7 +15,7 @@ export function extractYouTubeVideoId(url: string): string | null {
   return null;
 }
 
-export const sectionTypeSchema = z.enum(["notes", "youtube", "tab", "goals"]);
+export const sectionTypeSchema = z.enum(["notes", "youtube", "tab", "goals", "chords"]);
 
 // Discriminated union ensures type-specific field validation (T-02-02: rejects unknown types)
 export const sectionSchema = z.discriminatedUnion("type", [
@@ -37,6 +37,10 @@ export const sectionSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("goals"),
     content: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("chords"),
+    content: z.string().min(1),  // JSON array string, e.g. '["D","A","G"]'
   }),
 ]);
 
