@@ -54,15 +54,15 @@ Exceptions:
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 14px | 400 | 1.5 | Chord picker label text, "No chords" empty state body |
-| Label | 12px | 500 | 1.0 | Chord name below each diagram (both display row and picker) |
+| Label | 12px | 600 | 1.0 | Chord name below each diagram (both display row and picker) |
 | Heading | 16px | 600 | 1.2 | "Chords" section heading in lesson detail; picker dialog heading |
-| Display | 20px | 600 | 1.2 | Not used in this phase |
+| SVG-internal | 10px | 600 | n/a | Finger numbers inside circles; open/muted markers (O/X) above nut line |
 
-SVG-internal text:
-- Finger numbers inside circles: 10px, weight 500, centered — uses SVG `<text>` with `dominant-baseline="central"` and `text-anchor="middle"`.
-- Open/muted markers (O / X) above nut line: 11px, weight 600 — same SVG text rules.
+SVG-internal text notes:
+- Finger numbers inside circles: `dominant-baseline="central"` and `text-anchor="middle"`; fill inverted against filled circle.
+- Open/muted markers (O / X) above nut line: same SVG text rules. A 1px difference between markers and finger numbers is imperceptible at this render scale, so both use 10px.
 
-All text uses `var(--foreground)` for primary and `var(--muted-foreground)` for secondary/labels. No new font weights introduced.
+All text uses `var(--foreground)` for primary and `var(--muted-foreground)` for secondary/labels. Two font weights only: 400 (body) and 600 (labels, headings, all SVG-internal text).
 
 ---
 
@@ -130,7 +130,7 @@ Layout notes:
 - String x positions: evenly spaced across 12–68px (6 strings, ~11.2px apart)
 - Fret y positions: nut (y=16) + 4 frets spaced 16px each (y=16, 32, 48, 64, 80)
 - Finger circle radius: 7px
-- O/X markers: 11px above nut line at y=5
+- O/X markers: 10px above nut line at y=5
 
 ### `src/components/chord-diagrams/chord-diagram-row.tsx`
 
@@ -256,7 +256,7 @@ Teacher removes all chords by removing the entire chords section card (same X bu
 | Unselected chord aria-label | "{chord.name} chord diagram — click to add." | accessibility |
 
 Destructive actions in this phase:
-- Removing the chords section from a lesson (teacher, in builder): uses the existing ghost X button with `hover:text-destructive hover:bg-destructive/10` — same as all section removals. No additional confirmation dialog; consistent with existing section removal behavior (CONTEXT.md notes builder follows existing patterns).
+- Removing the chords section from a lesson (teacher, in builder): uses the existing ghost X button pattern (`hover:text-destructive hover:bg-destructive/10`) already in use for all section types — click once, immediate removal, no confirmation dialog. This is consistent with how every other section type is removed in the builder.
 
 ---
 
