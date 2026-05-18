@@ -18,6 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Progress Tracking** - Teacher visibility into lesson completion and per-student summaries (completed 2026-05-14)
 - [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
+- [ ] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop
 
 ## Phase Details
 
@@ -139,6 +140,15 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 - [x] 06-02-PLAN.md — NotePicker overlay, quiz interaction flow, mode switching, visual verification
+**UI hint**: yes
+
+### Phase 7: Metronome
+**Goal**: Any logged-in user can use an interactive metronome on the practice page to keep time while practicing
+**Depends on**: Phase 6
+**Requirements**: METRO-01
+**Success Criteria** (what must be TRUE):
+  1. Logged-in user can set a BPM and start/stop a metronome that clicks on each beat
+**Plans**: TBD
 **UI hint**: yes
 
 ## Progress
