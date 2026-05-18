@@ -192,7 +192,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 07-01-PLAN.md — Slider install, unit tests, MetronomeClient UI, practice page tab wiring
+- [x] 07-01-PLAN.md — Slider install, unit tests, MetronomeClient UI, practice page tab wiring
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
