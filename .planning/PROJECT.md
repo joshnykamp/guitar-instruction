@@ -83,6 +83,8 @@ This document evolves at phase transitions and milestone boundaries.
 
 ## Current State
 
+Phase 07 (metronome) complete — 2026-05-18. Drift-free Web Audio metronome at /dashboard/practice (Metronome tab): BPM slider 40–240, time signature selector (3/4, 4/4, 6/8), beat indicator dots with downbeat accent (1100Hz vs 880Hz), lookahead scheduler (25ms/100ms-ahead), rAF visual sync, iOS/Chrome autoplay handling, tab-persistence via forceMount. 20 unit tests. METRO-01 satisfied. Last phase in v1.0 milestone.
+
 Phase 05 (chord-change-timer) complete — 2026-05-14. Chord change timer fully operational at /dashboard/practice: 108-chord library (4 groups), Pair/Sequence picker, 60-second countdown, score persistence via Server Action, and score history accordion. Teacher student detail page now shows real chord timer scores (ROST-05 satisfied). 11/11 must-haves verified, 3 human UAT items approved by user.
 
 Phase 04 (progress-tracking) complete — 2026-05-14. "Assigned Lessons" section added to student detail page: server-side Drizzle query (innerJoin lesson + leftJoin lessonCompletion), scoped by teacher+student, ordered newest-first. Table shows linked lesson title, assigned date, and status badge (emerald=completed, secondary=in-progress). Empty state with BookOpen icon. 6/6 must-haves verified, IDOR-safe. Requirements PROG-01 and PROG-02 satisfied.
@@ -92,4 +94,4 @@ Phase 02 (lesson-content-and-delivery-slice) complete — 2026-05-11. Full teach
 Phase 01 (auth-and-dark-theme-foundation) complete — 2026-05-11. Full auth stack operational: email/password, Google OAuth, password reset, role-contextual dashboard, dark mode enforced throughout.
 
 ---
-*Last updated: 2026-05-14 after Phase 05 completion*
+*Last updated: 2026-05-18 after Phase 07 completion*
