@@ -20,6 +20,7 @@ import { LessonSectionCard } from "@/components/lessons/lesson-section-card";
 import { YouTubeEmbed } from "@/components/lessons/youtube-embed";
 import { MarkCompleteButton } from "@/components/lessons/mark-complete-button";
 import { DeleteLessonButton } from "@/components/lessons/delete-lesson-button";
+import { ChordDiagramRow } from "@/components/chord-diagrams/chord-diagram-row";
 
 const SECTION_TYPE_LABELS: Record<string, string> = {
   notes: "Notes",
@@ -121,6 +122,11 @@ export default async function LessonDetailPage({
       sections.some((s) => s.type === type)
     );
 
+    const chordsSection = sections.find((s) => s.type === "chords");
+    const chordNames: string[] = chordsSection?.content
+      ? (JSON.parse(chordsSection.content) as string[])
+      : [];
+
     return (
       <div className="max-w-2xl mx-auto">
         {/* Header */}
@@ -141,6 +147,15 @@ export default async function LessonDetailPage({
             />
           </div>
         </div>
+
+        {/* Chord block — only renders if chords section present */}
+        {chordNames.length > 0 && (
+          <>
+            <Separator />
+            <ChordDiagramRow chordNames={chordNames} />
+            <Separator />
+          </>
+        )}
 
         {/* Tabbed section content (D-11) */}
         {presentTypes.length === 0 ? (
@@ -268,6 +283,11 @@ export default async function LessonDetailPage({
     .where(eq(lessonSection.lessonId, id))
     .orderBy(asc(lessonSection.order));
 
+  const chordsSection = sections.find((s) => s.type === "chords");
+  const chordNames: string[] = chordsSection?.content
+    ? (JSON.parse(chordsSection.content) as string[])
+    : [];
+
   // Fetch assignments for this lesson with student info and completion status
   const assignmentRows = await db
     .select({
@@ -320,21 +340,32 @@ export default async function LessonDetailPage({
         <DeleteLessonButton lessonId={id} />
       </div>
 
-      {/* Sections */}
+      {/* Chord block — only renders if chords section present */}
+      {chordNames.length > 0 && (
+        <>
+          <Separator />
+          <ChordDiagramRow chordNames={chordNames} />
+          <Separator />
+        </>
+      )}
+
+      {/* Sections (exclude chords — displayed above in ChordDiagramRow) */}
       <div className="mt-8 flex flex-col gap-4">
-        {sections.map((s) => (
-          <LessonSectionCard
-            key={s.id}
-            type={s.type as "notes" | "youtube" | "tab" | "goals"}
-            content={s.content}
-            fileUrl={s.fileUrl}
-            fileName={s.fileName}
-            fileSize={s.fileSize}
-            order={s.order}
-            lessonTitle={lessonData.title}
-            sectionId={s.id}
-          />
-        ))}
+        {sections
+          .filter((s) => s.type !== "chords")
+          .map((s) => (
+            <LessonSectionCard
+              key={s.id}
+              type={s.type as "notes" | "youtube" | "tab" | "goals"}
+              content={s.content}
+              fileUrl={s.fileUrl}
+              fileName={s.fileName}
+              fileSize={s.fileSize}
+              order={s.order}
+              lessonTitle={lessonData.title}
+              sectionId={s.id}
+            />
+          ))}
       </div>
 
       {/* Assignments */}
