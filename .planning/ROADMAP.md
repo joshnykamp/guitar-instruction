@@ -20,6 +20,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 5: Chord Change Timer** - Chord picker, 60-second timer, score persistence and history
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
 - [x] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop (completed 2026-05-18)
+- [ ] **Phase 8: Chord Diagrams** - Chord diagram library with picker UI; teachers attach named chord shapes to lessons; students see rendered fretboard diagrams
 
 ## Phase Details
 
@@ -200,6 +201,30 @@ Plans:
 
 **UI hint**: yes
 
+### Phase 8: Chord Diagrams
+
+**Goal**: Teachers can attach chord diagrams to lessons from a built-in chord library, and students see rendered fretboard grid diagrams (finger positions, open strings, muted strings) for each chord
+**Depends on**: Phase 2
+**Requirements**: CHORD-DIAG-01, CHORD-DIAG-02, CHORD-DIAG-03, CHORD-DIAG-04
+**Success Criteria** (what must be TRUE):
+
+  1. Teacher can open a chord picker while editing a lesson and select one or more named chord shapes (e.g., D major, A minor, G major) from a standard library
+  2. Selected chords are saved with the lesson and displayed to both teacher and student as rendered fretboard grid diagrams showing finger numbers, open strings (O), and muted strings (X)
+  3. Chord diagrams render correctly on mobile without overflow
+  4. Teacher can remove individual chord diagrams from a lesson
+
+**Plans**: 2 plans
+Plans:
+**Wave 1**
+
+- [ ] 08-01-PLAN.md — Chord library data module, SVG diagram components, validation schema extension, unit tests
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 08-02-PLAN.md — ChordPicker builder integration, lesson detail ChordDiagramRow insertion, visual verification
+
+**UI hint**: yes
+
 ## Progress
 
 **Execution Order:**
@@ -213,3 +238,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 4. Progress Tracking | 1/1 | Complete   | 2026-05-14 |
 | 5. Chord Change Timer | 0/3 | Not started | - |
 | 6. Fretboard Tool | 0/2 | Not started | - |
+| 7. Metronome | 2/2 | Complete   | 2026-05-18 |
+| 8. Chord Diagrams | 0/2 | Not started | - |
