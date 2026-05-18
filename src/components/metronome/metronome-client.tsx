@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
@@ -29,6 +29,10 @@ export function calcSecondsPerBeat(bpm: number): number {
   return 60 / bpm;
 }
 
+// Web Audio scheduler constants
+const LOOKAHEAD_MS = 25;      // setTimeout interval — how often scheduler runs
+const SCHEDULE_AHEAD_S = 0.1; // seconds ahead to schedule oscillator events
+
 // MetronomeClient component
 
 export function MetronomeClient() {
@@ -37,6 +41,134 @@ export function MetronomeClient() {
   const [timeSig, setTimeSig] = useState<TimeSignature>("4/4");
   const [isRunning, setIsRunning] = useState(false);
   const [currentBeat, setCurrentBeat] = useState(0);
+
+  // Audio + scheduler refs (mutable, do not trigger re-renders)
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const timerIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const nextNoteTimeRef = useRef(0);
+  const currentBeatRef = useRef(0);
+  const bpmRef = useRef(80);
+  const beatsPerMeasureRef = useRef(4); // matches default "4/4"
+  const notesInQueueRef = useRef<Array<{ beat: number; time: number }>>([]);
+  const isRunningRef = useRef(false); // prevents stale closure in scheduler
+
+  // Keep refs in sync with state
+  useEffect(() => {
+    bpmRef.current = bpm;
+  }, [bpm]);
+
+  useEffect(() => {
+    beatsPerMeasureRef.current = getBeatsPerMeasure(timeSig);
+  }, [timeSig]);
+
+  // Cleanup on unmount: stop scheduler and close AudioContext
+  useEffect(() => {
+    return () => {
+      if (timerIdRef.current !== null) {
+        clearTimeout(timerIdRef.current);
+        timerIdRef.current = null;
+      }
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+      isRunningRef.current = false;
+      notesInQueueRef.current = [];
+      if (audioCtxRef.current) {
+        audioCtxRef.current.close();
+      }
+    };
+  }, []);
+
+  function scheduleClick(beat: number, time: number) {
+    const ctx = audioCtxRef.current!;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    // Accent downbeat (beat index 0): higher pitch + louder
+    osc.frequency.value = beat === 0 ? 1100 : 880;
+    osc.type = "sine";
+
+    // Envelope: 5ms attack, 80ms total fade, stop at 100ms
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(beat === 0 ? 0.8 : 0.5, time + 0.005);
+    gain.gain.linearRampToValueAtTime(0, time + 0.08);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.1);
+
+    notesInQueueRef.current.push({ beat, time });
+  }
+
+  function runScheduler() {
+    const ctx = audioCtxRef.current!;
+    while (nextNoteTimeRef.current < ctx.currentTime + SCHEDULE_AHEAD_S) {
+      scheduleClick(currentBeatRef.current, nextNoteTimeRef.current);
+      nextNoteTimeRef.current += calcSecondsPerBeat(bpmRef.current);
+      currentBeatRef.current =
+        (currentBeatRef.current + 1) % beatsPerMeasureRef.current;
+    }
+    timerIdRef.current = setTimeout(runScheduler, LOOKAHEAD_MS);
+  }
+
+  function draw() {
+    const ctx = audioCtxRef.current;
+    if (!ctx) return;
+
+    // Drain notes whose scheduled time has passed — fire visual update now
+    while (
+      notesInQueueRef.current.length > 0 &&
+      notesInQueueRef.current[0]!.time < ctx.currentTime
+    ) {
+      setCurrentBeat(notesInQueueRef.current[0]!.beat);
+      notesInQueueRef.current.shift();
+    }
+
+    if (isRunningRef.current) {
+      rafIdRef.current = requestAnimationFrame(draw);
+    }
+  }
+
+  async function handleStart() {
+    // Create AudioContext lazily on first user gesture
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioContext();
+    }
+    // Resume suspended context (iOS Safari autoplay policy, Chrome policy)
+    if (audioCtxRef.current.state === "suspended") {
+      await audioCtxRef.current.resume();
+    }
+
+    // Reset scheduler state
+    currentBeatRef.current = 0;
+    nextNoteTimeRef.current = audioCtxRef.current.currentTime;
+    notesInQueueRef.current = [];
+
+    isRunningRef.current = true;
+    setIsRunning(true);
+    setCurrentBeat(0);
+
+    runScheduler();
+    rafIdRef.current = requestAnimationFrame(draw);
+  }
+
+  function handleStop() {
+    if (timerIdRef.current !== null) {
+      clearTimeout(timerIdRef.current);
+      timerIdRef.current = null;
+    }
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    isRunningRef.current = false;
+    setIsRunning(false);
+    setCurrentBeat(0);
+    notesInQueueRef.current = [];
+  }
 
   const beatsPerMeasure = getBeatsPerMeasure(timeSig);
 
@@ -53,16 +185,8 @@ export function MetronomeClient() {
 
   function handleTimeSigChange(sig: TimeSignature) {
     setTimeSig(sig);
-    setCurrentBeat(0);
-  }
-
-  function handleStart() {
-    setIsRunning(true);
-    setCurrentBeat(0);
-  }
-
-  function handleStop() {
-    setIsRunning(false);
+    beatsPerMeasureRef.current = getBeatsPerMeasure(sig);
+    currentBeatRef.current = 0;
     setCurrentBeat(0);
   }
 
