@@ -217,7 +217,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 08-01-PLAN.md — Chord library data module, SVG diagram components, validation schema extension, unit tests
+- [x] 08-01-PLAN.md — Chord library data module, SVG diagram components, validation schema extension, unit tests
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -239,4 +239,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 5. Chord Change Timer | 0/3 | Not started | - |
 | 6. Fretboard Tool | 0/2 | Not started | - |
 | 7. Metronome | 2/2 | Complete   | 2026-05-18 |
-| 8. Chord Diagrams | 0/2 | Not started | - |
+| 8. Chord Diagrams | 1/2 | In Progress|  |
