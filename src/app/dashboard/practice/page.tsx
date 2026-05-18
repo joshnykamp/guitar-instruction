@@ -43,7 +43,7 @@ export default async function PracticePage() {
         <TabsContent value="fretboard">
           <FretboardClient />
         </TabsContent>
-        <TabsContent value="metronome">
+        <TabsContent value="metronome" forceMount className="data-[state=inactive]:hidden">
           <MetronomeWrapper />
         </TabsContent>
       </Tabs>
