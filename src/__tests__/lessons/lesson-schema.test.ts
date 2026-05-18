@@ -72,6 +72,16 @@ describe("sectionSchema", () => {
     const result = sectionSchema.safeParse({ type: "video", content: "something" });
     expect(result.success).toBe(false);
   });
+
+  it("accepts chords type with valid JSON array content", () => {
+    const result = sectionSchema.safeParse({ type: "chords", content: '["D","A","G"]' });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects chords type with empty content", () => {
+    const result = sectionSchema.safeParse({ type: "chords", content: "" });
+    expect(result.success).toBe(false);
+  });
 });
 
 // LESS-07: assignmentSchema
