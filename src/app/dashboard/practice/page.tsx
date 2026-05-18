@@ -1,12 +1,14 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq, desc } from "drizzle-orm";
+import dynamic from "next/dynamic";
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { chordTimerScore } from "@/lib/db/schema";
 import { ChordTimerClient } from "@/components/chord-timer/chord-timer-client";
 import { FretboardClient } from "@/components/fretboard/fretboard-client";
+import { MetronomeWrapper } from "@/components/metronome/metronome-wrapper";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 // T-05-04: Query scoped to session.user.id — users can only see their own scores
@@ -33,12 +35,16 @@ export default async function PracticePage() {
         <TabsList>
           <TabsTrigger value="chord-timer">Chord Timer</TabsTrigger>
           <TabsTrigger value="fretboard">Fretboard</TabsTrigger>
+          <TabsTrigger value="metronome">Metronome</TabsTrigger>
         </TabsList>
         <TabsContent value="chord-timer">
           <ChordTimerClient initialScores={scores} />
         </TabsContent>
         <TabsContent value="fretboard">
           <FretboardClient />
+        </TabsContent>
+        <TabsContent value="metronome">
+          <MetronomeWrapper />
         </TabsContent>
       </Tabs>
     </div>
