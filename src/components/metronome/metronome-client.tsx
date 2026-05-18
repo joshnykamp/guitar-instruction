@@ -206,6 +206,7 @@ export function MetronomeClient() {
           value={[bpm]}
           onValueChange={(vals) => {
             const v = vals[0];
+            if (v === undefined) return;
             setBpm(v);
             setBpmInputRaw(String(v));
           }}
