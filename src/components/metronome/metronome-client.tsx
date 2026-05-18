@@ -134,24 +134,25 @@ export function MetronomeClient() {
 
   async function handleStart() {
     if (isRunningRef.current) return;   // guard against double-start
-    // Create AudioContext lazily on first user gesture
-    if (!audioCtxRef.current) {
-      audioCtxRef.current = new AudioContext();
+    try {
+      if (!audioCtxRef.current) {
+        audioCtxRef.current = new AudioContext();
+      }
+      if (audioCtxRef.current.state === "suspended") {
+        await audioCtxRef.current.resume();
+      }
+    } catch {
+      // AudioContext could not be resumed (autoplay policy, etc.)
+      // Remain stopped — do not set isRunning
+      return;
     }
-    // Resume suspended context (iOS Safari autoplay policy, Chrome policy)
-    if (audioCtxRef.current.state === "suspended") {
-      await audioCtxRef.current.resume();
-    }
-
-    // Reset scheduler state
+    // Reset and start scheduler...
     currentBeatRef.current = 0;
     nextNoteTimeRef.current = audioCtxRef.current.currentTime;
     notesInQueueRef.current = [];
-
     isRunningRef.current = true;
     setIsRunning(true);
     setCurrentBeat(0);
-
     runScheduler();
     rafIdRef.current = requestAnimationFrame(draw);
   }
