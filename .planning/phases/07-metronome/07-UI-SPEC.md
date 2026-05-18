@@ -51,14 +51,16 @@ Exceptions:
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Body | 14px | 400 (regular) | 1.5 |
-| Label | 14px | 500 (medium) | 1.4 |
+| Label | 14px | 400 (regular) | 1.4 |
 | Heading | 16px | 600 (semibold) | 1.25 |
 | Display (BPM readout) | 48px | 600 (semibold) | 1.0 |
 
 Notes:
-- BPM numeric readout (the large number between the slider and input) uses `font-mono` (`--font-geist-mono`) at 48px / weight 600, `tabular-nums` — consistent with chord timer's 7xl countdown pattern
-- Section heading "Metronome" rendered at 16px / weight 600 matching the `h2` pattern used in `chord-timer-client.tsx` (`text-base font-semibold`)
-- Time signature button labels and beat position counter use 14px / weight 500
+- Only 2 font weights are used: 400 (regular) and 600 (semibold).
+- Label and Body are both 14px / weight 400. Visual distinction between Label and Body is achieved through color: Labels use `text-foreground`; secondary descriptive text (range hints, sublabels) uses `text-muted-foreground`.
+- BPM numeric readout (the large number between the slider and input) uses `font-mono` (`--font-geist-mono`) at 48px / weight 600, `tabular-nums` — consistent with chord timer's 7xl countdown pattern.
+- Section heading "Metronome" rendered at 16px / weight 600 matching the `h2` pattern used in `chord-timer-client.tsx` (`text-base font-semibold`).
+- Time signature button labels and beat position counter use 14px / weight 400.
 
 ---
 
@@ -108,14 +110,14 @@ The metronome card is a single-column layout within the Metronome tab content. S
   h2: "Metronome"                              ← text-base font-semibold
 
   [ BPM Control Row ]
-    Label "BPM" (14px/medium)
+    Label "BPM" (14px/regular/foreground)
     Large BPM display number (48px/mono/semibold)  ← centered
     Slider (full width, 40–240 range)
     Numeric Input (w-20, right-aligned companion)
     BPM range hint "40 – 240" (12px muted-foreground)
 
   [ Time Signature Row ]
-    Label "Time signature" (14px/medium)
+    Label "Time signature" (14px/regular/foreground)
     3 buttons in a button-group: [3/4] [4/4] [6/8]
     Active button: default variant (bg-primary)
     Inactive buttons: outline variant
@@ -228,6 +230,7 @@ No third-party registries. `slider` is an official shadcn component — install 
 | Tab integration point | practice/page.tsx |
 | BPM persists across tab switches (discretion) | 07-CONTEXT.md Claude's Discretion |
 | New component path | 07-CONTEXT.md code_context |
+| Typography weight reduction (3→2) | gsd-ui-checker revision — Label weight changed from 500 to 400; distinction via color |
 
 ---
 
