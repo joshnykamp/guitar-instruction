@@ -133,6 +133,7 @@ export function MetronomeClient() {
   }
 
   async function handleStart() {
+    if (isRunningRef.current) return;   // guard against double-start
     // Create AudioContext lazily on first user gesture
     if (!audioCtxRef.current) {
       audioCtxRef.current = new AudioContext();
