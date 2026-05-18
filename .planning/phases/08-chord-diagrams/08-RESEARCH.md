@@ -489,7 +489,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Chord finger position data accuracy**
    - What we know: The data shape is defined (`{ string, fret, finger }`, string 1 = high E)
