@@ -1,8 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq, desc } from "drizzle-orm";
-import dynamic from "next/dynamic";
-
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { chordTimerScore } from "@/lib/db/schema";
