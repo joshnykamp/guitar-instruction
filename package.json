@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome lint .",
-    "test": "vitest run --reporter=verbose"
+    "test": "vitest run --reporter=verbose",
+    "migrate": "drizzle-kit migrate",
+    "migrate:prod": "dotenv -e .env.production -- drizzle-kit migrate"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.6.10",
@@ -19,6 +21,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
+    "install": "^0.13.0",
     "konva": "^10.3.0",
     "lucide-react": "^1.14.0",
     "next": "16.2.6",
@@ -30,6 +33,7 @@
     "react-konva": "^19.2.4",
     "resend": "^6.12.3",
     "tailwind-merge": "^3.6.0",
+    "to": "^0.2.9",
     "uploadthing": "^7.7.4",
     "zod": "^4.4.3"
   },
@@ -43,6 +47,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.0.1",
     "dotenv": "^17.4.2",
+    "dotenv-cli": "^11.0.0",
     "drizzle-kit": "^0.31.10",
     "tailwindcss": "^4",
     "typescript": "^5",
