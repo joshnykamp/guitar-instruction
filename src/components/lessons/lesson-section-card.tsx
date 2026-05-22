@@ -1,4 +1,4 @@
-import { FileMusic, Download } from "lucide-react";
+import { FileMusic, Download, Image } from "lucide-react";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ interface SectionCardProps {
   fileUrl?: string | null;
   fileName?: string | null;
   fileSize?: number | null;
+  imageUrl?: string | null;
   order: number;
   lessonTitle?: string;
   /** Section ID used to build the proxied download URL (/api/files/[sectionId]) */
@@ -35,6 +36,7 @@ export function LessonSectionCard({
   fileUrl,
   fileName,
   fileSize,
+  imageUrl,
   order,
   lessonTitle,
   sectionId,
@@ -59,7 +61,15 @@ export function LessonSectionCard({
 
         {type === "tab" && (
           <>
-            {fileUrl ? (
+            {imageUrl ? (
+              <div className="rounded-md overflow-hidden border border-border">
+                <img
+                  src={imageUrl}
+                  alt="Tab"
+                  className="max-w-full h-auto"
+                />
+              </div>
+            ) : fileUrl ? (
               <div className="flex items-center gap-3 rounded-md border border-border p-3">
                 <FileMusic size={16} className="text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">

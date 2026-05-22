@@ -220,24 +220,18 @@ export default async function LessonDetailPage({
                     {sections
                       .filter((s) => s.type === "tab")
                       .map((s) => (
-                        <div key={s.id}>
-                          {s.fileUrl ? (
-                            <LessonSectionCard
-                              type="tab"
-                              content={s.content}
-                              fileUrl={s.fileUrl}
-                              fileName={s.fileName}
-                              fileSize={s.fileSize}
-                              order={s.order}
-                              lessonTitle={lessonData.title}
-                              sectionId={s.id}
-                            />
-                          ) : s.content ? (
-                            <pre className="font-mono text-sm overflow-x-auto bg-muted p-4 rounded-md whitespace-pre">
-                              {s.content}
-                            </pre>
-                          ) : null}
-                        </div>
+                        <LessonSectionCard
+                          key={s.id}
+                          type="tab"
+                          content={s.content}
+                          fileUrl={s.fileUrl}
+                          fileName={s.fileName}
+                          fileSize={s.fileSize}
+                          imageUrl={s.imageUrl}
+                          order={s.order}
+                          lessonTitle={lessonData.title}
+                          sectionId={s.id}
+                        />
                       ))}
                   </div>
                 </TabsContent>
@@ -361,6 +355,7 @@ export default async function LessonDetailPage({
               fileUrl={s.fileUrl}
               fileName={s.fileName}
               fileSize={s.fileSize}
+              imageUrl={s.imageUrl}
               order={s.order}
               lessonTitle={lessonData.title}
               sectionId={s.id}

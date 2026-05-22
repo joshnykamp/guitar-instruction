@@ -45,15 +45,20 @@ export default async function EditLessonPage({
     .orderBy(asc(lessonSection.order));
 
   // Map DB sections to SectionDraft format for LessonBuilder
-  const initialSections = sections.map((s) => ({
-    id: s.id,
-    type: s.type as "notes" | "youtube" | "tab" | "goals",
-    content: s.content ?? "",
-    fileUrl: s.fileUrl ?? undefined,
-    fileName: s.fileName ?? undefined,
-    fileSize: s.fileSize ?? undefined,
-    tabFormat: (s.fileUrl ? "file" : "text") as "text" | "file",
-  }));
+  const initialSections = sections.map((s) => {
+    const tabFormat = s.fileUrl ? "file" : s.imageUrl ? "image" : "text";
+    return {
+      id: s.id,
+      type: s.type as "notes" | "youtube" | "tab" | "goals",
+      content: s.content ?? "",
+      fileUrl: s.fileUrl ?? undefined,
+      fileName: s.fileName ?? undefined,
+      fileSize: s.fileSize ?? undefined,
+      imageUrl: s.imageUrl ?? undefined,
+      tabFormat: tabFormat as "text" | "file" | "image",
+      imageInputMode: (tabFormat === "image" ? "upload" : undefined) as "upload" | "url" | undefined,
+    };
+  });
 
   return (
     <div className="max-w-2xl mx-auto">

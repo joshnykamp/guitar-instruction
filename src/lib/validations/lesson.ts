@@ -30,9 +30,10 @@ export const sectionSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("tab"),
     content: z.string().optional(),   // ASCII tab text
-    fileUrl: z.string().optional(),   // UploadThing CDN URL
+    fileUrl: z.string().optional(),   // UploadThing CDN URL (Guitar Pro)
     fileName: z.string().optional(),  // original filename for display
     fileSize: z.number().optional(),  // file size in bytes for display
+    imageUrl: z.string().optional(),  // uploaded or linked image URL
   }),
   z.object({
     type: z.literal("goals"),

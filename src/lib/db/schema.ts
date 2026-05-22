@@ -145,6 +145,7 @@ export const lessonSection = pgTable("lesson_section", {
   fileUrl: text("file_url"),                // UploadThing ufsUrl for Guitar Pro files
   fileName: text("file_name"),              // original filename for display
   fileSize: integer("file_size"),           // bytes for display
+  imageUrl: text("image_url"),              // UploadThing URL or external URL for tab image
   createdAt: timestamp("created_at").defaultNow().notNull(),
 }, (table) => [
   index("lesson_section_lesson_idx").on(table.lessonId),

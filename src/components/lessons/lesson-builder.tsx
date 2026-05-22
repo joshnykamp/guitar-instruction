@@ -14,6 +14,7 @@ import {
   Target,
   Music,
   Loader2,
+  Image,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -25,7 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { UploadDropzone } from "@/lib/uploadthing";
+import { UploadDropzone, UploadButton } from "@/lib/uploadthing";
 import {
   createLessonSchema,
   type CreateLessonInput,
@@ -46,9 +47,11 @@ interface SectionDraft {
   fileUrl?: string;
   fileName?: string;
   fileSize?: number;
-  tabFormat: "text" | "file";
+  imageUrl?: string;
+  tabFormat: "text" | "file" | "image";
   youtubeError?: string;
   uploadError?: string;
+  imageInputMode?: "upload" | "url";
 }
 
 const SECTION_TYPE_LABELS: Record<SectionType, string> = {
@@ -160,6 +163,7 @@ export function LessonBuilder({
           fileUrl: s.tabFormat === "file" ? s.fileUrl : undefined,
           fileName: s.tabFormat === "file" ? s.fileName : undefined,
           fileSize: s.tabFormat === "file" ? s.fileSize : undefined,
+          imageUrl: s.tabFormat === "image" ? s.imageUrl : undefined,
         };
       }),
     };
@@ -293,14 +297,16 @@ export function LessonBuilder({
                     value={section.tabFormat}
                     onValueChange={(value) =>
                       updateSection(section.id, {
-                        tabFormat: value as "text" | "file",
+                        tabFormat: value as "text" | "file" | "image",
                         content: "",
                         fileUrl: undefined,
                         fileName: undefined,
                         fileSize: undefined,
+                        imageUrl: undefined,
+                        imageInputMode: "upload",
                       })
                     }
-                    className="flex gap-4"
+                    className="flex flex-wrap gap-4"
                   >
                     <label
                       htmlFor={`tab-text-${section.id}`}
@@ -324,9 +330,19 @@ export function LessonBuilder({
                         Guitar Pro file (.gp, .gpx)
                       </span>
                     </label>
+                    <label
+                      htmlFor={`tab-image-${section.id}`}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <RadioGroupItem
+                        value="image"
+                        id={`tab-image-${section.id}`}
+                      />
+                      <span className="text-sm">Image</span>
+                    </label>
                   </RadioGroup>
 
-                  {section.tabFormat === "text" ? (
+                  {section.tabFormat === "text" && (
                     <Textarea
                       aria-label="Tab notation"
                       placeholder={"e|---0---2---3---\nB|---1---3---3---\n..."}
@@ -337,7 +353,9 @@ export function LessonBuilder({
                         updateSection(section.id, { content: e.target.value })
                       }
                     />
-                  ) : (
+                  )}
+
+                  {section.tabFormat === "file" && (
                     <div>
                       {section.fileUrl ? (
                         <div className="flex items-center gap-2 rounded-md border border-border p-3">
@@ -386,6 +404,98 @@ export function LessonBuilder({
                         <p className="text-xs text-destructive mt-1">
                           Upload failed: {section.uploadError}
                         </p>
+                      )}
+                    </div>
+                  )}
+
+                  {section.tabFormat === "image" && (
+                    <div className="flex flex-col gap-3">
+                      <div className="flex gap-2">
+                        <Button
+                          type="button"
+                          variant={section.imageInputMode !== "url" ? "secondary" : "outline"}
+                          size="sm"
+                          onClick={() =>
+                            updateSection(section.id, { imageInputMode: "upload", imageUrl: undefined })
+                          }
+                        >
+                          Upload image
+                        </Button>
+                        <Button
+                          type="button"
+                          variant={section.imageInputMode === "url" ? "secondary" : "outline"}
+                          size="sm"
+                          onClick={() =>
+                            updateSection(section.id, { imageInputMode: "url", imageUrl: undefined })
+                          }
+                        >
+                          Link by URL
+                        </Button>
+                      </div>
+
+                      {section.imageInputMode === "url" ? (
+                        <div className="flex flex-col gap-1.5">
+                          <Input
+                            type="url"
+                            aria-label="Image URL"
+                            placeholder="https://example.com/tab.png"
+                            value={section.imageUrl ?? ""}
+                            onChange={(e) =>
+                              updateSection(section.id, { imageUrl: e.target.value || undefined })
+                            }
+                          />
+                        </div>
+                      ) : (
+                        <div>
+                          {section.imageUrl ? (
+                            <div className="flex items-center gap-2 rounded-md border border-border p-3">
+                              <Image size={16} className="text-muted-foreground shrink-0" />
+                              <span className="text-sm text-foreground flex-1 truncate">
+                                Image uploaded
+                              </span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="h-7 px-2 text-xs"
+                                onClick={() =>
+                                  updateSection(section.id, { imageUrl: undefined })
+                                }
+                              >
+                                Remove
+                              </Button>
+                            </div>
+                          ) : (
+                            <UploadButton
+                              endpoint="tabImageUploader"
+                              aria-label="Tab image upload"
+                              onClientUploadComplete={(res) => {
+                                const file = res[0];
+                                if (file) {
+                                  updateSection(section.id, { imageUrl: file.ufsUrl });
+                                }
+                              }}
+                              onUploadError={(error) => {
+                                updateSection(section.id, { uploadError: error.message });
+                              }}
+                            />
+                          )}
+                          {section.uploadError && (
+                            <p className="text-xs text-destructive mt-1">
+                              Upload failed: {section.uploadError}
+                            </p>
+                          )}
+                        </div>
+                      )}
+
+                      {section.imageUrl && (
+                        <div className="rounded-md overflow-hidden border border-border">
+                          <img
+                            src={section.imageUrl}
+                            alt="Tab image preview"
+                            className="max-w-full h-auto"
+                          />
+                        </div>
                       )}
                     </div>
                   )}

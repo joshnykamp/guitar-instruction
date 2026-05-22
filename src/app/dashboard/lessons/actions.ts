@@ -43,6 +43,7 @@ export async function createLessonAction(
       fileUrl: s.type === "tab" ? (s.fileUrl ?? null) : null,
       fileName: s.type === "tab" ? (s.fileName ?? null) : null,
       fileSize: s.type === "tab" ? (s.fileSize ?? null) : null,
+      imageUrl: s.type === "tab" ? (s.imageUrl ?? null) : null,
     });
   }
 
@@ -101,6 +102,7 @@ export async function updateLessonAction(
         fileUrl: s.type === "tab" ? (s.fileUrl ?? null) : null,
         fileName: s.type === "tab" ? (s.fileName ?? null) : null,
         fileSize: s.type === "tab" ? (s.fileSize ?? null) : null,
+        imageUrl: s.type === "tab" ? (s.imageUrl ?? null) : null,
       });
     }
   });
