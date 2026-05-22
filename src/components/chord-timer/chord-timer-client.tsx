@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { ChordDiagram } from "@/components/chord-diagrams/chord-diagram";
 import { saveChordTimerScore } from "@/app/dashboard/practice/actions";
 import {
   CHORD_GROUPS,
@@ -24,6 +25,7 @@ import {
   formatChordPair,
   groupByChordPair,
 } from "@/lib/chords";
+import { getChord } from "@/lib/chord-library";
 
 interface ChordTimerClientProps {
   initialScores: {
@@ -287,17 +289,25 @@ export function ChordTimerClient({ initialScores }: ChordTimerClientProps) {
 
         {/* RUNNING STATE */}
         {phase === "running" && (
-          <div className="flex flex-col items-center space-y-6 py-12">
-            <p className="text-sm text-muted-foreground">
-              {formatChordPair(chordPairString)}
-            </p>
+          <div className="flex flex-col items-center space-y-8 py-8">
             <p
-              className="text-7xl font-semibold text-foreground tabular-nums"
+              className="text-[10rem] font-bold text-foreground tabular-nums leading-none"
               aria-live="polite"
               aria-label={`${secondsLeft} seconds remaining`}
             >
               {secondsLeft}
             </p>
+            <div className="flex justify-center gap-6 flex-wrap">
+              {activeSlots.filter(Boolean).map((name) => {
+                const chord = getChord(name);
+                if (!chord) return null;
+                return (
+                  <div key={name} className="w-28">
+                    <ChordDiagram chord={chord} size="md" />
+                  </div>
+                );
+              })}
+            </div>
             <div className="flex gap-3">
               <Button variant="destructive" onClick={handleCancel}>
                 Cancel
@@ -311,7 +321,18 @@ export function ChordTimerClient({ initialScores }: ChordTimerClientProps) {
 
         {/* ENTRY STATE */}
         {phase === "entry" && (
-          <div className="space-y-4">
+          <div className="space-y-6">
+            <div className="flex justify-center gap-6 flex-wrap pt-2">
+              {activeSlots.filter(Boolean).map((name) => {
+                const chord = getChord(name);
+                if (!chord) return null;
+                return (
+                  <div key={name} className="w-24">
+                    <ChordDiagram chord={chord} size="md" />
+                  </div>
+                );
+              })}
+            </div>
             <p className="text-sm text-muted-foreground">
               60 seconds · {formatChordPair(chordPairString)}
             </p>
