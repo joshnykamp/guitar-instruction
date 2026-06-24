@@ -109,6 +109,7 @@ Layout: `flex h-screen bg-background` — identical to `src/app/dashboard/layout
 
 ### Users Page Layout
 
+Primary visual anchor: the Users table. Page heading and search bar are secondary entry points.
 Page heading: "Users" at `text-xl font-semibold text-foreground mb-6`.
 Below heading: search/filter bar then table — no tabs, no cards.
 Table: full width, `overflow-hidden rounded-lg border border-border` wrapper — matches `score-history-table` wrapper pattern.
@@ -205,7 +206,7 @@ On success: dialog closes with router.refresh().
 
 ### Edit User Dialog Structure
 
-Single dialog per user row. Opens from "Edit" button in the Actions column (variant="outline", label "Edit").
+Single dialog per user row. Opens from "Edit user" button in the Actions column (variant="outline", label "Edit user").
 Dialog title: "Edit [Name]"
 Dialog sections (stacked vertically with 16px gap):
 1. Email field with label "Email address"
@@ -223,8 +224,8 @@ DialogFooter: "Discard Changes" (variant="outline") + "Save changes" (variant="d
 | Element | Copy |
 |---------|------|
 | Primary CTA (save changes) | "Save changes" |
-| Primary CTA (edit row) | "Edit" |
-| Empty state heading | "No users found" |
+| Primary CTA (edit row) | "Edit user" |
+| Empty state heading | "No matching users" |
 | Empty state body | "No user accounts match your search. Try a different name or email." |
 | Zero-users heading | "No users yet" |
 | Zero-users body | "User accounts will appear here once people sign up." |
