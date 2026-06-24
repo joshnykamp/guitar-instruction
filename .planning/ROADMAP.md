@@ -22,6 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop (completed 2026-05-18)
 - [ ] **Phase 8: Chord Diagrams** - Chord diagram library with picker UI; teachers attach named chord shapes to lessons; students see rendered fretboard diagrams
 - [ ] **Phase 9: User Admin** - Admin dashboard to view all user accounts, manage roles, suspend/delete accounts, reset emails and passwords, and review account activity
+- [ ] **Phase 10: Lesson Conversations** - Threaded Q&A on lessons: students ask questions, teachers are notified, teachers reply with text or a YouTube video link
 
 ## Phase Details
 
@@ -242,6 +243,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 7. Metronome | 2/2 | Complete   | 2026-05-18 |
 | 8. Chord Diagrams | 1/2 | In Progress|  |
 | 9. User Admin | 0/0 | Not started | - |
+| 10. Lesson Conversations | 0/0 | Not started | - |
 
 ### Phase 9: User Admin
 
@@ -255,6 +257,26 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
   3. Admin can suspend (disable login) or permanently delete a user account
   4. Admin can update the email address or reset the password for any user account
   5. Admin dashboard is only accessible to accounts with the admin role — no other role can reach it
+
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD
+
+**UI hint**: yes
+
+### Phase 10: Lesson Conversations
+
+**Goal**: Students can ask questions on a lesson and teachers are notified; teachers can reply with text or a YouTube video link, creating a threaded Q&A attached to each lesson
+**Depends on**: Phase 2
+**Requirements**: CONV-01, CONV-02, CONV-03, CONV-04, CONV-05
+**Success Criteria** (what must be TRUE):
+
+  1. Student can post a text question on any assigned lesson they can view
+  2. Teacher receives an email notification when a student posts a question on one of their lessons
+  3. Teacher can reply to a question with text and/or a YouTube video link
+  4. Student and teacher can both see the full conversation thread for a lesson
+  5. Conversation thread is only visible to the teacher who owns the lesson and the student it is assigned to
 
 **Plans**: 0 plans
 

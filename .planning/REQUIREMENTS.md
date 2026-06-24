@@ -71,6 +71,14 @@
 - [ ] **ADMIN-04**: Admin can update the email address or reset the password for any user
 - [ ] **ADMIN-05**: Admin dashboard is protected — only accounts with the admin role can access it
 
+### Lesson Conversations
+
+- [ ] **CONV-01**: Student can post a text question on a lesson assigned to them
+- [ ] **CONV-02**: Teacher receives an email notification when a student posts a question on one of their lessons
+- [ ] **CONV-03**: Teacher can reply to a student question with text and/or a YouTube video link
+- [ ] **CONV-04**: Student and teacher can both view the full conversation thread for a lesson
+- [ ] **CONV-05**: Conversation threads are scoped — only the lesson owner (teacher) and the assigned student can see them
+
 ### UI
 
 - [x] **UI-01**: All pages use a modern dark theme (dark backgrounds, appropriate contrast)
@@ -107,7 +115,7 @@
 | Public access (no login) | Resources require an account; saves chord timer scores per user |
 | Monetization / billing | Free for all users in v1 |
 | Mobile apps | Browser-only in v1; architecture kept clean for future |
-| Real-time chat / messaging | High complexity; not core to lesson-delivery value |
+| Real-time chat / messaging | Non-lesson threads out of scope; lesson Q&A handled in Phase 10 |
 | Guitar Pro / interactive tab playback | Tabs are text, images, or file downloads only |
 | Admin panel | No platform moderation in v1 |
 
@@ -152,12 +160,17 @@
 | FRET-03 | Phase 6 | Pending |
 | FRET-04 | Phase 6 | Pending |
 | FRET-05 | Phase 6 | Pending |
+| CONV-01 | Phase 10 | Pending |
+| CONV-02 | Phase 10 | Pending |
+| CONV-03 | Phase 10 | Pending |
+| CONV-04 | Phase 10 | Pending |
+| CONV-05 | Phase 10 | Pending |
 | UI-01 | Phase 1 | Complete |
 | UI-02 | Phase 1 | Complete |
 
 **Coverage:**
-- v1 requirements: 39 total
-- Mapped to phases: 39
+- v1 requirements: 44 total
+- Mapped to phases: 44
 - Unmapped: 0
 
 ---
