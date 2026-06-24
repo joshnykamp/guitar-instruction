@@ -2,7 +2,7 @@
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { teacherInvite, teacherStudent } from "@/lib/db/schema";
+import { teacherInvite, teacherStudent, user } from "@/lib/db/schema";
 import { and, eq, gt } from "drizzle-orm";
 import { registerSchema } from "@/lib/validations/auth";
 import { joinCodeSchema } from "@/lib/validations/roster";
@@ -51,12 +51,15 @@ export async function registerAction(formData: FormData): Promise<{ error: strin
 
   try {
     const result = await auth.api.signUpEmail({
-      body: { name, email, password, role },
+      body: { name, email, password },
     });
 
     if (!result || !result.user) {
       return { error: "Something went wrong. Please try again." };
     }
+
+    // Write role directly via Drizzle — admin plugin owns the role field (input: false)
+    await db.update(user).set({ role: parsed.data.role }).where(eq(user.id, result.user.id));
 
     // Redeem join code using the new user's id directly (session cookie not set yet)
     if (invite) {

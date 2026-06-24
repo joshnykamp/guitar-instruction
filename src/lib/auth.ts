@@ -1,8 +1,11 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { admin } from "better-auth/plugins";
 import { db } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
+import { user } from "@/lib/db/schema";
 import { Resend } from "resend";
+import { eq } from "drizzle-orm";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -11,6 +14,11 @@ export const auth = betterAuth({
     provider: "pg",
     schema: { ...schema },
   }),
+  plugins: [
+    admin({
+      adminRoles: ["admin"],
+    }),
+  ],
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
@@ -36,17 +44,24 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     },
   },
-  user: {
-    additionalFields: {
-      role: {
-        type: "string",
-        required: false,
-        defaultValue: null,
-        input: true, // Allow role to be passed at email signup — MUST validate server-side
+  databaseHooks: {
+    session: {
+      create: {
+        after: async (session) => {
+          // ADMIN_EMAIL seeding — auto-promote matching email to admin on first login
+          const adminEmail = process.env.ADMIN_EMAIL;
+          if (!adminEmail) return;
+          const [u] = await db
+            .select({ id: user.id, email: user.email, role: user.role })
+            .from(user)
+            .where(eq(user.id, session.userId))
+            .limit(1);
+          if (u && u.email === adminEmail && u.role !== "admin") {
+            await db.update(user).set({ role: "admin" }).where(eq(user.id, u.id));
+          }
+        },
       },
     },
-  },
-  databaseHooks: {
     user: {
       create: {
         after: async (_user) => {

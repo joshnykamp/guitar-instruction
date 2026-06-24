@@ -15,6 +15,10 @@ export const user = pgTable("user", {
     .notNull(),
   // Phase 1 custom field: "teacher" | "student" | null (null = OAuth user mid-onboarding)
   role: text("role"),
+  // Phase 9: admin plugin required columns
+  banned: boolean("banned").default(false),
+  banReason: text("ban_reason"),
+  banExpires: timestamp("ban_expires"),
 });
 
 export const session = pgTable(
@@ -30,6 +34,8 @@ export const session = pgTable(
       .notNull(),
     ipAddress: text("ip_address"),
     userAgent: text("user_agent"),
+    // Phase 9: admin plugin required column
+    impersonatedBy: text("impersonated_by"),
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
