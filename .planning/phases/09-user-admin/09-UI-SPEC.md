@@ -51,12 +51,12 @@ Exceptions: Touch targets (menu button, icon buttons) minimum 44px height/width 
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Body | 14px (text-sm) | 400 (regular) | 1.5 |
-| Label | 14px (text-sm) | 500 (medium) | 1.4 |
+| Label | 14px (text-sm) | 400 (regular) | 1.4 |
 | Heading | 20px (text-xl) | 600 (semibold) | 1.2 |
 | Display | 28px (text-2xl) | 600 (semibold) | 1.2 |
 
 Notes:
-- Table header cells: 14px / weight 500 / `text-muted-foreground` — matches existing `score-history-table` pattern.
+- Table header cells: 14px / weight 600 / `text-muted-foreground` — matches shadcn `TableHead` `font-semibold` convention.
 - Table body cells: 14px / weight 400 / `text-foreground` for primary values, `text-muted-foreground` for secondary values (timestamps, IDs).
 - Page title ("Users"): 20px semibold — matches existing dashboard page heading pattern (`text-xl font-semibold`).
 - Sidebar app label: 18px semibold — matches `text-lg font-semibold` in existing `Sidebar`.
@@ -176,7 +176,7 @@ Suspend requires a `Dialog` confirmation step (not AlertDialog — suspension is
 - Title: "Suspend [Name]?"
 - Description: "This will block new logins. Existing sessions remain active until they expire."
 - Confirm button: variant="destructive", label "Suspend Account"
-- Cancel button: variant="outline", label "Cancel"
+- Dismiss button: variant="outline", label "Keep Account"
 
 ### Delete Account
 
@@ -185,7 +185,7 @@ Requires `AlertDialog` — permanent, irreversible action:
 - Title: "Delete [Name]'s account?"
 - Description: "This permanently deletes the account and all associated data (lessons, assignments, scores). This cannot be undone."
 - Confirm button: variant="destructive", label "Delete Account"
-- Cancel button: variant="outline", label "Cancel"
+- Dismiss button: variant="outline", label "Keep Account"
 Show `Loader2` spinner on confirm button during deletion. Dialog stays open until server responds.
 On success: dialog closes, user row removed (router.refresh()).
 
@@ -214,7 +214,7 @@ Dialog sections (stacked vertically with 16px gap):
 4. Account actions row: "Send password reset" button left-aligned
 5. Suspend/Unsuspend toggle button left-aligned
 6. Delete account button left-aligned (`text-destructive`)
-DialogFooter: Cancel (variant="outline") + Save changes (variant="default") — Save only applies to email + role fields. Account action buttons execute immediately with their own confirmation flows.
+DialogFooter: "Discard Changes" (variant="outline") + "Save changes" (variant="default") — Save only applies to email + role fields. Account action buttons execute immediately with their own confirmation flows.
 
 ---
 
@@ -235,10 +235,13 @@ DialogFooter: Cancel (variant="outline") + Save changes (variant="default") — 
 | Delete confirmation title | "Delete [Name]'s account?" |
 | Delete confirmation description | "This permanently deletes the account and all associated data (lessons, assignments, scores). This cannot be undone." |
 | Delete confirm button | "Delete Account" |
+| Delete dismiss button | "Keep Account" |
 | Suspend confirmation title | "Suspend [Name]?" |
 | Suspend confirmation description | "This will block new logins. Existing sessions remain active until they expire." |
 | Suspend confirm button | "Suspend Account" |
+| Suspend dismiss button | "Keep Account" |
 | Unsuspend button label | "Unsuspend account" |
+| Edit dialog dismiss button | "Discard Changes" |
 | Password reset success | "Password reset email sent." |
 | Password reset error | "Failed to send reset email. Try again." |
 | Password reset button label | "Send password reset" |
