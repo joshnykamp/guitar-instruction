@@ -63,6 +63,14 @@
 - [ ] **FRET-04**: Quiz mode gives immediate right/wrong feedback per answer
 - [ ] **FRET-05**: User can switch between explore and quiz mode within the same session
 
+### User Admin
+
+- [ ] **ADMIN-01**: Admin can view a list of all user accounts with name, email, role, and last-active timestamp
+- [ ] **ADMIN-02**: Admin can change a user's role (teacher ↔ student)
+- [ ] **ADMIN-03**: Admin can suspend (disable login) or permanently delete a user account
+- [ ] **ADMIN-04**: Admin can update the email address or reset the password for any user
+- [ ] **ADMIN-05**: Admin dashboard is protected — only accounts with the admin role can access it
+
 ### UI
 
 - [x] **UI-01**: All pages use a modern dark theme (dark backgrounds, appropriate contrast)

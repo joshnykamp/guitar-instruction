@@ -21,6 +21,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
 - [x] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop (completed 2026-05-18)
 - [ ] **Phase 8: Chord Diagrams** - Chord diagram library with picker UI; teachers attach named chord shapes to lessons; students see rendered fretboard diagrams
+- [ ] **Phase 9: User Admin** - Admin dashboard to view all user accounts, manage roles, suspend/delete accounts, reset emails and passwords, and review account activity
 
 ## Phase Details
 
@@ -240,3 +241,24 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 6. Fretboard Tool | 0/2 | Not started | - |
 | 7. Metronome | 2/2 | Complete   | 2026-05-18 |
 | 8. Chord Diagrams | 1/2 | In Progress|  |
+| 9. User Admin | 0/0 | Not started | - |
+
+### Phase 9: User Admin
+
+**Goal**: An admin can view all user accounts, change roles, suspend or delete accounts, reset emails and passwords, and review account activity
+**Depends on**: Phase 1
+**Requirements**: ADMIN-01, ADMIN-02, ADMIN-03, ADMIN-04, ADMIN-05
+**Success Criteria** (what must be TRUE):
+
+  1. Admin can view a paginated list of all user accounts showing name, email, role, and last-active timestamp
+  2. Admin can change a user's role (teacher ↔ student) and the change takes effect immediately
+  3. Admin can suspend (disable login) or permanently delete a user account
+  4. Admin can update the email address or reset the password for any user account
+  5. Admin dashboard is only accessible to accounts with the admin role — no other role can reach it
+
+**Plans**: 0 plans
+
+Plans:
+- [ ] TBD
+
+**UI hint**: yes
