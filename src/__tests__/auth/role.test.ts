@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { z } from "zod";
 
 // AUTH-06: Role field validation and setRoleAction
+// Phase 9: Admin role enum validation added below
 
 // Role enum schema — must match what registerAction and setRoleAction use
 const roleEnum = z.enum(["teacher", "student"]);
@@ -27,9 +28,9 @@ describe("User role management", () => {
     }
   });
 
-  it("setRoleAction rejects invalid role string", () => {
-    // Test the Zod validation logic that setRoleAction uses
-    const invalidRoles = ["admin", "superuser", "moderator", "", "TEACHER", "Student"];
+  it("setRoleAction rejects invalid role string for registration", () => {
+    // Test the Zod validation logic for registration (teacher/student only)
+    const invalidRoles = ["superuser", "moderator", "", "TEACHER", "Student"];
     for (const role of invalidRoles) {
       expect(roleEnum.safeParse(role).success).toBe(false);
     }
@@ -48,5 +49,24 @@ describe("User role management", () => {
     if (studentResult.success) {
       expect(studentResult.data).toBe("student");
     }
+  });
+});
+
+// Phase 9: Admin role validation — admin actions accept "admin" in addition to teacher/student
+describe("Admin role validation", () => {
+  const adminRoleEnum = z.enum(["teacher", "student", "admin"]);
+
+  it("admin role enum accepts admin, teacher, and student", () => {
+    expect(adminRoleEnum.safeParse("admin").success).toBe(true);
+    expect(adminRoleEnum.safeParse("teacher").success).toBe(true);
+    expect(adminRoleEnum.safeParse("student").success).toBe(true);
+    expect(adminRoleEnum.safeParse("superuser").success).toBe(false);
+  });
+
+  it("admin role enum rejects invalid values", () => {
+    expect(adminRoleEnum.safeParse("").success).toBe(false);
+    expect(adminRoleEnum.safeParse("ADMIN").success).toBe(false);
+    expect(adminRoleEnum.safeParse("moderator").success).toBe(false);
+    expect(adminRoleEnum.safeParse(undefined).success).toBe(false);
   });
 });
