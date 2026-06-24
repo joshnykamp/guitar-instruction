@@ -242,7 +242,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 6. Fretboard Tool | 0/2 | Not started | - |
 | 7. Metronome | 2/2 | Complete   | 2026-05-18 |
 | 8. Chord Diagrams | 1/2 | In Progress|  |
-| 9. User Admin | 0/0 | Not started | - |
+| 9. User Admin | 0/3 | Not started | - |
 | 10. Lesson Conversations | 0/0 | Not started | - |
 
 ### Phase 9: User Admin
@@ -258,10 +258,19 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
   4. Admin can update the email address or reset the password for any user account
   5. Admin dashboard is only accessible to accounts with the admin role — no other role can reach it
 
-**Plans**: 0 plans
-
+**Plans**: 3 plans
 Plans:
-- [ ] TBD
+**Wave 1**
+
+- [ ] 09-01-PLAN.md — Admin plugin setup, schema extension, middleware protection, register fix, validation schemas, tests, schema push
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 09-02-PLAN.md — Admin layout, sidebar, mobile nav, users page with paginated table and last-active
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 09-03-PLAN.md — Server Actions (role change, ban, unban, delete, email update, password reset) + Edit User dialog
 
 **UI hint**: yes
 
