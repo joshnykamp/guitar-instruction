@@ -492,7 +492,7 @@ export function LessonBuilder({
                         <div className="rounded-md overflow-hidden border border-border">
                           <img
                             src={section.imageUrl}
-                            alt="Tab image preview"
+                            alt="Tab preview"
                             className="max-w-full h-auto"
                           />
                         </div>

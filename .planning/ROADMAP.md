@@ -21,7 +21,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 6: Fretboard Tool** - react-konva fretboard canvas, explore mode, quiz mode with feedback
 - [x] **Phase 7: Metronome** - Interactive metronome on the practice page with BPM control and start/stop (completed 2026-05-18)
 - [ ] **Phase 8: Chord Diagrams** - Chord diagram library with picker UI; teachers attach named chord shapes to lessons; students see rendered fretboard diagrams
-- [ ] **Phase 9: User Admin** - Admin dashboard to view all user accounts, manage roles, suspend/delete accounts, reset emails and passwords, and review account activity
+- [x] **Phase 9: User Admin** - Admin dashboard to view all user accounts, manage roles, suspend/delete accounts, reset emails and passwords, and review account activity (completed 2026-12-08)
 - [ ] **Phase 10: Lesson Conversations** - Threaded Q&A on lessons: students ask questions, teachers are notified, teachers reply with text or a YouTube video link
 
 ## Phase Details
@@ -262,15 +262,15 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 Plans:
 **Wave 1**
 
-- [ ] 09-01-PLAN.md — Admin plugin setup, schema extension, middleware protection, register fix, validation schemas, tests, schema push
+- [x] 09-01-PLAN.md — Admin plugin setup, schema extension, middleware protection, register fix, validation schemas, tests, schema push
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 09-02-PLAN.md — Admin layout, sidebar, mobile nav, users page with paginated table and last-active
+- [x] 09-02-PLAN.md — Admin layout, sidebar, mobile nav, users page with paginated table and last-active
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 09-03-PLAN.md — Server Actions (role change, ban, unban, delete, email update, password reset) + Edit User dialog
+- [x] 09-03-PLAN.md — Server Actions (role change, ban, unban, delete, email update, password reset) + Edit User dialog
 
 **UI hint**: yes
 

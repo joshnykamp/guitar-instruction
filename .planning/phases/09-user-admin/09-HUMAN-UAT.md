@@ -3,7 +3,7 @@ status: partial
 phase: 09-user-admin
 source: [09-VERIFICATION.md]
 started: 2026-06-24T15:25:00Z
-updated: 2026-07-08T00:00:00Z
+updated: 2026-12-08T00:00:00Z
 ---
 
 ## Current Test
@@ -25,6 +25,7 @@ expected: After confirming account deletion via AlertDialog, the user row disapp
 result: issue
 reported: "deleting account works but the button is white on white so you cannot read it"
 severity: cosmetic
+fix: "AlertDialogAction passed its className to the inner primitive, so Button's bg-primary (near white in dark mode) won over bg-destructive, and text-destructive-foreground is not a defined token. Now uses variant=\"destructive\". Re-check visually."
 
 ### 4. Password reset email delivery
 expected: After clicking "Send password reset" in the dialog, the user receives a password reset email sent via the Resend sendResetPassword callback
@@ -33,10 +34,11 @@ blocked_by: release-build
 reason: "Cannot send email from dev — will test once pushed to prod"
 
 ### 5. ADMIN_EMAIL auto-promotion on first login
-expected: When ADMIN_EMAIL env var is set and the matching user logs in, the databaseHooks.session.create.after fires and updates their role to "admin" in the database
+expected: When ADMIN_EMAIL env var is set and the matching user signs out and back in, the databaseHooks.session.create.after fires and updates their role to "admin" in the database
 result: issue
 reported: "Hook did not fire for existing sessions — had to manually update role in DB to become admin. Hook only triggers on new session creation, not when env var is added after account already exists."
 severity: major
+fix: "Hook fires on every new session (each sign-in), not on an existing session. Comparison is now case-insensitive, since Better Auth stores emails lowercase. Re-test on prod: set ADMIN_EMAIL, sign out, sign back in."
 
 ### 6. Non-admin redirect to /dashboard
 expected: When a teacher or student navigates to /admin/users, the AdminLayout server-side role check redirects them to /dashboard before any admin content renders

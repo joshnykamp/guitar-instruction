@@ -1,4 +1,3 @@
-<!-- GSD:project-start source:PROJECT.md -->
 ## Project
 
 **Guitar Instruction Platform**
@@ -13,12 +12,8 @@ A web-based platform for guitar teachers to manage students and share structured
 - **Video**: No video hosting — YouTube embeds only (keeps storage costs and complexity low)
 - **Monetization**: None in v1 — no billing infrastructure needed
 - **Theme**: Dark mode throughout (this is a hard requirement, not a preference)
-<!-- GSD:project-end -->
 
-<!-- GSD:stack-start source:research/STACK.md -->
 ## Technology Stack
-
-## Recommended Stack
 ### Core Framework
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
@@ -69,80 +64,23 @@ A web-based platform for guitar teachers to manage students and share structured
 |------------|---------|---------|-----|
 | Biome | latest | Linting + formatting | Single tool replaces ESLint + Prettier. Faster, zero config for TypeScript/React projects. |
 | Vitest | latest | Unit + integration tests | Native ESM support, compatible with React Testing Library, fast. Use for testing utility functions (chord diagram logic, fretboard note calculation) and Server Action logic. |
-## Alternatives Considered
-| Category | Recommended | Alternative | Why Not |
-|----------|-------------|-------------|---------|
-| Auth | Better Auth | Clerk | Vendor lock-in, cost at scale, more than needed for teacher/student model |
-| Auth | Better Auth | Auth.js (NextAuth v5) | No built-in organization/invitation system; would require building role management from scratch |
-| Database | Neon + Drizzle | Supabase + Prisma | Supabase adds auth/realtime overhead not needed here; Prisma slow in serverless cold starts |
-| Database | Neon + Drizzle | PlanetScale (MySQL) + Drizzle | MySQL lacks some Postgres features used for RLS; PlanetScale removed free tier |
-| File Storage | UploadThing | Raw S3/R2 | Significant boilerplate for presigned URLs, CORS, IAM; no benefit at this scale |
-| Canvas | react-konva | SVG (raw JSX) | 144+ SVG DOM nodes for fretboard degrades performance; no built-in event model as clean |
-| Canvas | react-konva | D3.js | Wrong paradigm (data viz SVG vs interactive canvas grid); fights React state model |
-| Canvas | react-konva | Fabric.js | Photo/drawing oriented; heavier than needed |
-| UI Components | shadcn/ui | Chakra UI, MUI | Both use CSS-in-JS runtime, which adds overhead and complicates dark mode with Tailwind |
-| State (UI) | Zustand | Redux Toolkit | Far more boilerplate for simple timer state; Redux is overkill for this feature surface |
-| State (server) | TanStack Query | SWR | TanStack Query has superior devtools, mutation handling, and TypeScript support |
-| Email | Resend | SendGrid | Resend has better DX, cleaner API, better free tier for a new SaaS |
-## Installation
-# Core
-# Auth
-# Database
-# File uploads
-# UI
-# shadcn/ui: installed via CLI, not npm
-# Canvas / interactive tools
-# Server state + forms
-# Email
-# Dev toolchain
-## Key Configuration Notes
-## Sources
-- Next.js 15 release blog: https://nextjs.org/blog/next-15 (October 2024, verified)
-- Better Auth organization plugin: https://better-auth.com/docs/plugins/organization (verified via Context7 /better-auth/better-auth)
-- Drizzle ORM RLS docs: https://orm.drizzle.team/docs/rls (verified via Context7 /drizzle-team/drizzle-orm-docs)
-- Neon + Drizzle setup: https://neon.com/docs/guides/drizzle (verified via Context7 /websites/neon)
-- UploadThing Next.js guide: verified via Context7 /pingdotgg/uploadthing
-- react-konva event delegation: verified via Context7 /konvajs/site
-- shadcn/ui dark mode: verified via Context7 /websites/ui_shadcn
-- All package versions verified against npm registry (2026-05-10)
-<!-- GSD:stack-end -->
 
-<!-- GSD:conventions-start source:CONVENTIONS.md -->
-## Conventions
+## Setup, dev server, validation
 
-Conventions not yet established. Will populate as patterns emerge during development.
-<!-- GSD:conventions-end -->
+- Fresh checkout: `npm ci`. Real env values live in `.env.local` (not committed; copy it from the main checkout if present). Vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`.
+- Dev server on a given port: `npx next dev -p <port>`.
+- Validation (same as `factory/checks.sh`): `npx biome lint .`, `npx tsc --noEmit`, `npx vitest run`, `npx next build`.
 
-<!-- GSD:architecture-start source:ARCHITECTURE.md -->
-## Architecture
+## Software factory
 
-Architecture not yet mapped. Follow existing patterns found in the codebase.
-<!-- GSD:architecture-end -->
+`/factory run` builds every open GitHub issue labeled `factory` through
+intake → spec → build → gate → review → approve, one PR per issue. State is in
+`factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:
+`factory/checks.sh`. Dashboard: `cd factory && python3 -m http.server`, then
+open http://localhost:8000/dashboard.html.
 
-<!-- GSD:skills-start source:skills/ -->
-## Project Skills
+Each job works in its own git worktree, a full checkout of the repo at
+`.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
+read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
 
-No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, `.github/skills/`, or `.codex/skills/` with a `SKILL.md` index file.
-<!-- GSD:skills-end -->
-
-<!-- GSD:workflow-start source:GSD defaults -->
-## GSD Workflow Enforcement
-
-Before using Edit, Write, or other file-changing tools, start work through a GSD command so planning artifacts and execution context stay in sync.
-
-Use these entry points:
-- `/gsd-quick` for small fixes, doc updates, and ad-hoc tasks
-- `/gsd-debug` for investigation and bug fixing
-- `/gsd-execute-phase` for planned phase work
-
-Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
-<!-- GSD:workflow-end -->
-
-
-
-<!-- GSD:profile-start -->
-## Developer Profile
-
-> Profile not yet configured. Run `/gsd-profile-user` to generate your developer profile.
-> This section is managed by `generate-claude-profile` -- do not edit manually.
-<!-- GSD:profile-end -->
+`.planning/` is the archived GSD history (phases 1 to 9). Read it for past decisions; don't update it. New work is tracked as GitHub issues.

@@ -56,7 +56,8 @@ export const auth = betterAuth({
             .from(user)
             .where(eq(user.id, session.userId))
             .limit(1);
-          if (u && u.email === adminEmail && u.role !== "admin") {
+          // Better Auth stores emails lowercase
+          if (u && u.email === adminEmail.toLowerCase() && u.role !== "admin") {
             await db.update(user).set({ role: "admin" }).where(eq(user.id, u.id));
           }
         },
