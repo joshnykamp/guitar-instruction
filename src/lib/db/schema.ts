@@ -206,3 +206,20 @@ export const chordTimerScore = pgTable("chord_timer_score", {
 }, (table) => [
   index("chord_timer_score_user_idx").on(table.userId),
 ]);
+
+// Lesson Q&A — one private thread per assignment
+// type: 'text' | 'youtube' (only 'text' is posted today)
+export const conversationMessage = pgTable("conversation_message", {
+  id: text("id").primaryKey(),
+  assignmentId: text("assignment_id")
+    .notNull()
+    .references(() => assignment.id, { onDelete: "cascade" }),
+  authorId: text("author_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  type: text("type").notNull(),
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => [
+  index("conversation_message_assignment_idx").on(table.assignmentId),
+]);
