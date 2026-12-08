@@ -21,6 +21,6 @@
     }
   },
   "files": {
-    "ignore": ["node_modules", ".next", "dist", "drizzle"]
+    "ignore": ["node_modules", ".next", "dist", "drizzle", ".worktrees"]
   }
 }
