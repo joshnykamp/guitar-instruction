@@ -15,10 +15,9 @@ export function ChordDiagramRow({ chordNames }: ChordDiagramRowProps) {
   return (
     <section aria-label="Chord diagrams">
       <h2 className="text-base font-semibold mb-3">Chords</h2>
-      <div
+      <section
         className="flex gap-4 overflow-x-auto pb-2"
         style={{ scrollSnapType: "x mandatory" }}
-        role="region"
         aria-label="Chord diagrams, scroll horizontally"
       >
         {chords.map((chord, index) => (
@@ -31,7 +30,7 @@ export function ChordDiagramRow({ chordNames }: ChordDiagramRowProps) {
             <ChordDiagramModal chord={chord!} allChords={chords.map(c => c!)} initialIndex={index} />
           </div>
         ))}
-      </div>
+      </section>
     </section>
   )
 }

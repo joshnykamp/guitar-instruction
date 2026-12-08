@@ -69,7 +69,7 @@ A web-based platform for guitar teachers to manage students and share structured
 
 - Fresh checkout: `npm ci`. Real env values live in `.env.local` (not committed; copy it from the main checkout if present). Vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`.
 - Dev server on a given port: `npx next dev -p <port>`.
-- Validation (same as `factory/checks.sh`): `npx tsc --noEmit`, `npx vitest run`, `npx next build`. Lint (`npm run lint`) is currently broken because `biome.json` uses the Biome 1.9 schema.
+- Validation (same as `factory/checks.sh`): `npx biome lint .`, `npx tsc --noEmit`, `npx vitest run`, `npx next build`.
 
 ## Software factory
 

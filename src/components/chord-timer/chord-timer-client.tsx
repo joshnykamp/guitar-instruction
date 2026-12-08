@@ -292,6 +292,7 @@ export function ChordTimerClient({ initialScores }: ChordTimerClientProps) {
           <div className="flex flex-col items-center space-y-8 py-8">
             <p
               className="text-[10rem] font-bold text-foreground tabular-nums leading-none"
+              role="timer"
               aria-live="polite"
               aria-label={`${secondsLeft} seconds remaining`}
             >
@@ -438,7 +439,7 @@ export function ChordTimerClient({ initialScores }: ChordTimerClientProps) {
                   </button>
 
                   {isOpen && (
-                    <div id={panelId} role="region" aria-labelledby={headerId}>
+                    <section id={panelId} aria-labelledby={headerId}>
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="border-t border-border bg-muted/50">
@@ -468,7 +469,7 @@ export function ChordTimerClient({ initialScores }: ChordTimerClientProps) {
                           ))}
                         </tbody>
                       </table>
-                    </div>
+                    </section>
                   )}
                 </div>
               );

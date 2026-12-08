@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "fs";
-import { resolve } from "path";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 // Test helpers for the student detail page's Assigned Lessons section.
 // These tests validate the helper logic and structural requirements of the

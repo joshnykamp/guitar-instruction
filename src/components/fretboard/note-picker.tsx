@@ -30,7 +30,7 @@ export function NotePicker({ style, onSelect, onDismiss }: NotePickerProps) {
         className="absolute z-20 rounded-lg border border-border bg-card p-2 shadow-lg"
         role="dialog"
         aria-label="Select note for this position"
-        tabIndex={0}
+        tabIndex={-1}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             e.preventDefault();

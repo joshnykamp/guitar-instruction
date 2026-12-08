@@ -4,9 +4,6 @@
 # The gate runs this script from the main checkout with the job's worktree as
 # the working directory. Keep it fast, deterministic and non-interactive: no
 # watch modes, no prompts, nothing that rewrites files.
-#
-# Lint (biome lint .) is not run yet: biome.json uses the Biome 1.9 schema and
-# fails to load under the installed Biome 2.x. Add it back once migrated.
 set -euo pipefail
 
 # The build evaluates server modules that read these at import time. It never
@@ -17,6 +14,7 @@ export RESEND_API_KEY="${RESEND_API_KEY:-re_placeholder}"
 export BETTER_AUTH_SECRET="${BETTER_AUTH_SECRET:-factory-checks-placeholder-secret-0000}"
 
 npm ci --prefer-offline --no-audit --no-fund
+npx biome lint .
 npx tsc --noEmit
 npx vitest run
 npx next build

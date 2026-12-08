@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it } from "vitest";
 
 // Wave 0 stubs — Plan 02-03 will implement real assertions
 describe("assignment actions", () => {
