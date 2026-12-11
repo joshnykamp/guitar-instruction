@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { eq, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { isEnabled } from "@/lib/flags";
 import {
   lesson,
   lessonSection,
@@ -145,6 +146,10 @@ export async function askQuestionAction(
 
   if (!session?.user) {
     return { error: "Not authenticated." };
+  }
+
+  if (!(await isEnabled("lesson-qa", session.user))) {
+    return { error: "Questions aren't available." };
   }
 
   const parsed = askQuestionSchema.safeParse(data);

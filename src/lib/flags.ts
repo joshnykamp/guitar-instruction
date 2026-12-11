@@ -3,7 +3,9 @@ import { GrowthBookClient } from "@growthbook/growthbook";
 // One entry per feature (story), not per issue or PR. Every PR that builds part
 // of the feature shares its flag. Keys match the feature key in GrowthBook.
 // Deleting an entry makes TypeScript flag every place that still uses it.
-export const flags = {} as const satisfies Record<string, string>;
+export const flags = {
+  "lesson-qa": "Students ask questions on an assigned lesson",
+} as const satisfies Record<string, string>;
 
 export type FlagKey = keyof typeof flags;
 

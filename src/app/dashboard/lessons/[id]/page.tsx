@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { headers } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { eq, asc, and } from "drizzle-orm";
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { isEnabled } from "@/lib/flags";
 import {
   lesson,
   lessonSection,
@@ -81,6 +83,7 @@ export default async function LessonDetailPage({
   }
 
   const isStudent = role === "student";
+  const questionsEnabled = await isEnabled("lesson-qa", session.user);
 
   // ── Student view ──────────────────────────────────────────────────────────
 
@@ -136,17 +139,22 @@ export default async function LessonDetailPage({
       : [];
 
     // Question thread for this student's assignment only
-    const messages = await db
-      .select({
-        id: conversationMessage.id,
-        authorName: user.name,
-        content: conversationMessage.content,
-        createdAt: conversationMessage.createdAt,
-      })
-      .from(conversationMessage)
-      .innerJoin(user, eq(conversationMessage.authorId, user.id))
-      .where(eq(conversationMessage.assignmentId, studentAssignment.id))
-      .orderBy(asc(conversationMessage.createdAt), asc(conversationMessage.id));
+    const messages = questionsEnabled
+      ? await db
+          .select({
+            id: conversationMessage.id,
+            authorName: user.name,
+            content: conversationMessage.content,
+            createdAt: conversationMessage.createdAt,
+          })
+          .from(conversationMessage)
+          .innerJoin(user, eq(conversationMessage.authorId, user.id))
+          .where(eq(conversationMessage.assignmentId, studentAssignment.id))
+          .orderBy(
+            asc(conversationMessage.createdAt),
+            asc(conversationMessage.id)
+          )
+      : [];
 
     return (
       <div className="max-w-2xl mx-auto">
@@ -282,23 +290,27 @@ export default async function LessonDetailPage({
         )}
 
         {/* Questions */}
-        <Separator className="mt-10" />
-        <div className="mt-6">
-          <h2 className="text-xl font-semibold text-foreground">Questions</h2>
-          <div className="mt-4 flex flex-col gap-6">
-            <QuestionThread
-              messages={messages}
-              emptyState={
-                <EmptyState
-                  icon={MessageCircleQuestion}
-                  heading="No questions yet"
-                  body="Stuck on something? Ask your teacher about this lesson."
+        {questionsEnabled && (
+          <>
+            <Separator className="mt-10" />
+            <div className="mt-6">
+              <h2 className="text-xl font-semibold text-foreground">Questions</h2>
+              <div className="mt-4 flex flex-col gap-6">
+                <QuestionThread
+                  messages={messages}
+                  emptyState={
+                    <EmptyState
+                      icon={MessageCircleQuestion}
+                      heading="No questions yet"
+                      body="Stuck on something? Ask your teacher about this lesson."
+                    />
+                  }
                 />
-              }
-            />
-            <AskQuestionForm assignmentId={studentAssignment.id} />
-          </div>
-        </div>
+                <AskQuestionForm assignmentId={studentAssignment.id} />
+              </div>
+            </div>
+          </>
+        )}
       </div>
     );
   }
@@ -340,24 +352,32 @@ export default async function LessonDetailPage({
     .where(eq(assignment.lessonId, id));
 
   // Question threads for this lesson's assignments owned by this teacher
-  const messageRows = await db
-    .select({
-      id: conversationMessage.id,
-      assignmentId: conversationMessage.assignmentId,
-      authorName: user.name,
-      content: conversationMessage.content,
-      createdAt: conversationMessage.createdAt,
-    })
-    .from(conversationMessage)
-    .innerJoin(assignment, eq(conversationMessage.assignmentId, assignment.id))
-    .innerJoin(user, eq(conversationMessage.authorId, user.id))
-    .where(
-      and(
-        eq(assignment.lessonId, id),
-        eq(assignment.teacherId, session.user.id)
-      )
-    )
-    .orderBy(asc(conversationMessage.createdAt), asc(conversationMessage.id));
+  const messageRows = questionsEnabled
+    ? await db
+        .select({
+          id: conversationMessage.id,
+          assignmentId: conversationMessage.assignmentId,
+          authorName: user.name,
+          content: conversationMessage.content,
+          createdAt: conversationMessage.createdAt,
+        })
+        .from(conversationMessage)
+        .innerJoin(
+          assignment,
+          eq(conversationMessage.assignmentId, assignment.id)
+        )
+        .innerJoin(user, eq(conversationMessage.authorId, user.id))
+        .where(
+          and(
+            eq(assignment.lessonId, id),
+            eq(assignment.teacherId, session.user.id)
+          )
+        )
+        .orderBy(
+          asc(conversationMessage.createdAt),
+          asc(conversationMessage.id)
+        )
+    : [];
 
   const threads = new Map<string, ThreadMessage[]>();
   for (const { assignmentId, ...message } of messageRows) {
@@ -441,7 +461,7 @@ export default async function LessonDetailPage({
           ) : (
             <div className="flex flex-col gap-3">
               {assignmentRows.map((a) => (
-                <div key={a.assignmentId} className="flex flex-col gap-2">
+                <Fragment key={a.assignmentId}>
                   <div className="flex items-center justify-between rounded-md border border-border p-3">
                     <div>
                       <p className="text-sm font-medium text-foreground">
@@ -459,17 +479,19 @@ export default async function LessonDetailPage({
                       <Badge variant="secondary">In progress</Badge>
                     )}
                   </div>
-                  <div className="pl-4">
-                    <QuestionThread
-                      messages={threads.get(a.assignmentId) ?? []}
-                      emptyState={
-                        <p className="text-xs text-muted-foreground">
-                          No questions yet.
-                        </p>
-                      }
-                    />
-                  </div>
-                </div>
+                  {questionsEnabled && (
+                    <div className="-mt-1 pl-4">
+                      <QuestionThread
+                        messages={threads.get(a.assignmentId) ?? []}
+                        emptyState={
+                          <p className="text-xs text-muted-foreground">
+                            No questions yet.
+                          </p>
+                        }
+                      />
+                    </div>
+                  )}
+                </Fragment>
               ))}
             </div>
           )}
