@@ -63,20 +63,46 @@ A web-based platform for guitar teachers to manage students and share structured
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
 | Biome | latest | Linting + formatting | Single tool replaces ESLint + Prettier. Faster, zero config for TypeScript/React projects. |
+| GrowthBook | 2.2.x (@growthbook/growthbook) | Feature flags | Open source, self-hostable or free cloud. Flags are evaluated in our server, so no user data is sent to it. |
 | Vitest | latest | Unit + integration tests | Native ESM support, compatible with React Testing Library, fast. Use for testing utility functions (chord diagram logic, fretboard note calculation) and Server Action logic. |
 
 ## Setup, dev server, validation
 
-- Fresh checkout: `npm ci`. Real env values live in `.env.local` (not committed; copy it from the main checkout if present). Vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`.
+- Fresh checkout: `npm ci`. Real env values live in `.env.local` (not committed; copy it from the main checkout if present). Vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`, `GROWTHBOOK_CLIENT_KEY` (optional: without it every flag is off), `GROWTHBOOK_API_HOST` (self-hosted GrowthBook only).
 - Dev server on a given port: `npx next dev -p <port>`.
 - Validation (same as `factory/checks.sh`): `npx biome lint .`, `npx tsc --noEmit`, `npx vitest run`, `npx next build`.
+
+## Feature flags
+
+Every new feature ships behind a feature flag. Bug fixes and maintenance (package
+updates, refactors, docs, tooling) don't. Flags live in GrowthBook (open source)
+and are read through `src/lib/flags.ts`.
+
+- **One flag per feature (story)**, not per issue or PR. Every issue of the
+  feature carries the GitHub label `flag:<key>`, and every PR uses that one key.
+- **Merge small and often to `main`**, unfinished work included. With the flag off,
+  the app must behave as if the code weren't there.
+- **Register** the key in `flags` in `src/lib/flags.ts` with a one-line
+  description. Keep entries in alphabetical order.
+- **Check** it on the server with `await isEnabled("<key>", session.user)`, in pages
+  and in every Server Action and route handler of the feature. Pass a boolean prop
+  to client components. A flag never replaces a role or ownership check.
+- **Migrations aren't flagged**: they run for everyone, so a flagged feature may
+  only add tables or nullable columns. Drop or rename things after the release.
+- **Try it locally** with `FLAGS_ON=<key> npx next dev`. In tests, mock
+  `isEnabled` and cover both on and off.
+- **Release** by turning the flag on in GrowthBook; target `role` or `id` to start
+  with a few users. Turn it off to roll back.
+- **Clean up** once the feature is on for everyone: a maintenance issue deletes the
+  entry and the old code path. TypeScript reports every use left behind.
 
 ## Software factory
 
 `/factory run` builds every open GitHub issue labeled `factory` through
 intake → spec → build → gate → review → approve, one PR per issue. State is in
 `factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:
-`factory/checks.sh`. Dashboard: `cd factory && python3 -m http.server`, then
+`factory/checks.sh`, which CI also runs on every PR. Intake types each issue as
+feature, bug or maintenance and gives features a flag. Dashboard: `cd factory && python3 -m http.server`, then
 open http://localhost:8000/dashboard.html.
 
 Each job works in its own git worktree, a full checkout of the repo at

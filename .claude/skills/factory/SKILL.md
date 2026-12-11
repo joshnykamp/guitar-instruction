@@ -22,11 +22,12 @@ tell the user; never work around it.
 
 ```
 intake (fable)     → ACCEPT (scope possibly changed) | NEEDS-INFO | REJECT, posted as an issue comment
+                     TYPE feature | bug | maintenance; a feature gets a FLAG, labeled flag:<key> on the issue
 route (script)     → reviewers + models from risk/surfaces via config.json
 worktree           → factory/<job-id> from origin/<base>
 spec-writer (opus) → spec.md
 builder (opus)     → commits; the first push opens a draft PR "Closes #<n>"
-gate (script)      → checks.sh; FAIL → builder gets the log, no reviewers spawned
+gate (script)      → checks.sh, and a feature's flag is registered; FAIL → builder gets the log, no reviewers spawned
 reviewers (routed) → parallel, WAIT FOR ALL; CHANGES → builder → gate → reviewers
 approver (opus)    → APPROVE: sync origin/<base>, gate, gh pr merge
                      ESCALATE: PR ready, decision as PR comment, label factory:needs-human
@@ -99,7 +100,9 @@ short line per transition, e.g. `004-dark-mode #12: gate PASS → reviewing (cod
 decision:
 
 - `ACCEPT`: run `factory/bin/route <id>`, then `factory/bin/job advance <id> spec`
-  (it comments on the issue and creates the worktree). Go to **spec**.
+  (it comments on the issue, labels a feature `flag:<key>` and creates the
+  worktree). If it refuses because of `TYPE` or `FLAG`, resume intake once with
+  the refusal. Go to **spec**.
 - `NEEDS-INFO`: `factory/bin/job advance <id> needs-info`. The job parks until
   the author replies.
 - `REJECT`: `factory/bin/job advance <id> rejected`.
@@ -235,6 +238,13 @@ new feature, ask.
   ```bash
   gh issue create --label factory --title "<short imperative title>" --body "<the feature, verbatim>"
   ```
+
+  When they say it belongs to an existing feature, add `--label flag:<key>` so it
+  shares that flag. `gh issue list --label flag:<key> --state all` shows
+  everything behind one flag.
+- **Removing a finished flag**: confirm it's on for everyone in GrowthBook, then
+  create an issue titled "Remove the <key> flag" the same way, with
+  `--label flag:<key>`.
 
 ## Guardrails
 

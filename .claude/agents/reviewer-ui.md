@@ -37,7 +37,9 @@ is in the main checkout; your one file goes there.
 ## Look at it
 
 If the change shows up on a page, look at it. Start the dev server from
-AGENTS.md in the worktree, in the background, on your port.
+AGENTS.md in the worktree, in the background, on your port. When
+intake.md in the job folder has a `FLAG` other than `none`, start it with
+`FLAGS_ON=<key>`, or you won't see the feature.
 
 Then use the `agent-browser` CLI (run `agent-browser skills get core` first) to
 screenshot the page at desktop and phone widths. Pass `--session <job-id>-ui` on

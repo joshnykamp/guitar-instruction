@@ -52,6 +52,9 @@ look hardest at:
 - **Server Actions** (`src/app/**/actions.ts`): each one is a public POST
   endpoint. It must load the session itself and check the role (teacher,
   student, admin) and ownership, not trust ids passed from the client.
+- **Feature flags**: a flagged feature's Server Actions and route handlers check
+  the flag themselves; hiding the UI isn't enough. A flag is never the
+  permission check: role and ownership checks stay alongside it.
 - **Teacher/student isolation**: Drizzle queries in actions and pages must scope
   by the caller, so a teacher sees only their own students and lessons, and a
   student only lessons assigned to them.

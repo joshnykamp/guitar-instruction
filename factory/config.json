@@ -6,8 +6,10 @@
   "labels": {
     "queue": "factory",
     "needs_info": "factory:needs-info",
-    "needs_human": "factory:needs-human"
+    "needs_human": "factory:needs-human",
+    "flag_prefix": "flag:"
   },
+  "flags_file": "src/lib/flags.ts",
   "routing": {
     "low":    { "code": "haiku" },
     "medium": { "code": "sonnet" },
