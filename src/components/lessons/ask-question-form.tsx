@@ -34,7 +34,11 @@ export function AskQuestionForm({ assignmentId }: { assignmentId: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    // The dark theme's destructive color is too dark to read as text
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 dark:[--destructive:var(--color-red-400)]"
+    >
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="question">Ask your teacher a question</Label>
         <Textarea
