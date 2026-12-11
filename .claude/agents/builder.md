@@ -54,6 +54,9 @@ other jobs.
   conflicts.
 - Make the simplest change that fully meets the spec. No fallbacks, hidden
   defaults or extras the spec doesn't ask for.
+- When intake.md has a `FLAG` other than `none`, build behind that key as
+  "Feature flags" in CLAUDE.md says. Register it in `src/lib/flags.ts` if it
+  isn't there yet; the gate fails without it. Never create a second flag.
 - Never modify or delete an existing file that matches `protected_paths` in
   `factory/config.json`; the gate fails the branch if you do. If the spec
   can't be met without changing a protected file, write a BLOCKED build.md
@@ -75,7 +78,8 @@ command you ran and its result, or what the page showed.
   worktree on your port, then look at the page with the `agent-browser` CLI (run
   `agent-browser skills get core` first to learn it). Pass
   `--session <job-id>-builder` on every `agent-browser` call, so other jobs
-  never drive your browser. Close it with
+  never drive your browser. For a flagged feature, start the server with
+  `FLAGS_ON=<key>` and check the page again without it. Close the browser with
   `agent-browser --session <job-id>-builder close` and stop the dev server when
   you're done. Stop only the server on your port (`lsof -tiTCP:<port>
   -sTCP:LISTEN`); other jobs run dev servers too, so never kill by process name.

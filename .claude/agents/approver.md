@@ -41,6 +41,9 @@ APPROVE only if all of these hold:
 - The final round's `checks.md` says `GATE: PASS`, every review in it is
   `VERDICT: PASS`, and no Note in them describes a real problem.
 - The change stays inside intake's Scope.
+- When intake.md has a `FLAG` other than `none`, all new behaviour is behind that
+  key and the app is unchanged with it off. An unfinished feature may merge this
+  way: merging isn't releasing, and a human turns the flag on.
 
 ESCALATE if any of them fails, or if the change:
 
@@ -55,6 +58,8 @@ ESCALATE if any of them fails, or if the change:
   scoping, roster, invites and join codes, assignments, or anything admin;
 - changes `src/lib/db/schema.ts`, adds a file under `drizzle/`, or changes
   Better Auth, UploadThing or Resend configuration;
+- changes how flags are evaluated in `src/lib/flags.ts`, beyond adding or
+  removing entries;
 - adds a light theme or anything that breaks the dark-mode-only requirement.
 
 ## Write decision.md
