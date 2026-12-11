@@ -5,8 +5,16 @@ import { revalidatePath } from "next/cache";
 import { eq, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { lesson, lessonSection } from "@/lib/db/schema";
+import { isEnabled } from "@/lib/flags";
+import {
+  lesson,
+  lessonSection,
+  assignment,
+  conversationMessage,
+} from "@/lib/db/schema";
 import { createLessonSchema } from "@/lib/validations/lesson";
+import { askQuestionSchema } from "@/lib/validations/conversation";
+import { getThreadAccess } from "@/lib/conversation";
 
 export async function createLessonAction(
   data: unknown
@@ -128,5 +136,47 @@ export async function deleteLessonAction(
     .where(and(eq(lesson.id, lessonId), eq(lesson.teacherId, session.user.id)));
 
   revalidatePath("/dashboard/lessons");
+  return { success: true };
+}
+
+export async function askQuestionAction(
+  data: unknown
+): Promise<{ error: string } | { success: true }> {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  if (!session?.user) {
+    return { error: "Not authenticated." };
+  }
+
+  if (!(await isEnabled("lesson-qa", session.user))) {
+    return { error: "Questions aren't available." };
+  }
+
+  const parsed = askQuestionSchema.safeParse(data);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid question." };
+  }
+
+  const rows = await db
+    .select()
+    .from(assignment)
+    .where(eq(assignment.id, parsed.data.assignmentId))
+    .limit(1);
+  const row = rows[0];
+
+  // Only the assigned student may post; same error whether missing or not theirs
+  if (!row || getThreadAccess(session.user, row) !== "post") {
+    return { error: "Assignment not found." };
+  }
+
+  await db.insert(conversationMessage).values({
+    id: crypto.randomUUID(),
+    assignmentId: row.id,
+    authorId: session.user.id,
+    type: "text",
+    content: parsed.data.content,
+  });
+
+  revalidatePath(`/dashboard/lessons/${row.lessonId}`);
   return { success: true };
 }

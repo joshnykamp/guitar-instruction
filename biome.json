@@ -37,7 +37,7 @@
       "!**/.next",
       "!**/dist",
       "!**/drizzle",
-      "!**/.worktrees",
+      "!.worktrees",
       "!**/factory"
     ]
   },
