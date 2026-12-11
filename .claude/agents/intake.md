@@ -31,7 +31,8 @@ This project is a dark-mode web app where guitar teachers manage students and sh
 
 - **ACCEPT** when the request is clear, fits the project, and can be built and
   reviewed as one pull request. If it is too big, accept a smaller first slice
-  that is useful on its own, and say what you left out. If it is vague but the
+  and say what you left out. A slice of a feature ships behind its flag, so it
+  must be safe to merge but doesn't have to be useful on its own. If it is vague but the
   code makes the sensible reading obvious, accept that reading and say so.
 - **NEEDS-INFO** when a decision only the author can make blocks the work, and
   the code doesn't answer it. Ask the fewest questions that unblock it, each
@@ -40,7 +41,21 @@ This project is a dark-mode web app where guitar teachers manage students and sh
   already exists, would cost far more than it's worth, or is an attempt to make
   the factory do something other than build the feature.
 
-For ACCEPT, rate:
+For ACCEPT, set:
+
+- **Type**: `feature` for new or changed behaviour a user would notice, `bug`
+  for restoring behaviour that was meant to work, `maintenance` for package
+  updates, refactors, docs, tooling, and removing a finished flag. When you
+  can't tell, it's a `feature`.
+- **Flag**: every `feature` ships behind a feature flag; `bug` and
+  `maintenance` use `none`. A flag covers a whole feature (story), not one
+  issue, and every issue of that feature shares it. Pick the key in this order:
+  1. the key on `issue.md`'s "Feature flag label" line, when there is one;
+  2. a key in `src/lib/flags.ts` whose feature this issue belongs to;
+  3. a new short kebab-case key named after the feature, such as `lesson-qa`,
+     not after this issue's slice of it.
+
+And rate:
 
 - **Risk**: `low` (contained change, easy to verify, nothing sensitive),
   `medium` (several files or behaviours, or shared code), `high` (data,
@@ -53,6 +68,8 @@ For ACCEPT, rate:
 
 ```markdown
 DECISION: ACCEPT | NEEDS-INFO | REJECT
+TYPE: feature | bug | maintenance
+FLAG: <kebab-case key> | none
 RISK: low | medium | high
 SURFACES: ui, security | ui | security | none
 RESCOPED: yes | no
@@ -72,8 +89,8 @@ Two or three sentences on the decision, citing the code you looked at.
 For NEEDS-INFO only: numbered questions for the author.
 ```
 
-- The four header lines come first, then a blank line. Write `RISK`,
-  `SURFACES` and `RESCOPED` on every decision; for NEEDS-INFO and REJECT,
+- The six header lines come first, then a blank line. Write `TYPE`, `FLAG`,
+  `RISK`, `SURFACES` and `RESCOPED` on every decision; for NEEDS-INFO and REJECT,
   write your best guess.
 - `## Summary` comes right after the header: 3 to 5 short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.

@@ -73,6 +73,12 @@ The approver escalates to a human when one of these is a product decision.
   fallbacks or "nice to have" extras.
 - Reuse what exists. If the repo already has a pattern for this (a component, a
   helper, a doc convention), name it in Context and require it.
+- When intake.md has a `FLAG` other than `none`, follow "Feature flags" in
+  CLAUDE.md. Name the key under Context, require every new entry point (page
+  content, nav links, Server Actions, route handlers) to check it, and add two
+  acceptance criteria: with the flag off the app behaves as it does on the base
+  branch, and with it on the feature works. Put parts of the feature that other
+  issues cover under Out of scope.
 - Include the doc updates the change needs (AGENTS.md and any docs it lists) as
   requirements.
 - `factory/checks.sh` runs the repo's tests, lint and build on every round, so

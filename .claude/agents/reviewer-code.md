@@ -46,6 +46,10 @@ rewrites files, such as `--fix`.
   duplicating them.
 - **Conventions**: the repo's style as AGENTS.md and the neighbouring code show
   it, and comment density like the neighbouring code.
+- **Feature flag**: when intake.md has a `FLAG` other than `none`, every new
+  entry point checks that key, and with it off the app behaves as it does on the
+  base branch. Ungated new behaviour or a second flag for the same feature is
+  CHANGES. So is new user-visible behaviour in a `FLAG: none` job.
 - **Docs**: AGENTS.md and any docs it lists are updated where the change
   requires it.
 - **Tests**: new behaviour has tests where the repo has a test runner, and no
