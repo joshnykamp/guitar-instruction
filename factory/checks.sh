@@ -17,4 +17,20 @@ npm ci --prefer-offline --no-audit --no-fund
 npx biome lint .
 npx tsc --noEmit
 npx vitest run
+
+# Every schema change needs its migration: generating into a copy of drizzle/
+# must find nothing to do. drizzle-kit exits 0 even on errors, so check its
+# output. It only takes a relative --out.
+mkdir -p node_modules/.cache
+migrations=$(mktemp -d node_modules/.cache/migrations.XXXXXX)
+cp -R drizzle/. "$migrations"
+out=$(npx drizzle-kit generate --dialect postgresql \
+  --schema ./src/lib/db/schema.ts --out "$migrations" </dev/null 2>&1)
+rm -rf "$migrations"
+if ! grep -q "No schema changes" <<<"$out"; then
+  echo "$out" >&2
+  echo "src/lib/db/schema.ts has changes without a migration: run npx drizzle-kit generate and commit drizzle/" >&2
+  exit 1
+fi
+
 npx next build
