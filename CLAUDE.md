@@ -72,6 +72,19 @@ A web-based platform for guitar teachers to manage students and share structured
 - Dev server on a given port: `npx next dev -p <port>`.
 - Validation (same as `factory/checks.sh`): `npx biome lint .`, `npx tsc --noEmit`, `npx vitest run`, `npx next build`.
 
+## Database migrations
+
+Dev and production are separate Neon databases. `.env.local` points at dev;
+`.env.production` (not committed) holds only the production `DATABASE_URL`.
+
+- **Change the schema** in `src/lib/db/schema.ts`, then run
+  `npx drizzle-kit generate` and commit the new file in `drizzle/` with the code.
+  Never use `drizzle-kit push`: it changes a database without a migration file.
+- **Apply to dev** with `npm run migrate`.
+- **Production** migrates on every production deploy (`buildCommand` in
+  `vercel.json`); a failing migration fails the deploy. By hand:
+  `npm run migrate:prod`.
+
 ## Feature flags
 
 Every new feature ships behind a feature flag. Bug fixes and maintenance (package
