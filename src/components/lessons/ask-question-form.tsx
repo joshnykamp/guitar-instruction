@@ -47,7 +47,10 @@ export function AskQuestionForm({ assignmentId }: { assignmentId: string }) {
           placeholder="What would you like to ask about this lesson?"
           aria-invalid={!!error}
           value={content}
-          onChange={(e) => setContent(e.target.value)}
+          onChange={(e) => {
+            setContent(e.target.value);
+            setError(null);
+          }}
         />
       </div>
 
