@@ -6,12 +6,16 @@ import { signOut } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import type { ViewAsMode } from "@/lib/view-as";
 import { ThemeToggle } from "./theme-toggle";
+import { ViewAsToggle } from "./view-as-toggle";
 
 interface SidebarProps {
   role: string;
   userName: string;
   userImage: string | null;
+  showViewAsToggle: boolean;
+  viewAsMode: ViewAsMode;
 }
 
 const teacherNavItems = [
@@ -28,7 +32,13 @@ const studentNavItems = [
   { label: "Settings", icon: Settings, href: "/dashboard/settings" },
 ];
 
-export function Sidebar({ role, userName, userImage }: SidebarProps) {
+export function Sidebar({
+  role,
+  userName,
+  userImage,
+  showViewAsToggle,
+  viewAsMode,
+}: SidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const navItems = role === "teacher" ? teacherNavItems : studentNavItems;
@@ -77,6 +87,11 @@ export function Sidebar({ role, userName, userImage }: SidebarProps) {
         <div className="px-2 pb-2">
           <ThemeToggle />
         </div>
+        {showViewAsToggle && (
+          <div className="px-2 pb-2">
+            <ViewAsToggle mode={viewAsMode} />
+          </div>
+        )}
         <Separator />
         <div className="px-4 py-3 flex items-center gap-3">
           <Avatar>

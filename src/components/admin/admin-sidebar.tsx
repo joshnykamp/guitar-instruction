@@ -6,10 +6,12 @@ import { signOut } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { ViewAsToggle } from "@/components/dashboard/view-as-toggle";
 
 interface AdminSidebarProps {
   userName: string;
   userImage: string | null;
+  showViewAsToggle: boolean;
 }
 
 const adminNavItems = [
@@ -17,7 +19,11 @@ const adminNavItems = [
   { label: "Settings", icon: Settings, href: "/admin/settings" },
 ];
 
-export function AdminSidebar({ userName, userImage }: AdminSidebarProps) {
+export function AdminSidebar({
+  userName,
+  userImage,
+  showViewAsToggle,
+}: AdminSidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const initial = userName.charAt(0).toUpperCase();
@@ -62,6 +68,11 @@ export function AdminSidebar({ userName, userImage }: AdminSidebarProps) {
 
       {/* Bottom: user info, sign out */}
       <div className="mt-auto flex flex-col">
+        {showViewAsToggle && (
+          <div className="px-2 pb-2">
+            <ViewAsToggle mode={null} />
+          </div>
+        )}
         <Separator />
         <div className="px-4 py-3 flex items-center gap-3">
           <Avatar>

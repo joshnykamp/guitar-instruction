@@ -5,6 +5,7 @@ import Link from "next/link";
 import { eq, desc } from "drizzle-orm";
 
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import {
   lesson,
@@ -32,7 +33,7 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
-  const role = session.user.role as string;
+  const role = await getEffectiveRole(session.user);
   const fullName = session.user.name ?? "there";
   const firstName = fullName.split(" ")[0];
   const timeOfDay = getTimeGreeting();

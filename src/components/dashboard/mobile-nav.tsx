@@ -12,12 +12,16 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import type { ViewAsMode } from "@/lib/view-as";
 import { ThemeToggle } from "./theme-toggle";
+import { ViewAsToggle } from "./view-as-toggle";
 
 interface MobileNavProps {
   role: string;
   userName: string;
   userImage: string | null;
+  showViewAsToggle: boolean;
+  viewAsMode: ViewAsMode;
 }
 
 const teacherNavItems = [
@@ -34,7 +38,13 @@ const studentNavItems = [
   { label: "Settings", icon: Settings, href: "/dashboard/settings" },
 ];
 
-export function MobileNav({ role, userName, userImage }: MobileNavProps) {
+export function MobileNav({
+  role,
+  userName,
+  userImage,
+  showViewAsToggle,
+  viewAsMode,
+}: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -97,6 +107,11 @@ export function MobileNav({ role, userName, userImage }: MobileNavProps) {
 
           {/* Bottom: user info, sign out */}
           <div className="mt-auto flex flex-col">
+            {showViewAsToggle && (
+              <div className="px-2 pb-2">
+                <ViewAsToggle mode={viewAsMode} />
+              </div>
+            )}
             <Separator />
             <div className="px-4 py-3 flex items-center gap-3">
               <Avatar>
