@@ -13,6 +13,7 @@ branch modifies or deletes a file matching config.json `protected_paths`
 A feature job also fails when its flag isn't registered in config.json `flags_file`.
 """
 
+import fcntl
 import fnmatch
 import json
 import re
@@ -60,8 +61,13 @@ def flag_registered(worktree, flag):
 
 
 def run_checks(worktree):
+    # The builder's Stop hook and the gate both run checks.sh in the same
+    # worktree; two concurrent `npm ci` runs break node_modules. Take turns.
+    lock = open(FACTORY / "jobs" / Path(worktree).name / "checks.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
     start = time.monotonic()
     res = subprocess.run(["bash", str(CHECKS)], cwd=worktree, capture_output=True, text=True)
+    lock.close()
     return res.returncode, res.stdout + res.stderr, int(time.monotonic() - start)
 
 
