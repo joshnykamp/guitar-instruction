@@ -36,7 +36,7 @@ export function ViewAsToggle({ mode }: ViewAsToggleProps) {
             key={option.mode}
             variant={isActive ? "default" : "ghost"}
             size="sm"
-            className="flex-1"
+            className="flex-1 min-h-[44px]"
             aria-pressed={isActive}
             disabled={isPending}
             onClick={() => !isActive && handleSelect(option.mode)}
