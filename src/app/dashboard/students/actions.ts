@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { teacherInvite, teacherStudent } from "@/lib/db/schema";
 import { eq, and, gt, desc } from "drizzle-orm";
@@ -14,7 +15,7 @@ export async function generateInviteAction(): Promise<
 > {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     return { error: "Unauthorized" };
   }
 
@@ -49,7 +50,7 @@ export async function removeStudentAction(
 ): Promise<{ error: string } | { success: true }> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     return { error: "Unauthorized" };
   }
 

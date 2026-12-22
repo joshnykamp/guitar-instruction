@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import { eq, asc, and } from "drizzle-orm";
 
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { lesson, lessonSection } from "@/lib/db/schema";
 import { LessonBuilder } from "@/components/lessons/lesson-builder";
@@ -19,7 +20,7 @@ export default async function EditLessonPage({
   }
 
   // Only teachers can edit lessons
-  if (session.user.role !== "teacher") {
+  if ((await getEffectiveRole(session.user)) !== "teacher") {
     redirect("/dashboard");
   }
 

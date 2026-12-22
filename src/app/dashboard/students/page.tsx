@@ -4,6 +4,7 @@ import { eq, and, gt, desc } from "drizzle-orm";
 import { Users } from "lucide-react";
 
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { teacherStudent, teacherInvite, user } from "@/lib/db/schema";
 import { EmptyState } from "@/components/dashboard/empty-state";
@@ -13,7 +14,7 @@ import { StudentCard } from "@/components/roster/student-card";
 export default async function StudentsPage() {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     redirect("/login");
   }
 

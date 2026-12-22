@@ -8,6 +8,7 @@ import { eq, asc, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isEnabled } from "@/lib/flags";
+import { getEffectiveRole } from "@/lib/view-as";
 import {
   lesson,
   lessonSection,
@@ -61,10 +62,12 @@ export default async function LessonDetailPage({
     redirect("/login");
   }
 
-  const role = session.user.role as string;
+  const role = await getEffectiveRole(session.user);
+  const isStudent = session.user.role === "student";
 
-  // Guard: only teachers and students may access lesson detail (CR-01)
-  if (role !== "teacher" && role !== "student") {
+  // Guard: only teachers and students may access lesson detail (CR-01).
+  // An admin in Student mode has no student view of a lesson yet.
+  if (role !== "teacher" && !isStudent) {
     redirect("/dashboard");
   }
 
@@ -82,7 +85,6 @@ export default async function LessonDetailPage({
     notFound();
   }
 
-  const isStudent = role === "student";
   const questionsEnabled = await isEnabled("lesson-qa", session.user);
 
   // ── Student view ──────────────────────────────────────────────────────────

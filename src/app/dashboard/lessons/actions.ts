@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { eq, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { isEnabled } from "@/lib/flags";
 import {
@@ -21,7 +22,7 @@ export async function createLessonAction(
 ): Promise<{ error: string } | { success: true; id: string }> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     return { error: "Unauthorized" };
   }
 
@@ -65,7 +66,7 @@ export async function updateLessonAction(
 ): Promise<{ error: string } | { success: true }> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     return { error: "Unauthorized" };
   }
 
@@ -125,7 +126,7 @@ export async function deleteLessonAction(
 ): Promise<{ error: string } | { success: true }> {
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     return { error: "Unauthorized" };
   }
 

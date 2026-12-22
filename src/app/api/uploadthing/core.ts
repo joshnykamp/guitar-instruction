@@ -1,5 +1,6 @@
 import { createUploadthing, UploadThingError, type FileRouter } from "uploadthing/server";
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { headers } from "next/headers";
 
 const f = createUploadthing();
@@ -15,7 +16,7 @@ export const ourFileRouter = {
   })
     .middleware(async () => {
       const session = await auth.api.getSession({ headers: await headers() });
-      if (!session?.user || session.user.role !== "teacher") {
+      if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
         throw new UploadThingError("Unauthorized");
       }
       return { userId: session.user.id };
@@ -32,7 +33,7 @@ export const ourFileRouter = {
   })
     .middleware(async () => {
       const session = await auth.api.getSession({ headers: await headers() });
-      if (!session?.user || session.user.role !== "teacher") {
+      if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
         throw new UploadThingError("Unauthorized");
       }
       return { userId: session.user.id };
