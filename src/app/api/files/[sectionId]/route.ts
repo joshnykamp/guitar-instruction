@@ -3,6 +3,7 @@ import { eq, and } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { lessonSection, lesson, assignment } from "@/lib/db/schema";
 
@@ -42,7 +43,7 @@ export async function GET(
   // Check authorization: teacher who owns the lesson OR student assigned to it
   let authorized = false;
 
-  if (role === "teacher") {
+  if ((await getEffectiveRole(session.user)) === "teacher") {
     const [lessonRow] = await db
       .select({ id: lesson.id })
       .from(lesson)

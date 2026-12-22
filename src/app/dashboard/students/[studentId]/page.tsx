@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
 
 import { auth } from "@/lib/auth";
+import { getEffectiveRole } from "@/lib/view-as";
 import { db } from "@/lib/db";
 import { teacherStudent, user, assignment, lesson, lessonCompletion, chordTimerScore } from "@/lib/db/schema";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -30,7 +31,7 @@ export default async function StudentDetailPage({
 
   const session = await auth.api.getSession({ headers: await headers() });
 
-  if (!session?.user || session.user.role !== "teacher") {
+  if (!session?.user || (await getEffectiveRole(session.user)) !== "teacher") {
     redirect("/login");
   }
 

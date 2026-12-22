@@ -10,7 +10,7 @@ A web app where guitar teachers manage students and share structured lessons: no
 - **Assignments**: students see their lessons and mark them complete; teachers see who viewed and completed what.
 - **Lesson Q&A** (flag `lesson-qa`): students ask questions on an assigned lesson.
 - **Practice tools**: chord change timer with saved scores, fretboard explorer and quiz, metronome.
-- **Admin**: admins manage all users at `/admin`. The `ADMIN_EMAIL` account becomes an admin on first login.
+- **Admin**: admins manage all users at `/admin`. The `ADMIN_EMAIL` account becomes an admin on first login. With flag `admin-view-as` an admin can switch the dashboard to Teacher mode and create lessons, a roster and assignments under their own account.
 
 Stack: Next.js 16, React 19, Better Auth, Neon Postgres with Drizzle, UploadThing, Tailwind 4 with shadcn/ui, Resend, GrowthBook.
 
