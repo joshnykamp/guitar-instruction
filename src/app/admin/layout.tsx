@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { isEnabled } from "@/lib/flags";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
 
@@ -23,14 +24,23 @@ export default async function AdminLayout({
 
   const userName = session.user.name ?? "User";
   const userImage = session.user.image ?? null;
+  const showViewAsToggle = await isEnabled("admin-view-as", session.user);
 
   return (
     <div className="flex h-screen bg-background">
       {/* Desktop sidebar */}
-      <AdminSidebar userName={userName} userImage={userImage} />
+      <AdminSidebar
+        userName={userName}
+        userImage={userImage}
+        showViewAsToggle={showViewAsToggle}
+      />
 
       {/* Mobile nav header */}
-      <AdminMobileNav userName={userName} userImage={userImage} />
+      <AdminMobileNav
+        userName={userName}
+        userImage={userImage}
+        showViewAsToggle={showViewAsToggle}
+      />
 
       {/* Main content */}
       <main className="flex-1 overflow-y-auto">

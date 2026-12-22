@@ -1,6 +1,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { isEnabled } from "@/lib/flags";
+import { getEffectiveRole, type ViewAsMode } from "@/lib/view-as";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { MobileNav } from "@/components/dashboard/mobile-nav";
 
@@ -21,17 +23,33 @@ export default async function DashboardLayout({
     redirect("/auth/role-select");
   }
 
-  const role = session.user.role as string;
+  const role = (await getEffectiveRole(session.user)) as string;
+  const showViewAsToggle =
+    session.user.role === "admin" &&
+    (await isEnabled("admin-view-as", session.user));
+  const viewAsMode: ViewAsMode = role === "student" ? "student" : "teacher";
   const userName = session.user.name ?? "User";
   const userImage = session.user.image ?? null;
 
   return (
     <div className="flex h-screen bg-background">
       {/* Desktop sidebar */}
-      <Sidebar role={role} userName={userName} userImage={userImage} />
+      <Sidebar
+        role={role}
+        userName={userName}
+        userImage={userImage}
+        showViewAsToggle={showViewAsToggle}
+        viewAsMode={viewAsMode}
+      />
 
       {/* Mobile nav header */}
-      <MobileNav role={role} userName={userName} userImage={userImage} />
+      <MobileNav
+        role={role}
+        userName={userName}
+        userImage={userImage}
+        showViewAsToggle={showViewAsToggle}
+        viewAsMode={viewAsMode}
+      />
 
       {/* Main content */}
       <main className="flex-1 overflow-y-auto">

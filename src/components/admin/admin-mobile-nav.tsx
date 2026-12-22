@@ -7,6 +7,7 @@ import { signOut } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { ViewAsToggle } from "@/components/dashboard/view-as-toggle";
 import {
   Sheet,
   SheetContent,
@@ -16,6 +17,7 @@ import {
 interface AdminMobileNavProps {
   userName: string;
   userImage: string | null;
+  showViewAsToggle: boolean;
 }
 
 const adminNavItems = [
@@ -23,7 +25,11 @@ const adminNavItems = [
   { label: "Settings", icon: Settings, href: "/admin/settings" },
 ];
 
-export function AdminMobileNav({ userName, userImage }: AdminMobileNavProps) {
+export function AdminMobileNav({
+  userName,
+  userImage,
+  showViewAsToggle,
+}: AdminMobileNavProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -84,6 +90,11 @@ export function AdminMobileNav({ userName, userImage }: AdminMobileNavProps) {
 
           {/* Bottom: user info, sign out */}
           <div className="mt-auto flex flex-col">
+            {showViewAsToggle && (
+              <div className="px-2 pb-2">
+                <ViewAsToggle mode={null} />
+              </div>
+            )}
             <Separator />
             <div className="px-4 py-3 flex items-center gap-3">
               <Avatar>
