@@ -4,6 +4,7 @@ import { GrowthBookClient } from "@growthbook/growthbook";
 // of the feature shares its flag. Keys match the feature key in GrowthBook.
 // Deleting an entry makes TypeScript flag every place that still uses it.
 export const flags = {
+  "admin-view-as": "Admins switch the dashboard between Teacher and Student mode",
   "lesson-qa": "Students ask questions on an assigned lesson",
 } as const satisfies Record<string, string>;
 
